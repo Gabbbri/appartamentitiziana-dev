@@ -44,8 +44,15 @@ try{
   assert.ok(await page.locator('.stay-picker-grid button').count()>27);
   assert.equal(await page.locator('.stay-picker-grid .range-edge').count(),1);
   assert.equal(await page.locator('.stay-picker-grid .in-range').count(),0);
-  assert.equal(await page.locator('.home-destination-marks img').count(),2);
-  assert.ok(await page.locator('.home-destination-marks').isVisible());
+  assert.equal(await page.locator('.home-hero .home-destination-marks').count(),0);
+  assert.equal(await page.locator('.stay-bar .stay-destination-logo').count(),2);
+  assert.ok(await page.locator('.stay-destination-left').isVisible());
+  assert.ok(await page.locator('.stay-destination-right').isVisible());
+  const positions=await page.locator('.stay-bar').evaluate(el=>{
+    const rect=s=>el.querySelector(s).getBoundingClientRect();
+    return {left:rect('.stay-destination-left').right,arrival:rect('.stay-field').left,submit:rect('.stay-submit').right,right:rect('.stay-destination-right').left};
+  });
+  assert.ok(positions.left<=positions.arrival && positions.submit<=positions.right,'Logos must flank the booking fields');
   assert.ok(await page.locator('.stay-bar').evaluate(e=>e.getBoundingClientRect().height<100),'Compact desktop strip');
 
   if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/cover-calendar.png'});
@@ -94,6 +101,13 @@ try{
    assert.equal(overflow,false,'Horizontal overflow: '+target);
    if(!target.includes('?')){
      assert.ok(Math.abs((await page.locator('.home-opening').evaluate(e=>e.getBoundingClientRect().bottom))-844)<2,'Mobile first fold');
+     assert.ok(await page.locator('.stay-destination-left').isVisible());
+     assert.ok(await page.locator('.stay-destination-right').isVisible());
+     const mobileLogos=await page.locator('.stay-bar').evaluate(el=>{
+       const rect=s=>el.querySelector(s).getBoundingClientRect();
+       return {left:rect('.stay-destination-left').right,buttonLeft:rect('.stay-submit').left,buttonRight:rect('.stay-submit').right,right:rect('.stay-destination-right').left};
+     });
+     assert.ok(mobileLogos.left<=mobileLogos.buttonLeft && mobileLogos.buttonRight<=mobileLogos.right,'Mobile logos must flank the booking action');
      await page.locator('[data-date-display=departure]').click();
      assert.ok(await page.locator('.stay-picker').isVisible());
      if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/calendar-mobile.png'});

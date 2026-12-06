@@ -17,10 +17,12 @@ const suffix = compact ? 'bar' : 'details';
   <form class="stay-form" action={route} method="get">
     {!compact && <h2 class="stay-section-title">{t.travel}</h2>}
     <div class="stay-fields">
+      {compact && <img class="stay-destination-logo stay-destination-left" src="/brand/logo-val-di-sole.webp" alt="Val di Sole" width="500" height="132" />}
       <div class="stay-field"><label for={suffix+'-arrival'}>{t.arrival}</label><span class="stay-date-control"><input id={suffix+'-arrival'} name="arrival" type="date" required />{compact && <button type="button" class="stay-date-value" data-date-display="arrival" aria-label={t.arrival} aria-haspopup="dialog" aria-expanded="false" aria-controls={suffix+'-picker'}></button>}</span></div>
       <div class="stay-field"><label for={suffix+'-departure'}>{t.departure}</label><span class="stay-date-control"><input id={suffix+'-departure'} name="departure" type="date" required />{compact && <button type="button" class="stay-date-value" data-date-display="departure" aria-label={t.departure} aria-haspopup="dialog" aria-expanded="false" aria-controls={suffix+'-picker'}></button>}</span></div>
       <div class="stay-field stay-guests"><label for={suffix+'-guests'}>{t.guests}</label><select id={suffix+'-guests'} name="guests">{[1,2,3,4,5,6].map(n=><option value={n} selected={n===2}>{n} {n===1?t.guest:t.guestsWord}</option>)}</select></div>
       {compact && <button class="stay-submit" type="submit">{t.submit}<span aria-hidden="true">↗</span></button>}
+      {compact && <img class="stay-destination-logo stay-destination-right" src="/brand/logo-trentino.webp" alt="Trentino" width="500" height="204" />}
     </div>
     {compact && <div class="stay-picker" id={suffix+'-picker'} role="dialog" aria-label={t.calendar} hidden>
       <div class="stay-picker-head">
@@ -244,6 +246,40 @@ body:has(.stay-details) .site-footer .footer-bottom span:last-child{display:none
  .stay-bar .stay-submit{min-height:42px}
 }
 
+
+/* 12 — territorial identity at the ends of the travel desk. */
+.stay-bar{padding-inline:clamp(16px,2.8vw,54px)}
+.stay-bar .stay-form{max-width:1700px;width:100%}
+.stay-bar .stay-fields{
+ grid-template-columns:minmax(105px,1fr) minmax(0,260px) minmax(0,260px) minmax(0,200px) minmax(0,270px) minmax(105px,1fr);
+ column-gap:6px;align-items:center;
+}
+.stay-bar .stay-destination-logo{display:block;width:100%;height:auto;max-height:49px;object-fit:contain;filter:none}
+.stay-bar .stay-destination-left{max-width:140px;justify-self:start;margin-right:8px}
+.stay-bar .stay-destination-right{max-width:125px;justify-self:end;margin-left:8px}
+.stay-bar .stay-submit{margin-left:4px;margin-right:6px}
+@media(min-width:1101px) and (max-width:1350px){
+ .stay-bar .stay-field,.stay-bar .stay-field:first-child{padding-inline:8px}
+ .stay-bar .stay-submit{padding-inline:12px;letter-spacing:.08em}
+ .stay-bar .stay-destination-logo{max-width:110px}
+}
+@media(max-width:1100px){
+ .stay-bar .stay-form{max-width:760px}
+ .stay-bar .stay-fields{grid-template-columns:repeat(12,minmax(0,1fr));min-height:0;padding:7px 0 9px;gap:6px 4px}
+ .stay-bar .stay-field{grid-row:1;grid-column:span 4;min-height:49px}
+ .stay-bar .stay-destination-left{grid-row:2;grid-column:1/4;justify-self:start;margin:0}
+ .stay-bar .stay-destination-right{grid-row:2;grid-column:10/13;justify-self:end;margin:0}
+ .stay-bar .stay-submit{grid-row:2;grid-column:4/10;width:100%;min-height:44px;margin:0;padding:8px 10px;justify-content:center}
+ .stay-bar .stay-destination-logo{max-height:34px;max-width:105px}
+}
+@media(max-width:520px){
+ .stay-bar{padding-inline:14px}
+ .stay-bar .stay-fields{gap:6px 4px}
+ .stay-bar .stay-field{min-height:45px}
+ .stay-bar .stay-destination-logo{max-height:27px;max-width:79px}
+ .stay-bar .stay-submit{font-size:.67rem;letter-spacing:.06em;gap:5px;min-height:42px}
+ .stay-bar .stay-submit span{font-size:1rem}
+}
 </style>
 
 <script>
