@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
 import AvailabilityRequest from '../components/AvailabilityRequest.astro';
 import NewsTeaser from '../components/NewsTeaser.astro';
-import { site, whatsappUrl } from '../data/site.js';
+import { site } from '../data/site.js';
 
 const title = 'Appartamenti Tiziana | Casa vacanze a Dimaro, Val di Sole';
 const description = "Appartamenti vacanze in Val di Sole, Trentino. Tiziana e Marco, parcheggio privato, animali benvenuti e contatto diretto.";
@@ -36,7 +36,7 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
 
   <section class="home-chapter home-house" id="casa">
     <div class="house-copy">
-      <div><span class="kicker">01 · Gli appartamenti</span><h2>Una casa comoda, spaziosa e tutta per te</h2></div>
+      <div><h2>Una casa comoda, spaziosa e tutta per te</h2></div>
       <div>
         <p>Da qui puoi muoverti facilmente in tutta la valle. Avrai il parcheggio privato, spazio per bici e attrezzatura e un appartamento ampio dove rientrare con calma a fine giornata.</p>
         <a class="text-link" href="/appartamenti/casa-tiziana/">Camere, servizi e fotografie · Tiziana →</a>
@@ -47,7 +47,7 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
 
   <div class="home-seasons-wrap"><section class="home-chapter home-seasons" id="esperienze">
     <div class="season-intro">
-      <div><span class="kicker">02 · Val di Sole</span><h2>Vivi la Val di Sole, in ogni stagione</h2></div>
+      <div><h2>Vivi la Val di Sole, in ogni stagione</h2></div>
       <div><p>Qui puoi costruire la vacanza come vuoi. In estate puoi camminare tra laghi e rifugi, pedalare lungo i sentieri e fare rafting sul fiume Noce. In inverno hai Folgarida-Marilleva e il comprensorio di Madonna di Campiglio a pochi minuti. E quando vuoi rallentare, restano paesi, malghe, terme e soprattutto la buona cucina.</p></div></div>
     <div class="home-season-grid">
       <a class="home-season" href="/estate-val-di-sole/"><picture><img src="/photos/attivita-trekking.webp" alt="Estate · Val di Sole" loading="lazy" width="800" height="450" /></picture><div class="season-label"><h3>Estate</h3><span class="season-arrow" aria-hidden="true">↗</span></div><p>Sentieri, laghi, bici e rafting sul Noce.</p></a>
@@ -59,7 +59,7 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
   <section class="home-chapter home-guide" id="consigli">
     <figure class="home-guide-photo"><img src="/photos/Carciato/webp/Paese-760.webp" alt="Carciato, Dimaro Folgarida" loading="lazy" width="760" height="665" /><figcaption>Carciato · Dimaro</figcaption></figure>
     <div class="guide-copy">
-      <span class="kicker">03 · I nostri consigli</span>
+      
       <h2>Le idee giuste, senza perdere ore a cercarle</h2>
     
         <p>Non passare ore tra mappe, blog e mille schede aperte. Abbiamo raccolto attività, escursioni, laghi, ristoranti e posti che conosciamo e consigliamo ai nostri ospiti. Esplora la nostra selezione e costruisci le tue giornate partendo da lì.</p>
@@ -84,44 +84,34 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
       </div></div>
   </section>
 
-  <div class="home-reviews-wrap"><section class="home-chapter home-reviews">
-    <div class="section-head">
-      <div><span class="kicker">04 · Recensioni Google</span><h2>Cosa ne pensano gli ospiti</h2></div>
-      <p>Casa pulita e comoda, certo. Ma soprattutto trovi qualcuno a cui chiedere: per un consiglio, un posto dove mangiare, un'escursione o semplicemente per capire come organizzare al meglio la tua giornata.</p>
+  <div class="home-reviews-wrap"><section class="home-chapter home-reviews" id="recensioni" aria-labelledby="reviews-title">
+    <div class="section-head reviews-heading">
+      <div><h2 id="reviews-title">Cosa ne pensano gli ospiti</h2></div>
+      <div class="reviews-intro"><p>Casa pulita e comoda, certo. Ma soprattutto trovi qualcuno a cui chiedere: per un consiglio, un posto dove mangiare, un'escursione o semplicemente per capire come organizzare al meglio la tua giornata.</p></div>
     </div>
     <div class="reviews-grid">
-      <article class="review-card">
-        <div class="review-stars">★★★★★</div>
+      <article class="review-card review-featured">
+        <div class="review-stars" role="img" aria-label="5 stelle su 5">★★★★★</div>
         <blockquote>“Alloggio molto spazioso, impeccabilmente pulito e dotato di tutto il necessario. La posizione è ideale per chi cerca tranquillità, immersa nella splendida natura della Val di Sole. Il proprietario si è dimostrato estremamente gentile, disponibile e attento a ogni esigenza.”</blockquote>
-        <cite>Mihaela · Google</cite>
+        <cite><strong>Mihaela</strong><span>Google</span></cite>
       </article>
       <article class="review-card">
-        <div class="review-stars">★★★★★</div>
+        <div class="review-stars" role="img" aria-label="5 stelle su 5">★★★★★</div>
         <blockquote>“Appartamento pulito, in ordine e confortevole situato in una posizione favorevole per gli spostamenti nella Val di Sole. Mi ha colpito molto l'accoglienza e gentilezza dei proprietari che si sono dimostrati disponibili per qualsiasi esigenza. Lo consiglio!”</blockquote>
-        <cite>Daniele · Google</cite>
+        <cite><strong>Daniele</strong><span>Google</span></cite>
       </article>
       <article class="review-card">
-        <div class="review-stars">★★★★★</div>
+        <div class="review-stars" role="img" aria-label="5 stelle su 5">★★★★★</div>
         <blockquote>“Ottimo appartamento a Dimaro, posizione ottima per visitare la Val di Sole e dintorni. Le dimensioni e il parcheggio riservato sotto casa lo rendono ideale per famiglie. L'host è sempre stato disponibile e ci ha pure consigliato escursioni e attività. Consigliato!”</blockquote>
-        <cite>Giovanni · Google</cite>
+        <cite><strong>Giovanni</strong><span>Google</span></cite>
       </article>
     </div>
-    <p class="review-note">Le recensioni sono riportate mantenendo il testo originale.</p>
+    <div class="reviews-foot"><p class="review-note">Le recensioni sono riportate mantenendo il testo originale.</p><a class="reviews-all" href={site.maps} target="_blank" rel="noopener noreferrer"><span><strong>Tutte le recensioni</strong><small>su Google Maps</small></span><span class="reviews-arrow" aria-hidden="true">↗</span></a></div>
   </section></div>
 
   <NewsTeaser lang="it" />
 
-  <section class="section" id="contatto">
-    <div class="cta-panel">
-      <div><span class="kicker">Contatto diretto</span><h2>Hai già in mente quando partire?</h2></div>
-      <div class="cta-actions">
-        <p>Lasciaci le date e quante persone sarete per verificare la disponibilità.</p>
-        <a class="pill-button dark" href="/disponibilita/">Richiedi disponibilità →</a>
-        <a class="pill-button ghost" href={whatsappUrl("Buongiorno, vorrei informazioni sulla disponibilità degli appartamenti.")}>Scrivici su WhatsApp →</a>
-        <a class="pill-button ghost" href={`tel:${site.phoneHref}`}>Chiama {site.phoneDisplay}</a>
-      </div>
-    </div>
-  </section>
+  
 
 
 

@@ -22,6 +22,23 @@ try{
   });
   assert.deepEqual(broken,[],'Broken homepage images: '+lang);
   assert.equal(await page.locator('.stay-bar').count(),1);
+  assert.equal(await page.locator('main .kicker').count(),0,'No numbered homepage labels');
+  assert.equal(await page.locator('main #contatto').count(),0,'Remove redundant concluding CTA');
+  assert.equal(await page.locator('.home-reviews .review-card').count(),3);
+  assert.ok((await page.locator('.reviews-all').getAttribute('href')).startsWith('https://maps.app.goo.gl/'));
+  assert.ok(await page.locator('.footer-compact').evaluate(el=>el.getBoundingClientRect().height<150),'Compact footer desktop');
+  assert.equal(await page.locator('.footer-compact').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(217, 240, 110)');
+  assert.ok((await page.locator('.footer-call').getAttribute('href')).startsWith('tel:'));
+  assert.ok((await page.locator('.footer-book').getAttribute('href')).endsWith(lang==='it'?'/disponibilita/':'/'+lang+'/availability/'));
+  await page.locator('.footer-enquiry summary').click();
+  assert.ok(await page.locator('.footer-enquiry-menu a').first().isVisible());
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.footer-enquiry').getAttribute('open'),null);
+  if(screenshots&&lang==='it'){
+    await page.locator('.home-reviews').screenshot({path:screenshots+'/reviews-desktop.png'});
+    await page.locator('.footer-compact').screenshot({path:screenshots+'/footer-desktop.png'});
+  }
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   assert.equal(await page.locator('.home-header .header-topline > *').count(),3);
   assert.ok((await page.locator('.header-call').getAttribute('href')).startsWith('tel:'));
   await page.locator('.header-enquiry summary').click();
@@ -99,6 +116,7 @@ try{
    await page.goto(target,{waitUntil:'networkidle'});
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert.equal(overflow,false,'Horizontal overflow: '+target);
+   assert.ok(await page.locator('.footer-compact').evaluate(el=>el.getBoundingClientRect().height<190),'Compact footer mobile');
    if(!target.includes('?')){
      assert.ok(Math.abs((await page.locator('.home-opening').evaluate(e=>e.getBoundingClientRect().bottom))-844)<2,'Mobile first fold');
      assert.ok(await page.locator('.stay-destination-left').isVisible());

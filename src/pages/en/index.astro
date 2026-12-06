@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import AvailabilityRequest from '../../components/AvailabilityRequest.astro';
 import NewsTeaser from '../../components/NewsTeaser.astro';
-import { site, whatsappUrl } from '../../data/site.js';
+import { site } from '../../data/site.js';
 
 const title = 'Appartamenti Tiziana | Holiday apartment in Dimaro, Val di Sole';
 const description = "Holiday apartments in Val di Sole, Trentino. Tiziana and Marco, private parking, pets welcome and direct contact.";
@@ -36,7 +36,7 @@ const homePhotos = [
 
   <section class="home-chapter home-house" id="casa">
     <div class="house-copy">
-      <div><span class="kicker">01 · Apartments</span><h2>A comfortable, spacious home all to yourself</h2></div>
+      <div><h2>A comfortable, spacious home all to yourself</h2></div>
       <div>
         <p>From here you can move easily around the whole valley. You will have private parking, space for bikes and equipment and a spacious apartment to come back to at the end of the day.</p>
         <a class="text-link" href="/en/casa-tiziana/">Rooms, facilities and photos · Tiziana →</a>
@@ -47,7 +47,7 @@ const homePhotos = [
 
   <div class="home-seasons-wrap"><section class="home-chapter home-seasons" id="esperienze">
     <div class="season-intro">
-      <div><span class="kicker">02 · Val di Sole</span><h2>Experience Val di Sole in every season</h2></div>
+      <div><h2>Experience Val di Sole in every season</h2></div>
       <div><p>You can shape your holiday exactly as you like. In summer you can walk among lakes and mountain huts, ride the trails and go rafting on the Noce river. In winter, Folgarida-Marilleva and the Madonna di Campiglio ski area are only a few minutes away. And when you want to slow down, there are villages, alpine dairies, thermal baths and, above all, great food.</p></div></div>
     <div class="home-season-grid">
       <a class="home-season" href="/en/summer-val-di-sole/"><picture><img src="/photos/attivita-trekking.webp" alt="Summer · Val di Sole" loading="lazy" width="800" height="450" /></picture><div class="season-label"><h3>Summer</h3><span class="season-arrow" aria-hidden="true">↗</span></div><p>Trails, lakes, cycling and rafting on the Noce.</p></a>
@@ -59,7 +59,7 @@ const homePhotos = [
   <section class="home-chapter home-guide" id="consigli">
     <figure class="home-guide-photo"><img src="/photos/Carciato/webp/Paese-760.webp" alt="Carciato, Dimaro Folgarida" loading="lazy" width="760" height="665" /><figcaption>Carciato · Dimaro</figcaption></figure>
     <div class="guide-copy">
-      <span class="kicker">03 · Our recommendations</span>
+      
       <h2>The right ideas, without spending hours searching</h2>
     
         <p>Don’t spend hours jumping between maps, blogs and a dozen open tabs. We’ve collected activities, hikes, lakes, restaurants and places we know and recommend to our guests. Explore our selection and use it as a starting point to plan your days.</p>
@@ -84,44 +84,34 @@ const homePhotos = [
       </div></div>
   </section>
 
-  <div class="home-reviews-wrap"><section class="home-chapter home-reviews">
-    <div class="section-head">
-      <div><span class="kicker">04 · Google reviews</span><h2>What our guests think</h2></div>
-      <p>A clean and comfortable home, of course. But above all, you will find someone you can ask: for a recommendation, a place to eat, a hike or simply some help planning your day.</p>
+  <div class="home-reviews-wrap"><section class="home-chapter home-reviews" id="recensioni" aria-labelledby="reviews-title">
+    <div class="section-head reviews-heading">
+      <div><h2 id="reviews-title">What our guests think</h2></div>
+      <div class="reviews-intro"><p>A clean and comfortable home, of course. But above all, you will find someone you can ask: for a recommendation, a place to eat, a hike or simply some help planning your day.</p></div>
     </div>
     <div class="reviews-grid">
-      <article class="review-card">
-        <div class="review-stars">★★★★★</div>
+      <article class="review-card review-featured">
+        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
         <blockquote>“Very spacious accommodation, spotlessly clean and equipped with everything you need. The location is ideal for anyone looking for peace and quiet, surrounded by the beautiful nature of Val di Sole. The owner was extremely kind, helpful and attentive to every need.”</blockquote>
-        <cite>Mihaela · Google</cite>
+        <cite><strong>Mihaela</strong><span>Google</span></cite>
       </article>
       <article class="review-card">
-        <div class="review-stars">★★★★★</div>
+        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
         <blockquote>“Clean, tidy and comfortable apartment in a convenient location for getting around Val di Sole. I was especially impressed by the warm welcome and kindness of the owners, who were available for anything we needed. Highly recommended!”</blockquote>
-        <cite>Daniele · Google</cite>
+        <cite><strong>Daniele</strong><span>Google</span></cite>
       </article>
       <article class="review-card">
-        <div class="review-stars">★★★★★</div>
+        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
         <blockquote>“Great apartment in Dimaro, in an excellent location for exploring Val di Sole and the surrounding area. Its size and the reserved parking right below the house make it ideal for families. The host was always available and even recommended hikes and activities. Recommended!”</blockquote>
-        <cite>Giovanni · Google</cite>
+        <cite><strong>Giovanni</strong><span>Google</span></cite>
       </article>
     </div>
-    <p class="review-note">The reviews have been translated from the original text.</p>
+    <div class="reviews-foot"><p class="review-note">The reviews have been translated from the original text.</p><a class="reviews-all" href={site.maps} target="_blank" rel="noopener noreferrer"><span><strong>All reviews</strong><small>on Google Maps</small></span><span class="reviews-arrow" aria-hidden="true">↗</span></a></div>
   </section></div>
 
   <NewsTeaser lang="en" />
 
-  <section class="section" id="contatto">
-    <div class="cta-panel">
-      <div><span class="kicker">Direct contact</span><h2>Do you already know when you would like to come?</h2></div>
-      <div class="cta-actions">
-        <p>Send us your dates and number of guests to check availability.</p>
-        <a class="pill-button dark" href="/en/availability/">Ask about availability →</a>
-        <a class="pill-button ghost" href={whatsappUrl("Hello, I would like to enquire about apartment availability.")}>Message us on WhatsApp →</a>
-        <a class="pill-button ghost" href={`tel:${site.phoneHref}`}>Call {site.phoneDisplay}</a>
-      </div>
-    </div>
-  </section>
+  
 
 
 </BaseLayout>

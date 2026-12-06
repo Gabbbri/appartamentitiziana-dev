@@ -2,7 +2,7 @@
 const { lang = 'it' } = Astro.props;
 const copy = lang === 'de'
   ? {
-      kicker: '05 · Neuigkeiten',
+
       title: 'Was gibt es Neues bei Casa Tiziana?',
       text: 'Bei Casa Tiziana hören wir auf die Anregungen unserer Gäste und machen daraus Saison für Saison kleine Verbesserungen. Entdecke, was wir uns für deinen nächsten Aufenthalt überlegt haben.',
       link: 'Alle Neuigkeiten entdecken →',
@@ -10,14 +10,14 @@ const copy = lang === 'de'
     }
   : lang === 'en'
     ? {
-        kicker: '05 · News',
+
         title: 'What’s new at Casa Tiziana?',
         text: 'At Casa Tiziana, we listen to our guests’ suggestions and turn them into small improvements, season after season. Discover what we have added to make your next stay even more enjoyable.',
         link: 'Discover all the latest news →',
         href: '/en/news/',
       }
     : {
-        kicker: '05 · Novità',
+
         title: 'Cosa c’è di nuovo a Casa Tiziana?',
         text: 'A Casa Tiziana ascoltiamo i consigli dei nostri ospiti e li trasformiamo in piccoli miglioramenti, stagione dopo stagione. Scopri cosa abbiamo pensato per rendere il prossimo soggiorno ancora più piacevole.',
         link: 'Scopri tutte le novità →',
@@ -26,7 +26,7 @@ const copy = lang === 'de'
 ---
 <section class="section">
   <div class="section-head">
-    <div><span class="kicker">{copy.kicker}</span><h2>{copy.title}</h2></div>
+    <div><h2>{copy.title}</h2></div>
     <div>
       <p>{copy.text}</p>
       <a class="text-link" href={copy.href}>{copy.link}</a>

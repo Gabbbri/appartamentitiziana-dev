@@ -2,26 +2,92 @@
 import { site, whatsappUrl } from '../data/site.js';
 const { lang = 'it' } = Astro.props;
 const text = lang === 'de'
-  ? { line: 'Dein Urlaub im Val di Sole beginnt hier', contact: 'Direkter Kontakt', call: 'Telefon', directions: 'Anfahrt' }
+  ? { enquiry:'Anfrage', call:'Anrufen', book:'Buchen', contact:'Kontakt', mail:'E-Mail', message:'Guten Tag, ich möchte Informationen zu Ihren Ferienwohnungen.' }
   : lang === 'en'
-    ? { line: 'Your holiday in Val di Sole starts here', contact: 'Direct contact', call: 'Call', directions: 'Directions' }
-    : { line: 'La tua vacanza in Val di Sole comincia da qui', contact: 'Contatto diretto', call: 'Chiama', directions: 'Indicazioni' };
-const whatsappMessage = lang === 'de' ? 'Hallo! Ich hätte gerne Informationen über Casa Tiziana.' : lang === 'en' ? 'Hi! I would like some information about Casa Tiziana.' : 'Ciao! Vorrei informazioni su Casa Tiziana.';
+    ? { enquiry:'Enquiry', call:'Call', book:'Book', contact:'Contact', mail:'Email', message:'Hello, I would like information about your apartments.' }
+    : { enquiry:'Richiesta', call:'Chiama', book:'Prenota', contact:'Contatti', mail:'Email', message:'Buongiorno, vorrei informazioni sugli appartamenti.' };
+const home = lang === 'it' ? '/' : '/'+lang+'/';
+const availabilityHref = lang === 'it' ? '/disponibilita/' : home+'availability/';
 ---
-<footer class="site-footer">
-  <div>
-    <p class="footer-kicker">APPARTAMENTI TIZIANA · DIMARO FOLGARIDA</p>
-    <h2>{text.line}</h2>
+<footer class="site-footer footer-compact" id="contatto">
+  <div class="footer-inner">
+    <a class="footer-identity" href={home} aria-label="Appartamenti Tiziana — Trentino">
+      <svg class="footer-symbol" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 42 24 20l9 12 8-10 16 20" />
+        <path d="M18 43h28v13H18z" />
+      </svg>
+      <span class="footer-wordmark">Appartamenti Tiziana<span>Trentino</span></span>
+    </a>
+    <nav class="footer-links" aria-label={text.contact}>
+      <details class="footer-enquiry">
+        <summary>{text.enquiry}<span aria-hidden="true">⌄</span></summary>
+        <div class="footer-enquiry-menu">
+          <a href={whatsappUrl(text.message)}>WhatsApp<span aria-hidden="true">↗</span></a>
+          <a href={`mailto:${site.email}`}>{text.mail}<span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+      <a class="footer-call" href={`tel:${site.phoneHref}`}>{text.call}<span aria-hidden="true">↗</span></a>
+      <a class="footer-book" href={availabilityHref}>{text.book}<span aria-hidden="true">↗</span></a>
+    </nav>
   </div>
-  <div class="footer-contact">
-    <p>{text.contact}</p>
-    <a href={whatsappUrl(whatsappMessage)}>WhatsApp · {site.phoneDisplay}</a>
-    <a href={`tel:${site.phoneHref}`}>{text.call} · {site.phoneDisplay}</a>
-    <a href={`mailto:${site.email}`}>Email · {site.email}</a>
-    <a href={site.maps} target="_blank" rel="noreferrer">{text.directions} · {site.addressShort}</a>
-  </div>
-  <div class="footer-bottom">
+  <div class="footer-meta">
     <span>© {new Date().getFullYear()} Appartamenti Tiziana</span>
-    <span>Carciato · Dimaro Folgarida · Val di Sole · Trentino</span>
+    <span>Val di Sole · Trentino</span>
   </div>
 </footer>
+
+<style is:global>
+/* A compact signature, shared by every page. */
+body footer.site-footer.footer-compact {
+  display:block;
+  background:var(--lime);
+  color:var(--ink);
+  padding:0 clamp(20px,4.2vw,72px);
+  border:0;
+}
+.footer-compact .footer-inner,.footer-compact .footer-meta{max-width:1616px;margin-inline:auto}
+.footer-compact .footer-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  min-height:88px;padding:13px 0;
+}
+.footer-compact .footer-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.footer-compact .footer-symbol{width:45px;height:45px;flex-shrink:0}
+.footer-compact .footer-wordmark{display:flex;flex-direction:column;gap:5px;font-weight:720;font-size:clamp(1rem,1.55vw,1.35rem);line-height:1.04;letter-spacing:-.04em}
+.footer-compact .footer-wordmark>span{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.footer-compact .footer-links{display:flex;align-items:stretch;gap:0;min-width:0}
+.footer-compact .footer-links>a,.footer-compact .footer-enquiry>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2.4vw,36px);
+  padding:10px clamp(15px,2.3vw,34px);font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750;
+  white-space:nowrap;cursor:pointer;min-height:44px;
+}
+.footer-compact .footer-links>a{border-left:1px solid rgba(17,34,30,.23)}
+.footer-compact .footer-links>a:last-child{padding-right:0}
+.footer-compact .footer-links>a:hover,.footer-compact .footer-enquiry>summary:hover{text-decoration:underline;text-underline-offset:5px}
+.footer-compact .footer-links>a>span,.footer-compact .footer-enquiry>summary>span{font-size:1.05rem;font-weight:450}
+.footer-compact .footer-enquiry{position:relative}
+.footer-compact .footer-enquiry>summary{list-style:none}
+.footer-compact .footer-enquiry>summary::-webkit-details-marker{display:none}
+.footer-compact .footer-enquiry-menu{position:absolute;bottom:calc(100% + 6px);left:0;z-index:10;min-width:165px;background:var(--paper);border:1px solid var(--line);border-bottom:3px solid var(--lime);padding:4px 12px;box-shadow:0 6px 24px rgba(17,34,30,.16)}
+.footer-compact .footer-enquiry-menu a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:42px;font-size:.81rem;font-weight:650}
+.footer-compact .footer-enquiry-menu a+a{border-top:1px solid var(--line)}
+.footer-compact .footer-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0 11px;border-top:1px solid rgba(17,34,30,.21);font-size:.68rem;letter-spacing:.015em;color:#364326}
+.footer-compact :is(a,summary):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:680px){
+  body footer.site-footer.footer-compact{padding-inline:20px}
+  .footer-compact .footer-inner{min-height:0;flex-direction:column;align-items:flex-start;gap:5px;padding:14px 0 9px}
+  .footer-compact .footer-symbol{width:37px;height:37px}
+  .footer-compact .footer-links{width:100%;margin-top:5px}
+  .footer-compact .footer-links>a,.footer-compact .footer-enquiry{flex:1;min-width:0}
+  .footer-compact .footer-links>a,.footer-compact .footer-enquiry>summary{font-size:.72rem;letter-spacing:.04em;gap:5px;padding:5px 12px;min-height:40px}
+  .footer-compact .footer-enquiry>summary{padding-left:0}
+  .footer-compact .footer-links>a:last-child{padding-right:0}
+  .footer-compact .footer-meta{font-size:.62rem;padding-block:9px}
+}
+</style>
+<script>
+  const enquiry = document.querySelector('.footer-enquiry');
+  if (enquiry) {
+    document.addEventListener('click', event => { if (!enquiry.contains(event.target)) enquiry.removeAttribute('open'); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && enquiry.hasAttribute('open')) { enquiry.removeAttribute('open'); enquiry.querySelector('summary')?.focus(); } });
+  }
+</script>
