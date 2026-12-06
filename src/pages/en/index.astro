@@ -1,4 +1,5 @@
 ---
+import AvailabilityRequest from '../../components/AvailabilityRequest.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import FeatureStrip from '../../components/FeatureStrip.astro';
@@ -29,7 +30,7 @@ const homePhotos = [
         <p class="hero-lede">Casa Tiziana is in Carciato, in a quiet corner of Dimaro Folgarida. From here you are close to the centre and have the whole Val di Sole ahead of you: hiking, biking, rafting and skiing.</p>
         <div class="hero-actions">
           <a class="pill-button" href="/en/casa-tiziana/">Discover Casa Tiziana →</a>
-          <a class="pill-button ghost" href="/en/availability/">Ask about availability</a>
+          <a class="pill-button ghost" href="#richiesta">Ask about availability</a>
         </div>
       </div>
       <div class="hero-place">
@@ -39,8 +40,8 @@ const homePhotos = [
     </div>
   </section>
 
-  <section class="place-strip" aria-label="Location">
-    <span>CARCIATO</span><i>→</i><span>DIMARO FOLGARIDA</span><i>→</i><span>VAL DI SOLE</span><i>→</i><span>TRENTINO</span>
+  <section class="home-enquiry" id="richiesta">
+    <AvailabilityRequest lang="en" />
   </section>
 
   <section class="section" id="casa">
@@ -63,22 +64,22 @@ const homePhotos = [
     </div>
 
     <div class="activity-teasers">
-      <article class="activity-teaser">
+      <a class="activity-teaser" href="/en/summer-val-di-sole/" aria-label="Explore summer">
         <img src="/photos/attivita-trekking.webp" alt="Hiking in the Dolomites in Trentino" loading="lazy" />
-        <div><span>Summer</span><h3>Hiking</h3><p>From the easiest walks to full days at altitude among lakes, woods and mountain huts.</p></div>
-      </article>
-      <article class="activity-teaser">
+        <div><span>Summer</span><h3>Hiking</h3><p>From the easiest walks to full days at altitude among lakes, woods and mountain huts.</p><b>Explore summer →</b></div>
+      </a>
+      <a class="activity-teaser" href="/en/summer-val-di-sole/" aria-label="Explore summer">
         <img src="/photos/attivita-rafting.webp" alt="Rafting on a mountain river" loading="lazy" />
-        <div><span>Noce river</span><h3>Rafting</h3><p>Rapids, water and one of the most characteristic experiences in Val di Sole.</p></div>
-      </article>
-      <article class="activity-teaser">
+        <div><span>Noce river</span><h3>Rafting</h3><p>Rapids, water and one of the most characteristic experiences in Val di Sole.</p><b>Explore summer →</b></div>
+      </a>
+      <a class="activity-teaser" href="/en/summer-val-di-sole/" aria-label="Explore summer">
         <img src="/photos/attivita-bike.webp" alt="Mountain biking in the Italian Alps" loading="lazy" />
-        <div><span>Bike</span><h3>Bike and MTB</h3><p>A cycle path for the whole family, trails and single tracks if you are looking for something more dynamic.</p></div>
-      </article>
-      <article class="activity-teaser">
+        <div><span>Bike</span><h3>Bike and MTB</h3><p>A cycle path for the whole family, trails and single tracks if you are looking for something more dynamic.</p><b>Explore summer →</b></div>
+      </a>
+      <a class="activity-teaser" href="/en/winter-val-di-sole/" aria-label="Explore winter">
         <img src="/photos/inverno-val-di-sole-1600.webp" alt="Snow-covered alpine landscape in Trentino" loading="lazy" />
-        <div><span>Winter</span><h3>Ski and snow</h3><p>From Folgarida-Marilleva to the ski area connected with Madonna di Campiglio and Pinzolo.</p></div>
-      </article>
+        <div><span>Winter</span><h3>Ski and snow</h3><p>From Folgarida-Marilleva to the ski area connected with Madonna di Campiglio and Pinzolo.</p><b>Explore winter →</b></div>
+      </a>
     </div>
     <a class="text-link bright-link" href="/en/val-di-sole/">Discover Val di Sole →</a>
   </section>
