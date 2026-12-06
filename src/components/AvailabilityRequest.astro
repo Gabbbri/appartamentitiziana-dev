@@ -223,6 +223,27 @@ body:has(.stay-details) .site-footer .footer-bottom span:last-child{display:none
 
 
 .stay-picker{box-shadow:0 6px 16px rgba(20,29,25,.15),0 18px 48px rgba(20,29,25,.15)}
+
+/* 07 — compact travel desk with softly contrasted fields. */
+.stay-bar .stay-fields{min-height:90px;column-gap:5px}
+.stay-bar .stay-field,.stay-bar .stay-field:first-child{background:#eeede7;border:0;min-height:60px;padding:7px 17px;gap:3px}
+.stay-bar .stay-field label{font-size:.72rem}
+.stay-bar .stay-submit{min-height:60px;margin-left:10px}
+.stay-picker-grid button.range-start{background:#dce7b7;color:var(--ink);font-weight:700}
+.stay-picker-grid button.range-start:disabled{color:var(--ink);opacity:1}
+.stay-picker-grid button.range-end{background:#a9c83d;color:#182315;font-weight:780}
+.stay-picker-grid button.in-range{background:#edf3d5}
+@media(max-width:850px){
+ .stay-bar .stay-fields{min-height:0;padding:7px 0 9px;column-gap:4px}
+ .stay-bar .stay-field,.stay-bar .stay-field:first-child{min-height:49px;padding:5px 8px;gap:2px}
+ .stay-bar .stay-submit{min-height:44px;margin:5px auto 0}
+}
+@media(max-width:520px){
+ .stay-bar .stay-field,.stay-bar .stay-field:first-child{min-height:45px;padding:4px 3px}
+ .stay-bar .stay-field label{font-size:.62rem}
+ .stay-bar .stay-submit{min-height:42px}
+}
+
 </style>
 
 <script>
@@ -304,16 +325,21 @@ document.querySelectorAll('[data-stay]').forEach(root=>{
         const button=document.createElement('button');button.type='button';button.textContent=String(n);
         button.disabled=value<lower();button.dataset.day=value;button.setAttribute('aria-label',fmt(value));
         button.setAttribute('aria-pressed',String(value===active.value));
-        if(value===a.value||value===d.value)button.classList.add('range-edge');
-        else if(value>a.value&&value<d.value)button.classList.add('in-range');
-        if(value===today)button.classList.add('is-today');
+        if(active===a){
+          if(value===a.value)button.classList.add('range-edge');
+        }else{
+          if(value===a.value)button.classList.add('range-edge','range-start');
+          else if(value===d.value)button.classList.add('range-edge','range-end');
+          else if(value>a.value&&value<d.value)button.classList.add('in-range');
+        }
+        if(value===today&&active===d)button.classList.add('is-today');
         button.addEventListener('click',()=>{
           active.value=value;active.dispatchEvent(new Event('input',{bubbles:true}));active.dispatchEvent(new Event('change',{bubbles:true}));
           closePicker(true);
         });
         grid.append(button);
       }
-      const minimum=parse(lower());minimum.setDate(1);
+      const minimum=parse(active===d?(a.value||today):today);minimum.setDate(1);
       prev.disabled=view<=minimum;
     }
     function openPicker(field){

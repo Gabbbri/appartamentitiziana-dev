@@ -42,10 +42,28 @@ try{
   await page.locator('[data-date-display=arrival]').click();
   assert.ok(await page.locator('.stay-picker').isVisible());
   assert.ok(await page.locator('.stay-picker-grid button').count()>27);
+  assert.equal(await page.locator('.stay-picker-grid .range-edge').count(),1);
+  assert.equal(await page.locator('.stay-picker-grid .in-range').count(),0);
+  assert.equal(await page.locator('.home-destination-marks img').count(),2);
+  assert.ok(await page.locator('.home-destination-marks').isVisible());
+  assert.ok(await page.locator('.stay-bar').evaluate(e=>e.getBoundingClientRect().height<100),'Compact desktop strip');
+
   if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/cover-calendar.png'});
   await page.locator('.stay-picker-grid [data-day="'+defaults[0]+'"]').click();
   assert.equal(await page.locator('.stay-picker').isVisible(),false);
   assert.equal(await page.locator('[name=arrival]').inputValue(),defaults[0]);
+  await page.locator('[data-date-display=departure]').click();
+  assert.ok(await page.locator('.stay-picker-grid [data-day="'+defaults[1]+'"].range-end').isVisible());
+  if(defaults[0].slice(0,7)===defaults[1].slice(0,7)){
+    assert.equal(await page.locator('.stay-picker-grid .range-start').count(),1);
+    assert.equal(await page.locator('.stay-picker-grid .in-range').count(),6);
+  }else{
+    await page.locator('[data-picker-prev]').click();
+    assert.equal(await page.locator('.stay-picker-grid .range-start').count(),1);
+  }
+  if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/departure-calendar.png'});
+  await page.keyboard.press('Escape');
+
   if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/cover-desktop.png'});
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
   await page.locator('.stay-bar [name=arrival]').fill(arrival);
