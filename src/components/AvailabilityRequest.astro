@@ -112,6 +112,22 @@ const suffix = compact ? 'bar' : 'details';
 @media(max-width:850px){.stay-workspace{grid-template-columns:1fr;gap:32px}.stay-bar .stay-fields{grid-template-columns:1fr 1fr .75fr}.stay-bar .stay-submit{grid-column:1/-1;margin:0 0 15px;min-height:44px}.stay-months{gap:16px}.stay-field{padding-inline:14px}.stay-confirm{align-items:flex-start}}
 @media(max-width:520px){.stay-bar{padding-inline:16px}.stay-field{padding:12px 8px;gap:5px}.stay-field label{font-size:.59rem;letter-spacing:.06em}.stay-field input,.stay-field select{font-size:.77rem;min-height:34px}.stay-bar .stay-submit{margin-bottom:12px}.stay-months{grid-template-columns:1fr;gap:14px}.stay-days button{height:36px}.stay-workspace{margin-top:28px}.stay-details{padding-inline:20px;padding-bottom:45px}.stay-confirm{flex-direction:column;gap:13px;margin-top:24px}.stay-confirm .stay-submit{width:100%}.stay-option{padding:14px 12px}.stay-section-title{font-size:1.8rem}}
 @media(prefers-reduced-motion:reduce){.stay-submit{transition:none}}
+
+/* Keep the request page a focused task, including its closing contact strip. */
+body:has(.stay-details) .site-footer{padding:32px clamp(20px,5vw,76px) 20px;gap:14px 40px;grid-template-columns:.75fr 1.25fr;align-items:start}
+body:has(.stay-details) .site-footer h2{display:none}
+body:has(.stay-details) .site-footer .footer-kicker{margin:0;color:var(--lime);font-size:.76rem;line-height:1.6}
+body:has(.stay-details) .site-footer .footer-contact p{margin:0 0 7px;font-size:.8rem}
+body:has(.stay-details) .site-footer .footer-contact a{font-size:.82rem;line-height:1.45}
+body:has(.stay-details) .site-footer .footer-contact a:last-child{display:none}
+body:has(.stay-details) .site-footer .footer-bottom{padding-top:14px;margin-top:8px;font-size:.7rem}
+body:has(.stay-details) .site-footer .footer-bottom span:last-child{display:none}
+@media(max-width:520px){
+ .stay-months>section:nth-child(2){display:none}
+ .stay-days button{height:40px}
+ body:has(.stay-details) .site-footer{grid-template-columns:1fr;padding-block:26px 18px;gap:16px}
+}
+
 </style>
 
 <script>
