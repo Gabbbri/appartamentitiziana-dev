@@ -24,12 +24,12 @@ for file in root.rglob("*"):
 # Allow crawlers to read the existing noindex meta tags.
 (root / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
 (root / "sitemap.xml").unlink(missing_ok=True)
-# Staging must not advertise a sitemap belonging to the production site.
+# Normalize robots directives on every page, including legacy redirects.
 for file in root.rglob("*.html"):
     html = file.read_text(encoding="utf-8")
     html = re.sub(r'<link\b[^>]*rel="sitemap"[^>]*>', '', html)
-    if 'name="robots"' not in html:
-        html = html.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
-    if not re.search(r'name="robots" content="noindex,\s*nofollow"', html):
-        raise SystemExit(f"Missing noindex: {file}")
+    html = re.sub(r'<meta\b(?=[^>]*\bname\s*=\s*["\x27](?:robots|googlebot)["\x27])[^>]*>', '', html, flags=re.I)
+    html, count = re.subn(r'<head\b[^>]*>', lambda m: m.group(0) + '<meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">', html, count=1, flags=re.I)
+    if count != 1:
+        raise SystemExit(f"Missing head: {file}")
     file.write_text(html, encoding="utf-8")
