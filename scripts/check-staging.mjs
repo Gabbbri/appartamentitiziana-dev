@@ -26,7 +26,10 @@ try{
   assert.equal(await page.locator('.seasons-editorial p').count(),0,'Season diptych without activity lists');
   assert.deepEqual(await page.locator('.seasons-editorial .home-season img').evaluateAll(imgs=>imgs.map(img=>img.getAttribute('src').split('/').pop())),['summer-home-approved.webp','winter-home-approved.webp']);
   assert.ok(await page.locator('.seasons-editorial .season-label').evaluateAll(labels=>labels.every(el=>getComputedStyle(el).position==='static')),'Photo captions must remain outside images');
-  assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<465),'Compact desktop seasons');
+  const seasonHeight=await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height);
+  console.log('Season diptych '+lang+': '+seasonHeight+'px');
+  if(screenshots&&lang==='it')await page.locator('.seasons-editorial').screenshot({path:screenshots+'/seasons-desktop.png'});
+  assert.ok(seasonHeight<465,'Compact desktop seasons: '+seasonHeight);
   assert.equal(await page.locator('.guest-review cite').filter({hasText:'Cristina'}).count(),1);
   assert.equal(await page.locator('.guest-review').filter({has:page.locator('cite',{hasText:'Giada'})}).locator('.guest-review-stars').count(),0);
   assert.equal(await page.locator('main .section-head h2').filter({hasText:/Cosa c’è di nuovo|What’s new at Casa Tiziana|Was gibt es Neues/}).count(),0);
@@ -42,7 +45,7 @@ try{
     assert.equal(await journal.locator('.journal-photo-button').count(),summer?9:3);
     assert.equal(await journal.locator('.journal-placeholder').count(),summer?1:2);
     assert.equal(await journal.locator('.home-header').count(),1);
-    assert.deepEqual(await journal.locator('.home-header a[href$="#casa"]').count(),2);
+    assert.equal(await journal.locator('.home-header a[href$="#casa"]').count(),2);
     await journal.locator('.journal-photo-button').first().click();
     assert.ok(await journal.locator('[data-journal-lightbox]').isVisible());
     await journal.keyboard.press('Escape');
