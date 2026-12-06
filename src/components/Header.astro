@@ -1,5 +1,6 @@
 ---
-const { lang = 'it', alternatePaths = { it: '/', en: '/en/', de: '/de/' } } = Astro.props;
+import { site, whatsappUrl } from '../data/site.js';
+const { homeHero = false, lang = 'it', alternatePaths = { it: '/', en: '/en/', de: '/de/' } } = Astro.props;
 const base = lang === 'it' ? '' : `/${lang}`;
 const labels = lang === 'de'
   ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole erleben', guide:'Unsere Tipps', news:'Neuigkeiten', availability:'Anfragen', contact:'Kontakt' }
@@ -23,10 +24,16 @@ const menuRoutes = lang === 'it'
       [lang === 'de' ? '/de/neuigkeiten/' : '/en/news/', labels.news],
     ];
 
+const homeLabels = lang === 'de' ? {apartments:'Ferienwohnungen',live:'Val di Sole',guide:'Unsere Tipps',news:'Neuigkeiten',contact:'Kontakt'} : lang === 'en' ? {apartments:'Apartments',live:'Val di Sole',guide:'Our tips',news:'News',contact:'Contact'} : {apartments:'Appartamenti',live:'Val di Sole',guide:'I nostri consigli',news:'Novità',contact:'Contatti'};
 const availabilityHref = lang === 'it' ? '/disponibilita/' : `${base}/availability/`;
 const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
 ---
-<header class="site-header">
+<header class:list={['site-header', homeHero && 'home-header']}>
+  {homeHero && <div class="header-topline" aria-label={homeLabels.contact}>
+    <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+    <a href={`mailto:${site.email}`}><span class="contact-email-full">{site.email}</span><span class="contact-email-short">Email</span></a>
+    <a href={whatsappUrl(lang === 'de' ? 'Guten Tag, ich möchte Informationen zu Ihren Ferienwohnungen.' : lang === 'en' ? 'Hello, I would like information about your apartments.' : 'Buongiorno, vorrei informazioni sugli appartamenti.')}>WhatsApp</a>
+  </div>}
   <a class="brand" href={`${base}/`} aria-label="Appartamenti Tiziana, home">
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 64 64" role="img">
@@ -41,7 +48,13 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
   </a>
 
   <nav class="desktop-nav" aria-label={lang === 'de' ? 'Hauptnavigation' : lang === 'en' ? 'Main navigation' : 'Navigazione principale'}>
-    {menuRoutes.map(([href,label]) => <a href={href}>{label}</a>)}
+    {homeHero ? <>
+      <a href="#casa">{homeLabels.apartments}</a>
+      <a href={menuRoutes[2][0]}>{homeLabels.live}</a>
+      <a href={menuRoutes[3][0]}>{homeLabels.guide}</a>
+      <a href={menuRoutes[4][0]}>{homeLabels.news}</a>
+      <a href={contactHref}>{homeLabels.contact}</a>
+    </> : menuRoutes.map(([href,label]) => <a href={href}>{label}</a>)}
   </nav>
 
   <div class="header-actions">
@@ -51,15 +64,15 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
       <a class:list={[lang === 'de' && 'active']} href={alternatePaths.de ?? '/de/'}>DE</a>
     </div>
 
-    <a class="header-quick availability-quick" href={availabilityHref}>
+    {!homeHero && <a class="header-quick availability-quick" href={availabilityHref}>
       <span class="quick-label">{labels.availability}</span>
       <span aria-hidden="true">↗</span>
-    </a>
+    </a>}
 
-    <a class="header-quick contact-quick" href={contactHref}>
+    {!homeHero && <a class="header-quick contact-quick" href={contactHref}>
       <span class="quick-label">{labels.contact}</span>
       <span aria-hidden="true">→</span>
-    </a>
+    </a>}
 
     <details class="mobile-menu">
       <summary aria-label={lang === 'de' ? 'Menü öffnen' : lang === 'en' ? 'Open menu' : 'Apri il menu'}><span></span><span></span><span></span></summary>
@@ -73,3 +86,15 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
     </details>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector('.home-header');
+  if (header) {
+    const update = () => header.classList.toggle('is-scrolled', window.scrollY > 90);
+    update();
+    window.addEventListener('scroll', update, {passive:true});
+    header.querySelectorAll('.mobile-menu-panel a').forEach(link => link.addEventListener('click', () => {
+      header.querySelector('details.mobile-menu')?.removeAttribute('open');
+    }));
+  }
+</script>
