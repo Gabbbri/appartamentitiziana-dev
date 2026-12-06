@@ -12,10 +12,15 @@ const end=new Date(start);end.setUTCDate(end.getUTCDate()+5);
 const arrival=iso(start),departure=iso(end);
 try{
  for(const lang of ['it','en','de']){
-  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  const page=await browser.newPage({viewport:{width:1440,height:900},locale:({it:'it-IT',en:'en-GB',de:'de-DE'})[lang]});
   const path=lang==='it'?'':lang+'/';
   await page.goto(base+path,{waitUntil:'networkidle'});
   assert.equal(await page.locator('.home-house .photo-grid figure').count(),5);
+  const broken=await page.locator('main img').evaluateAll(async images=>{
+    await Promise.all(images.map(async img=>{img.loading='eager';try{await img.decode()}catch{}}));
+    return images.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src);
+  });
+  assert.deepEqual(broken,[],'Broken homepage images: '+lang);
   assert.equal(await page.locator('.stay-bar').count(),1);
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
   await page.locator('.stay-bar [name=arrival]').fill(arrival);
@@ -34,7 +39,7 @@ try{
   assert.ok((await page.locator('[data-summary]').textContent()).includes('5'));
   if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/availability-desktop.png',fullPage:true});
   // Verify outbound message without sending it.
-  await page.route('https://wa.me/**',r=>r.abort());
+  await page.route('https://wa.me/**',r=>r.fulfill({status:200,body:'Test only'}));
   const request=page.waitForRequest(r=>r.url().startsWith('https://wa.me/'));
   await page.locator('.stay-confirm button').click();
   const url=new URL((await request).url());
