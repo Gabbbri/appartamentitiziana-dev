@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AvailabilityRequest from '../components/AvailabilityRequest.astro';
 const alternatePaths = { it: '/disponibilita/', en: '/en/availability/', de: '/de/availability/' };
 ---
-<BaseLayout title="Richiedi disponibilità Casa Tiziana | Appartamenti Tiziana" description="Richiedi disponibilità per Casa Tiziana a Dimaro, Val di Sole, e chiedi direttamente disponibilità e prezzo per il tuo soggiorno." {alternatePaths}>
-  <header class="page-hero availability-hero">
-    <span class="kicker">Casa Tiziana · Val di Sole</span>
-    <h1 class="page-title">Trova le date giuste per il tuo soggiorno</h1>
-    <p class="page-lede">Scegli le date e richiedi disponibilità e prezzi per la tua vacanza.</p>
-  </header>
-  <section class="section availability-section"><AvailabilityRequest lang="it" /></section>
+<BaseLayout lang="it" title="Disponibilità | Appartamenti Tiziana" description="Richiesta di disponibilità e prezzo per gli appartamenti Tiziana e Marco in Val di Sole." {alternatePaths} canonicalPath="/disponibilita/">
+  <header class="stay-page-heading"><span class="kicker">Appartamenti Tiziana · Val di Sole</span><h1>Disponibilità</h1></header>
+  <AvailabilityRequest lang="it" />
 </BaseLayout>
+<style>
+.stay-page-heading{max-width:1450px;margin:auto;padding:clamp(35px,5vw,74px) clamp(20px,5vw,76px) 28px;color:var(--forest)}
+.stay-page-heading h1{font:400 clamp(3rem,5.5vw,5.8rem)/1 Georgia,'Times New Roman',serif;letter-spacing:-.05em;margin:12px 0 0}
+</style>
