@@ -1,0 +1,52 @@
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+
+const base='http://127.0.0.1:8765/appartamentitiziana-dev/';
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+const screenshots=process.env.SCREENSHOT_DIR;
+if(screenshots)await mkdir(screenshots,{recursive:true});
+const iso=d=>d.toISOString().slice(0,10);
+const start=new Date();start.setUTCDate(start.getUTCDate()+12);
+const end=new Date(start);end.setUTCDate(end.getUTCDate()+5);
+const arrival=iso(start),departure=iso(end);
+try{
+ for(const lang of ['it','en','de']){
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  const path=lang==='it'?'':lang+'/';
+  await page.goto(base+path,{waitUntil:'networkidle'});
+  assert.equal(await page.locator('.home-house .photo-grid figure').count(),5);
+  assert.equal(await page.locator('.stay-bar').count(),1);
+  assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
+  await page.locator('.stay-bar [name=arrival]').fill(arrival);
+  await page.locator('.stay-bar [name=departure]').fill(departure);
+  await page.locator('.stay-bar [name=guests]').selectOption('4');
+  if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/home-desktop.png',fullPage:true});
+  await Promise.all([page.waitForURL(/availability\/\?|disponibilita\/\?/),page.locator('.stay-bar button[type=submit]').click()]);
+  assert.equal(await page.locator('[name=arrival]').inputValue(),arrival);
+  assert.equal(await page.locator('[name=departure]').inputValue(),departure);
+  assert.equal(await page.locator('[name=guests]').inputValue(),'4');
+  assert.equal(await page.locator('.stay-option-copy strong').count(),2);
+  assert.equal(await page.locator('.stay-status[data-state=unknown]').count(),2);
+  await page.locator('input[name=apartment][value=marco]').check();
+  assert.equal(await page.locator('input[name=apartment][value=marco]').isChecked(),true);
+  assert.ok(await page.locator('.stay-days button').count()>50);
+  assert.ok((await page.locator('[data-summary]').textContent()).includes('5'));
+  if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/availability-desktop.png',fullPage:true});
+  // Verify outbound message without sending it.
+  await page.route('https://wa.me/**',r=>r.abort());
+  const request=page.waitForRequest(r=>r.url().startsWith('https://wa.me/'));
+  await page.locator('.stay-confirm button').click();
+  const url=new URL((await request).url());
+  assert.ok(url.searchParams.get('text').includes('Marco'));
+  await page.setViewportSize({width:390,height:844});
+  for(const target of [base+path,base+(lang==='it'?'disponibilita/':lang+'/availability/')+'?arrival='+arrival+'&departure='+departure+'&guests=4']){
+   await page.goto(target,{waitUntil:'networkidle'});
+   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+   assert.equal(overflow,false,'Horizontal overflow: '+target);
+   if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/'+(target.includes('?')?'availability':'home')+'-mobile.png',fullPage:true});
+  }
+  await page.close();
+  console.log('Passed: '+lang+' homepage, date transfer, apartment selection, WhatsApp URL, mobile width');
+ }
+}finally{await browser.close()}
