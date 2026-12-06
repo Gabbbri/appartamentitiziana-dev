@@ -764,7 +764,7 @@ body:has(.home-hero) .home-header:not(.is-scrolled) .brand{position:relative;iso
  display:flex;flex-direction:column;background:none;box-shadow:none;border:0;border-radius:0;
  padding:20px 0;max-width:none;min-width:0;
 }
-.home-reviews .reviews-grid .review-featured{
+.home-reviews .reviews-grid .review-card.review-featured{
  grid-row:1/3;position:relative;overflow:hidden;
  background:var(--paper);border-left:3px solid var(--lime);
  padding:clamp(26px,3vw,46px);
@@ -777,7 +777,7 @@ body:has(.home-hero) .home-header:not(.is-scrolled) .brand{position:relative;iso
  margin:10px 0 14px;max-width:none;font-size:clamp(.94rem,1.08vw,1.08rem);
  line-height:1.55;letter-spacing:0;color:var(--ink);
 }
-.home-reviews .reviews-grid .review-featured blockquote{
+.home-reviews .reviews-grid .review-card.review-featured blockquote{
  font-family:Georgia,'Times New Roman',serif;
  font-size:clamp(1.35rem,1.85vw,1.95rem);line-height:1.35;letter-spacing:-.025em;
  margin:18px 0 23px;max-width:34ch;
@@ -801,8 +801,8 @@ body:has(.home-hero) .home-header:not(.is-scrolled) .brand{position:relative;iso
 @media(max-width:850px){
  .home-reviews .reviews-heading{grid-template-columns:1fr;gap:12px;margin-bottom:22px}
  .home-reviews .reviews-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:0}
- .home-reviews .reviews-grid .review-featured{grid-row:auto;padding:23px;margin-bottom:6px}
- .home-reviews .reviews-grid .review-featured blockquote{font-size:1.35rem;margin:14px 0 18px;max-width:none}
+ .home-reviews .reviews-grid .review-card.review-featured{grid-row:auto;padding:23px;margin-bottom:6px}
+ .home-reviews .reviews-grid .review-card.review-featured blockquote{font-size:1.35rem;margin:14px 0 18px;max-width:none}
  .home-reviews .reviews-grid .review-card:nth-child(3){padding-bottom:0}
 }
 @media(max-width:520px){
