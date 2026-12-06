@@ -1,5 +1,4 @@
 ---
-import AvailabilityRequest from '../../components/AvailabilityRequest.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import FeatureStrip from '../../components/FeatureStrip.astro';
@@ -18,84 +17,50 @@ const homePhotos = [
 ];
 ---
 <BaseLayout lang="de" {title} {description} {alternatePaths} image="/photos/Carciato/webp/Esterno1-1520.webp" canonicalPath="/de/">
-  <section class="hero">
-    <div class="hero-card">
-      <picture>
-        <source srcset="/photos/Carciato/webp/Esterno1-760.webp 760w, /photos/Carciato/webp/Esterno1-1520.webp 1520w" sizes="100vw" type="image/webp" />
-        <img src="/photos/Carciato/webp/Esterno1-1520.webp" alt="Außenansicht von Casa Tiziana in Carciato" width="1520" height="1330" fetchpriority="high" />
-      </picture>
-      <div class="hero-copy">
+  <section class="home-hero">
+    <picture><source srcset="/photos/estate-val-di-sole-800.webp 800w, /photos/estate-val-di-sole-1600.webp 1600w" sizes="100vw" type="image/webp" /><img src="/photos/estate-val-di-sole-1600.webp" alt="Sommerpanorama des Val di Sole" fetchpriority="high" width="1600" height="900" /></picture>
+    <div class="hero-copy">
         <span class="kicker">Carciato · Dimaro Folgarida · Trentino</span>
         <h1>Dein Zuhause im <em>Val di Sole</em></h1>
         <p class="hero-lede">Casa Tiziana liegt in Carciato, in einer ruhigen Ecke von Dimaro Folgarida. Von hier bist du schnell im Zentrum und hast das ganze Val di Sole vor dir: Wandern, Radfahren, Rafting und Skifahren.</p>
         <div class="hero-actions">
           <a class="pill-button" href="/de/casa-tiziana/">Casa Tiziana entdecken →</a>
-          <a class="pill-button ghost" href="#richiesta">Verfügbarkeit anfragen</a>
-        </div>
-      </div>
-      <div class="hero-place">
-        <strong>VAL DI SOLE</strong>
-        <span>Trentino · Italien</span>
-      </div>
-    </div>
+        </div></div>
+    <span class="hero-caption" aria-hidden="true">Val di Sole · Trentino</span>
   </section>
 
-  <section class="home-enquiry" id="richiesta">
-    <AvailabilityRequest lang="de" />
-  </section>
+  
 
-  <section class="section" id="casa">
-    <div class="section-head">
+  <section class="home-chapter home-house" id="casa">
+    <div class="house-copy">
       <div><span class="kicker">01 · Casa Tiziana</span><h2>Eine komfortable, geräumige Wohnung ganz für dich</h2></div>
       <div>
         <p>Casa Tiziana liegt in Carciato, in einer ruhigen und stillen Ecke von Dimaro und trotzdem nur einen kurzen Spaziergang vom Zentrum entfernt. Von hier kannst du dich bequem im ganzen Tal bewegen. Du hast einen privaten Parkplatz direkt unter dem Haus, Platz für Fahrräder und Ausrüstung und eine geräumige Wohnung, in die du am Ende des Tages in Ruhe zurückkehren kannst.</p>
         <a class="text-link" href="/de/casa-tiziana/">Zimmer, Ausstattung und Fotos ansehen →</a>
-      </div>
-    </div>
+      </div></div>
+    <PhotoGrid photos={[homePhotos[1], homePhotos[0], homePhotos[3]]} basePath="/photos/Carciato/webp" />
     <FeatureStrip lang="de" />
-    <div style="height: 34px"></div>
-    <PhotoGrid photos={homePhotos} basePath="/photos/Carciato/webp" />
   </section>
 
-  <section class="section forest" id="esperienze">
-    <div class="section-head">
+  <div class="home-seasons-wrap"><section class="home-chapter home-seasons" id="esperienze">
+    <div class="season-intro">
       <div><span class="kicker">02 · Val di Sole</span><h2>Erlebe das Val di Sole zu jeder Jahreszeit</h2></div>
-      <div><p>Du kannst deinen Urlaub so gestalten, wie du möchtest. Im Sommer wanderst du zwischen Seen und Berghütten, fährst auf den Trails oder gehst Rafting auf dem Noce. Im Winter sind Folgarida-Marilleva und das Skigebiet Madonna di Campiglio nur wenige Minuten entfernt. Und wenn du es ruhiger angehen möchtest, bleiben Dörfer, Almen, Thermen und vor allem gutes Essen.</p></div>
+      <div><p>Du kannst deinen Urlaub so gestalten, wie du möchtest. Im Sommer wanderst du zwischen Seen und Berghütten, fährst auf den Trails oder gehst Rafting auf dem Noce. Im Winter sind Folgarida-Marilleva und das Skigebiet Madonna di Campiglio nur wenige Minuten entfernt. Und wenn du es ruhiger angehen möchtest, bleiben Dörfer, Almen, Thermen und vor allem gutes Essen.</p></div></div>
+    <div class="home-season-grid">
+      <a class="home-season" href="/de/sommer-val-di-sole/"><picture><img src="/photos/attivita-trekking.webp" alt="Sommer · Val di Sole" loading="lazy" width="800" height="450" /></picture><div class="season-label"><h3>Sommer</h3><span class="season-arrow" aria-hidden="true">↗</span></div><p>Wanderwege, Seen, Radfahren und Rafting auf dem Noce.</p></a>
+      <a class="home-season" href="/de/winter-val-di-sole/"><picture><source srcset="/photos/inverno-val-di-sole-800.webp 800w, /photos/inverno-val-di-sole-1600.webp 1600w" sizes="(max-width: 560px) 100vw, 50vw" type="image/webp"/><img src="/photos/inverno-val-di-sole-800.webp" alt="Winter · Val di Sole" loading="lazy" width="800" height="450" /></picture><div class="season-label"><h3>Winter</h3><span class="season-arrow" aria-hidden="true">↗</span></div><p>Ski und Schnee, von Folgarida-Marilleva bis Madonna di Campiglio.</p></a>
     </div>
+    <a class="text-link" href="/de/val-di-sole/">Val di Sole entdecken →</a>
+  </section></div>
 
-    <div class="activity-teasers">
-      <a class="activity-teaser" href="/de/sommer-val-di-sole/" aria-label="Sommer entdecken">
-        <img src="/photos/attivita-trekking.webp" alt="Wandern in den Dolomiten im Trentino" loading="lazy" />
-        <div><span>Sommer</span><h3>Wandern</h3><p>Von einfachen Spaziergängen bis zu ganzen Tagen in der Höhe zwischen Seen, Wäldern und Berghütten.</p><b>Sommer entdecken →</b></div>
-      </a>
-      <a class="activity-teaser" href="/de/sommer-val-di-sole/" aria-label="Sommer entdecken">
-        <img src="/photos/attivita-rafting.webp" alt="Rafting auf einem Bergfluss" loading="lazy" />
-        <div><span>Fluss Noce</span><h3>Rafting</h3><p>Stromschnellen, Wasser und eines der typischsten Erlebnisse im Val di Sole.</p><b>Sommer entdecken →</b></div>
-      </a>
-      <a class="activity-teaser" href="/de/sommer-val-di-sole/" aria-label="Sommer entdecken">
-        <img src="/photos/attivita-bike.webp" alt="Mountainbiken in den italienischen Alpen" loading="lazy" />
-        <div><span>Bike</span><h3>Bike und MTB</h3><p>Ein Radweg für die ganze Familie, Trails und Singletrails, wenn du etwas Dynamischeres suchst.</p><b>Sommer entdecken →</b></div>
-      </a>
-      <a class="activity-teaser" href="/de/winter-val-di-sole/" aria-label="Winter entdecken">
-        <img src="/photos/inverno-val-di-sole-1600.webp" alt="Verschneite Alpenlandschaft im Trentino" loading="lazy" />
-        <div><span>Winter</span><h3>Ski und Schnee</h3><p>Von Folgarida-Marilleva in das verbundene Skigebiet von Madonna di Campiglio und Pinzolo.</p><b>Winter entdecken →</b></div>
-      </a>
-    </div>
-    <a class="text-link bright-link" href="/de/val-di-sole/">Val di Sole entdecken →</a>
-  </section>
-
-  <section class="section recommendations-section" id="consigli">
-    <div class="section-head recommendations-heading">
+  <section class="home-chapter home-guide" id="consigli">
+    <figure class="home-guide-photo"><img src="/photos/Carciato/webp/Paese-760.webp" alt="Carciato, Dimaro Folgarida" loading="lazy" width="760" height="665" /><figcaption>Carciato · Dimaro</figcaption></figure>
+    <div class="guide-copy">
       <span class="kicker">03 · Unsere Empfehlungen</span>
       <h2>Die richtigen Ideen, ohne stundenlang zu suchen</h2>
-    </div>
-
-    <div class="recommendations-body">
-      <div class="recommendations-copy">
+    
         <p>Verbringe nicht Stunden damit, zwischen Karten, Blogs und unzähligen offenen Tabs zu suchen. Wir haben Aktivitäten, Wanderungen, Seen, Restaurants und Orte gesammelt, die wir kennen und unseren Gästen empfehlen. Entdecke unsere Auswahl und plane deine Tage von dort aus.</p>
         <a class="text-link" href="/de/gaesteguide/">Unsere Empfehlungen entdecken →</a>
-      </div>
-
       <div class="recommendations-labels" aria-label="Was du in unserem Guide findest">
         <div class="recommendation-label">
           <img src="/icons/guide/adventure.svg" alt="" width="24" height="24" aria-hidden="true" />
@@ -113,11 +78,10 @@ const homePhotos = [
           <img src="/icons/guide/typical-food.svg" alt="" width="24" height="24" aria-hidden="true" />
           <span>Genuss, den du nicht verpassen solltest</span>
         </div>
-      </div>
-    </div>
+      </div></div>
   </section>
 
-  <section class="section cream">
+  <div class="home-reviews-wrap"><section class="home-chapter home-reviews">
     <div class="section-head">
       <div><span class="kicker">04 · Google-Bewertungen</span><h2>Was unsere Gäste denken</h2></div>
       <p>Eine saubere und komfortable Wohnung, natürlich. Vor allem aber findest du jemanden, den du fragen kannst: nach einem Tipp, einem guten Restaurant, einer Wanderung oder einfach nach Hilfe bei der Planung deines Tages.</p>
@@ -140,7 +104,7 @@ const homePhotos = [
       </article>
     </div>
     <p class="review-note">Die Bewertungen wurden aus dem Originaltext übersetzt.</p>
-  </section>
+  </section></div>
 
   <NewsTeaser lang="de" />
 
@@ -149,103 +113,12 @@ const homePhotos = [
       <div><span class="kicker">Direkter Kontakt</span><h2>Weißt du schon, wann du kommen möchtest?</h2></div>
       <div class="cta-actions">
         <p>Schick uns deine Reisedaten und die Anzahl der Gäste, um sofort zu erfahren, ob Casa Tiziana verfügbar ist.</p>
-        <a class="pill-button dark" href={whatsappUrl('Hallo! Ich möchte wissen, ob Casa Tiziana zu meinen Reisedaten verfügbar ist.')}>Schreib uns auf WhatsApp →</a>
+        <a class="pill-button dark" href="/de/availability/">Verfügbarkeit anfragen →</a>
+        <a class="pill-button ghost" href={whatsappUrl('Hallo! Ich möchte wissen, ob Casa Tiziana zu meinen Reisedaten verfügbar ist.')}>Schreib uns auf WhatsApp →</a>
         <a class="pill-button ghost" href={`tel:${site.phoneHref}`}>Anrufen {site.phoneDisplay}</a>
       </div>
     </div>
   </section>
-<style>
-  .recommendations-section {
-    background: var(--paper);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
 
-  .recommendations-heading {
-    display: block;
-    margin-bottom: 42px;
-  }
-
-  .recommendations-heading h2 {
-    width: 100%;
-    max-width: none;
-    margin: 16px 0 0;
-  }
-
-  .recommendations-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr);
-    gap: clamp(42px, 6vw, 88px);
-    align-items: start;
-  }
-
-  .recommendations-copy p {
-    max-width: 660px;
-    margin: 0 0 28px;
-    line-height: 1.55;
-  }
-
-  .recommendations-labels {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    align-self: center;
-  }
-
-  .recommendation-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 66px;
-    padding: 12px 14px;
-    border: 1.6px solid var(--forest);
-    border-radius: 15px;
-    background: rgba(251, 250, 246, .58);
-    color: var(--forest);
-  }
-
-  .recommendation-label img {
-    flex: 0 0 24px;
-    width: 24px;
-    height: 24px;
-  }
-
-  .recommendation-label span {
-    font-size: .78rem;
-    line-height: 1.18;
-    font-weight: 820;
-  }
-
-  @media (max-width: 700px) {
-    .recommendations-body {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-
-    .recommendations-labels {
-      max-width: 620px;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .recommendations-heading {
-      margin-bottom: 26px;
-    }
-
-    .recommendations-labels {
-      grid-template-columns: 1fr;
-      gap: 9px;
-    }
-
-    .recommendation-label {
-      min-height: 64px;
-      padding: 12px 14px;
-    }
-
-    .recommendation-label span {
-      font-size: .84rem;
-    }
-  }
-</style>
 
 </BaseLayout>
