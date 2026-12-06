@@ -705,15 +705,37 @@ body:has(.home-hero) .home-header:not(.is-scrolled) .brand{position:relative;iso
 .home-header:not(.is-scrolled) .brand::before{content:'';position:absolute;inset:-5px -9px;z-index:-1;background:rgba(13,23,24,.14);box-shadow:0 0 15px 7px rgba(13,23,24,.10);border-radius:3px;pointer-events:none}
 .home-opening .home-hero::before{background:linear-gradient(180deg,rgba(8,19,30,.43),rgba(8,19,30,.025) 27%,transparent 73%,rgba(8,19,30,.07))}
 .hero-title-lockup{display:inline-block;position:relative;isolation:isolate;max-width:100%}
-.hero-title-lockup::before{content:'';position:absolute;inset:-12px -22px;z-index:-1;background:rgba(13,23,24,.10);box-shadow:0 0 24px 12px rgba(13,23,24,.09);border-radius:3px;pointer-events:none}
-.home-destination-marks{position:absolute;z-index:2;right:clamp(20px,3vw,54px);bottom:clamp(16px,2.1vw,36px);display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);pointer-events:none}
+
+.home-destination-marks{position:absolute;z-index:2;left:clamp(20px,3vw,54px);bottom:clamp(16px,2.1vw,36px);display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);pointer-events:none}
 .home-destination-marks img{display:block;width:clamp(100px,10vw,155px);height:auto;max-height:58px;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(255,255,255,.25)) drop-shadow(0 2px 3px rgba(0,0,0,.24))}
 .home-destination-marks img:last-child{width:clamp(96px,9vw,140px)}
 @media(max-width:620px){
- .hero-title-lockup::before{inset:-7px -10px;box-shadow:0 0 18px 7px rgba(13,23,24,.09)}
+ 
  .home-header:not(.is-scrolled) .brand::before{inset:-3px -4px;box-shadow:0 0 10px 4px rgba(13,23,24,.10)}
- .home-destination-marks{right:16px;bottom:15px;gap:13px}
+ .home-destination-marks{left:16px;bottom:15px;gap:13px}
  .home-destination-marks img{width:88px;max-height:34px}
  .home-destination-marks img:last-child{width:80px}
 }
-@media(max-height:550px) and (min-width:621px){.home-destination-marks{bottom:12px;right:18px}.home-destination-marks img{max-height:34px;width:98px}}
+@media(max-height:550px) and (min-width:621px){.home-destination-marks{bottom:12px;left:18px}.home-destination-marks img{max-height:34px;width:98px}}
+
+/* 08 — clean hero typography and a clearer language switcher. */
+.home-opening .home-hero h1{font-size:clamp(4.7rem,8vw,8.9rem);font-weight:600;text-shadow:none}
+.home-opening .home-hero h1 em{font-weight:600}
+.home-opening .home-hero .hero-signature{font-size:.92rem;font-weight:750;text-shadow:none}
+.home-header .language a{font-size:.92rem;font-weight:750;opacity:.86}
+.home-header .language a.active,.home-header .language a:hover{opacity:1}
+.home-header .language-always{gap:12px!important}
+@media(min-width:1121px) and (max-width:1280px){
+ .home-header .language-always{gap:9px!important}
+ .home-header .language a{font-size:.84rem}
+}
+@media(max-width:620px){
+ .home-opening .home-hero h1{font-size:clamp(3.12rem,13vw,5.2rem)}
+ .home-opening .home-hero .hero-signature{font-size:.74rem;letter-spacing:.13em}
+ .home-header .language-always{gap:7px!important}
+ .home-header .language a{font-size:.76rem}
+}
+@media(max-height:550px) and (min-width:621px){
+ .home-opening .home-hero h1{font-size:clamp(2.5rem,9.3vh,4.4rem)}
+ .home-opening .home-hero .hero-signature{font-size:.68rem}
+}
