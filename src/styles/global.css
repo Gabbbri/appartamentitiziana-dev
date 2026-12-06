@@ -546,3 +546,80 @@ body:has(.home-hero) #contatto{padding-bottom:38px}
   .home-season picture,.home-season:nth-child(2) picture{aspect-ratio:1.8}
   .home-guide-photo img{aspect-ratio:1.65}
 }
+
+
+/* Casa Tiziana / 04 — photographic cover, integrated masthead, lime accents. */
+body:has(.home-hero) .site-header.home-header{
+ position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;
+ height:auto;gap:0 clamp(16px,3vw,48px);padding:0 clamp(24px,4vw,70px) 18px;
+ color:white;background:transparent;backdrop-filter:none;border:0;box-shadow:none;
+ transition:background .22s ease,color .22s ease,padding .22s ease;
+}
+.home-header .header-topline{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:23px;padding:13px 0 15px;font-size:.73rem;font-weight:500;letter-spacing:.025em;white-space:nowrap}
+.home-header .header-topline a+a{position:relative}
+.home-header .header-topline a+a::before{content:'';position:absolute;left:-12px;top:3px;bottom:3px;width:1px;background:currentColor;opacity:.38}
+.home-header .contact-email-short{display:none}
+body:has(.home-hero) .home-header .brand{gap:9px}
+body:has(.home-hero) .home-header .brand-mark{background:transparent;color:var(--lime);padding:4px;width:42px;height:42px;border-radius:0}
+body:has(.home-hero) .home-header .brand-copy strong{font-size:.92rem;font-weight:650;letter-spacing:.01em}
+body:has(.home-hero) .home-header .brand-copy small{color:inherit;opacity:.8;font-size:.65rem;display:block}
+body:has(.home-hero) .home-header .desktop-nav{gap:clamp(16px,2.4vw,38px);font-size:.83rem;font-weight:550;white-space:nowrap}
+.home-header .desktop-nav a::after{background:var(--lime);height:1px}
+.home-header .language a{opacity:.7;color:inherit;font-weight:600}
+.home-header .language a.active{opacity:1;border-bottom:1px solid var(--lime);padding-bottom:3px}
+.home-header .header-actions{gap:15px}
+.home-header .mobile-menu summary{background:transparent;border:1px solid currentColor;border-radius:0}
+.home-header .mobile-menu summary span{background:currentColor}
+.home-header .mobile-menu-panel{color:var(--ink);border-radius:3px}
+.home-header .mobile-menu-actions .mobile-availability{background:var(--lime);color:var(--ink)}
+body:has(.home-hero) .site-header.home-header.is-scrolled{
+ background:rgba(251,250,246,.97);color:var(--ink);backdrop-filter:blur(12px);padding-block:12px;
+ border-bottom:1px solid var(--line);grid-template-rows:auto;
+}
+.home-header.is-scrolled .header-topline{display:none}
+body:has(.home-hero) .home-header.is-scrolled .brand-mark{color:var(--ink)}
+.home-header.is-scrolled .desktop-nav a::after,.home-header.is-scrolled .language a.active{border-color:#788943}
+.home-hero{min-height:clamp(540px,calc(100svh - 96px),900px);align-items:center;justify-content:center;background:#506070}
+.home-hero picture img{object-position:center 55%;filter:brightness(1.035) contrast(1.015) saturate(.94)}
+.home-hero::before{background:linear-gradient(180deg,rgba(10,15,20,.50),rgba(10,15,20,.12) 25%,rgba(10,15,20,.12) 60%,rgba(10,15,20,.24)),radial-gradient(ellipse at 50% 49%,rgba(10,15,20,.30),transparent 65%)}
+.home-hero .hero-copy{padding:130px var(--home-gutter) 50px;text-align:center;max-width:100%;margin:0;align-self:center}
+.home-hero h1{max-width:none;margin:0 auto 23px;font-size:clamp(4.5rem,7.6vw,8.5rem);line-height:1.04;letter-spacing:-.055em;font-weight:400;text-shadow:0 2px 24px rgba(0,0,0,.24)}
+.home-hero h1 em{color:white;font-style:italic}
+.home-hero .hero-signature{margin:0;font-size:.73rem;font-weight:550;letter-spacing:.2em;text-transform:uppercase;color:white;text-shadow:0 1px 9px rgba(0,0,0,.65)}
+.home-hero .hero-signature::before{content:'';display:block;width:40px;height:2px;background:var(--lime);margin:0 auto 17px}
+body:has(.home-hero) .home-chapter .text-link{color:var(--ink);border-bottom-color:#aabf55}
+body:has(.home-hero) .home-chapter .kicker{color:var(--muted)}
+body:has(.home-hero) .home-chapter .kicker::before{background:#9eaf4a}
+body:has(.home-hero) .home-features strong,body:has(.home-hero) .season-label,body:has(.home-hero) .recommendation-label{color:var(--ink)}
+body:has(.home-hero) .home-season .season-arrow{border-color:#aabf55;color:var(--ink)}
+body:has(.home-hero) .home-season:hover .season-arrow{background:var(--lime);color:var(--ink)}
+body:has(.home-hero) .cta-panel .pill-button.dark{background:var(--lime);color:var(--ink)}
+body:has(.home-hero) .cta-panel .pill-button.ghost{color:var(--ink)}
+body:has(.home-hero) .site-footer,body:has(.stay-details) .site-footer{background:#efeee5;color:var(--ink);border-top:1px solid var(--line)}
+body:has(.home-hero) .site-footer .footer-kicker,body:has(.stay-details) .site-footer .footer-kicker{color:var(--ink)}
+body:has(.home-hero) .site-footer .footer-contact p,body:has(.stay-details) .site-footer .footer-contact p{color:var(--muted)}
+body:has(.home-hero) .site-footer .footer-contact a,body:has(.stay-details) .site-footer .footer-contact a{color:var(--ink)}
+body:has(.home-hero) .site-footer .footer-contact a:hover,body:has(.stay-details) .site-footer .footer-contact a:hover{text-decoration:underline;text-decoration-color:#788943}
+body:has(.home-hero) .site-footer .footer-bottom,body:has(.stay-details) .site-footer .footer-bottom{color:var(--muted);border-top-color:var(--line)}
+@media(max-width:1120px){
+ body:has(.home-hero) .site-header.home-header{grid-template-columns:1fr auto;gap:0 12px;padding:0 22px 14px}
+ .home-header .header-topline{padding:10px 0 13px}
+}
+@media(max-width:620px){
+ body:has(.home-hero) .site-header.home-header{padding:0 14px 12px;gap:0 7px}
+ body:has(.home-hero) .site-header.home-header.is-scrolled{padding:10px 14px}
+ .home-header .header-topline{gap:19px;font-size:.65rem;padding:10px 0 13px}
+ .home-header .header-topline a+a::before{left:-10px}
+ .home-header .contact-email-full{display:none}
+ .home-header .contact-email-short{display:inline}
+ body:has(.home-hero) .home-header .brand-mark{width:33px;height:33px}
+ body:has(.home-hero) .home-header .brand-copy strong{font-size:.75rem}
+ body:has(.home-hero) .home-header .brand-copy small{display:none}
+ .home-header .header-actions{gap:9px}
+ .home-hero{min-height:clamp(440px,calc(100svh - 155px),690px)}
+ .home-hero picture img{object-position:58% 50%}
+ .home-hero .hero-copy{padding:100px 18px 34px}
+ .home-hero h1{font-size:clamp(3.2rem,12.5vw,5rem);line-height:1.05;max-width:none;margin:0 auto 21px}
+ .home-hero .hero-signature{font-size:.6rem;letter-spacing:.15em}
+}
+@media(prefers-reduced-motion:reduce){.home-header{transition:none!important}}
