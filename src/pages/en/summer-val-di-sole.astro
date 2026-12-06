@@ -1,22 +1,4 @@
 ---
-import SummerPage from '../../components/SummerPage.astro';
-
-const copy = {
-  title: 'Summer in Val di Sole | Holidays and apartment in Dimaro',
-  description: 'Experience summer in Val di Sole from Casa Tiziana in Dimaro Folgarida: hiking, biking, rafting, Guest Card, private parking and equipment storage.',
-  canonicalPath: '/en/summer-val-di-sole/',
-  hero: { kicker: 'Summer · Dimaro Folgarida', title: 'Your summer in Val di Sole, with Dimaro as your base', lede: 'Trails, biking, rafting and days outdoors to enjoy your way. Casa Tiziana is in Carciato, in a convenient location for exploring the whole valley, with the space you need to feel at home when you get back.' },
-  coverLabel: 'Summer atmosphere in the Alps of Trentino',
-  coverAlt: 'Hikers in a summer alpine landscape in Trentino',
-  walks: { kicker: '01 · Trails and views', title: 'From the valley floor to the views up high', text: 'From walks through woods and villages to hikes towards lakes and mountain huts, every morning you can decide how high you want to go. Casa Tiziana is in Dimaro: a convenient base for exploring the valley and choosing a different trail each day.', href: 'https://www.visitvaldisole.it/en/trekking', link: 'Discover hiking in Val di Sole' },
-  action: { kicker: '02 · Biking and rafting', title: 'On a bike or on the Noce, change the pace of your day', text: 'The cycle path runs along the valley floor and works perfectly for a relaxed family day, while the MTB trails take you higher. If you would rather be on the water, the Noce offers rafting descents for different levels and different kinds of adventure.', bikeHref: 'https://www.visitvaldisole.it/en/biking', bikeLink: 'Discover biking and MTB', raftingHref: 'https://www.visitvaldisole.it/en/rafting', raftingLink: 'Discover rafting' },
-  home: { kicker: '03 · Back home', title: 'When you get back, all the space of Casa Tiziana', text: 'You park right below the house, leave bikes and equipment in their own space and step into a roomy apartment. The kitchen is made to be used, and the living room gives everyone plenty of room to relax together.', text2: 'Casa Tiziana is all yours, even when five of you are travelling: enough space to share the holiday without living on top of one another.', href: '/en/casa-tiziana/', link: 'See the apartment and all its features', imageAlt: 'Exterior of Casa Tiziana in Carciato' },
-  card: { kicker: 'Val di Sole Guest Card', title: 'More ways to experience the valley', text: 'During summer stays, guests at Casa Tiziana can also count on the Val di Sole Guest Card. Transport, lifts, culture, thermal spas and local products: more opportunities to explore the valley and shape each day the way you prefer.', links: [
-    { label: 'Guest Card', detail: 'Discover all the benefits', href: 'https://www.visitvaldisole.it/en/val-di-sole-guest-card', external: true },
-    { label: 'Events', detail: 'What is happening in the valley', href: 'https://www.visitvaldisole.it/en/events', external: true },
-    { label: 'Our recommendations', detail: 'Places chosen by us', href: '/en/guest-guide/', external: false },
-  ] },
-  cta: { title: 'Your base for summer', text: 'Already have dates in mind? Tell us when you would like to come and how many guests there will be.', availabilityHref: '/en/availability/', availability: 'Ask for availability', apartment: 'Discover Casa Tiziana' },
-};
+import SeasonJournal from '../../components/SeasonJournal.astro';
 ---
-<SummerPage lang="en" {copy} />
+<SeasonJournal lang="en" season="summer" />

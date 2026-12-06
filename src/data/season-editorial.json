@@ -1,0 +1,218 @@
+{
+  "it": {
+    "summer": {
+      "title": "Estate in Val di Sole",
+      "description": "Sentieri, laghi alpini, bici e rafting: scopri l’estate in Val di Sole da Appartamenti Tiziana.",
+      "intro": "Sentieri, laghi alpini e giornate all’aria aperta.",
+      "a": "Tra i sentieri, a modo tuo",
+      "atext": "Una passeggiata nel bosco, un lago in quota o una giornata al rifugio. Scegli tu il ritmo.",
+      "alink": "Itinerari e trekking",
+      "b": "Un po’ più in alto",
+      "btext": "Per chi ama le salite, le vie ferrate e il panorama che ripaga la fatica.",
+      "blink": "Escursioni in montagna",
+      "c": "La valle in movimento",
+      "ctext": "In bicicletta lungo il Noce, in MTB sui sentieri o in acqua con il rafting.",
+      "links": [
+        [
+          "Bici e MTB",
+          "https://www.visitvaldisole.it/it/bike"
+        ],
+        [
+          "Rafting",
+          "https://www.visitvaldisole.it/it/rafting"
+        ],
+        [
+          "Val di Sole Guest Card",
+          "https://www.visitvaldisole.it/it/val-di-sole-guest-card"
+        ]
+      ],
+      "heroAlt": "Lago alpino tra le montagne, con riflessi sull’acqua",
+      "aAlt": "Escursione sui prati di montagna con un cane",
+      "bAlt": "Escursionista su terreno roccioso in alta montagna",
+      "cAlt": "Una sosta accanto a un laghetto di montagna",
+      "other": "Inverno in Val di Sole"
+    },
+    "winter": {
+      "title": "Inverno in Val di Sole",
+      "description": "Sci, passeggiate sulla neve e giornate in montagna: scopri l’inverno in Val di Sole da Appartamenti Tiziana.",
+      "intro": "Neve, boschi e giornate limpide in montagna.",
+      "a": "Oltre le piste",
+      "atext": "Passeggiate nei boschi innevati, ciaspole e giornate da vivere senza fretta.",
+      "alink": "Passeggiate e ciaspole",
+      "b": "Insieme, anche sulla neve",
+      "btext": "La montagna d’inverno è anche questo: tempo all’aria aperta, in famiglia e con il proprio cane.",
+      "blink": "Cosa fare in inverno",
+      "c": "La giornata sugli sci",
+      "ctext": "Da Folgarida-Marilleva al comprensorio di Madonna di Campiglio e Pinzolo, scegli le piste che fanno per te.",
+      "links": [
+        [
+          "Piste e impianti",
+          "https://www.visitvaldisole.it/it/impianti-piste-in-inverno"
+        ],
+        [
+          "Eventi",
+          "https://www.visitvaldisole.it/it/eventi"
+        ]
+      ],
+      "heroAlt": "Cime alpine ricoperte di neve sotto un cielo azzurro",
+      "aAlt": "Passeggiata tra gli alberi innevati",
+      "bAlt": "Una persona con il proprio cane sulla neve",
+      "cAlt": "Cane su un percorso innevato tra gli alberi",
+      "other": "Estate in Val di Sole"
+    },
+    "common": {
+      "home": "Home",
+      "useful": "I nostri consigli",
+      "stay": "La tua base in Val di Sole",
+      "stayText": "Due appartamenti, spazio per l’attrezzatura e la libertà di organizzare le tue giornate.",
+      "book": "Richiedi disponibilità",
+      "guide": "/guida-ospiti/",
+      "booking": "/disponibilita/",
+      "homeHref": "/"
+    }
+  },
+  "en": {
+    "summer": {
+      "title": "Summer in Val di Sole",
+      "description": "Trails, alpine lakes, cycling and rafting: discover summer in Val di Sole from Appartamenti Tiziana.",
+      "intro": "Trails, alpine lakes and days outdoors.",
+      "a": "Find your own trail",
+      "atext": "A walk in the woods, a mountain lake or a day at a mountain hut. Choose your own pace.",
+      "alink": "Hiking routes",
+      "b": "A little higher",
+      "btext": "For those who love a climb, via ferratas and the views that reward the effort.",
+      "blink": "Mountain hikes",
+      "c": "A valley in motion",
+      "ctext": "Cycle along the Noce, explore mountain bike trails or take to the water for some rafting.",
+      "links": [
+        [
+          "Cycling and MTB",
+          "https://www.visitvaldisole.it/en/biking"
+        ],
+        [
+          "Rafting",
+          "https://www.visitvaldisole.it/en/rafting"
+        ],
+        [
+          "Val di Sole Guest Card",
+          "https://www.visitvaldisole.it/en/val-di-sole-guest-card"
+        ]
+      ],
+      "heroAlt": "Alpine lake reflecting the surrounding mountains",
+      "aAlt": "Walking in alpine meadows with a dog",
+      "bAlt": "Hiker on rocky mountain terrain",
+      "cAlt": "A rest beside a mountain pond",
+      "other": "Winter in Val di Sole"
+    },
+    "winter": {
+      "title": "Winter in Val di Sole",
+      "description": "Skiing, snowy walks and mountain days: discover winter in Val di Sole from Appartamenti Tiziana.",
+      "intro": "Snow, forests and clear mountain days.",
+      "a": "Beyond the slopes",
+      "atext": "Walks through snowy woods, snowshoeing and days at a slower pace.",
+      "alink": "Snowshoeing and walks",
+      "b": "Together in the snow",
+      "btext": "Winter in the mountains also means time outdoors with the family and your dog.",
+      "blink": "Winter activities",
+      "c": "A day on skis",
+      "ctext": "From Folgarida-Marilleva to the ski area of Madonna di Campiglio and Pinzolo, choose the slopes that suit you.",
+      "links": [
+        [
+          "Lifts and slopes",
+          "https://www.visitvaldisole.it/en/lifts-and-slopes-in-winter"
+        ],
+        [
+          "Events",
+          "https://www.visitvaldisole.it/en/events"
+        ]
+      ],
+      "heroAlt": "Snow-covered alpine peaks under a blue sky",
+      "aAlt": "Walking among snowy trees",
+      "bAlt": "A person with their dog in the snow",
+      "cAlt": "Dog on a snowy trail among trees",
+      "other": "Summer in Val di Sole"
+    },
+    "common": {
+      "home": "Home",
+      "useful": "Our recommendations",
+      "stay": "Your base in Val di Sole",
+      "stayText": "Two apartments, room for equipment and the freedom to plan your days.",
+      "book": "Ask for availability",
+      "guide": "/en/guest-guide/",
+      "booking": "/en/availability/",
+      "homeHref": "/en/"
+    }
+  },
+  "de": {
+    "summer": {
+      "title": "Sommer im Val di Sole",
+      "description": "Wanderwege, Bergseen, Radfahren und Rafting: entdecke den Sommer im Val di Sole von Appartamenti Tiziana aus.",
+      "intro": "Wanderwege, Bergseen und Tage im Freien.",
+      "a": "Auf deinen eigenen Wegen",
+      "atext": "Ein Waldspaziergang, ein Bergsee oder ein Tag auf einer Hütte. Du bestimmst das Tempo.",
+      "alink": "Wanderwege entdecken",
+      "b": "Ein Stück höher",
+      "btext": "Für alle, die Aufstiege, Klettersteige und den Ausblick nach der Anstrengung lieben.",
+      "blink": "Bergwanderungen",
+      "c": "Das Tal in Bewegung",
+      "ctext": "Mit dem Rad am Noce entlang, mit dem MTB auf den Trails oder beim Rafting auf dem Wasser.",
+      "links": [
+        [
+          "Radfahren und MTB",
+          "https://www.visitvaldisole.it/de/radfahren-und-mountainbiken"
+        ],
+        [
+          "Rafting",
+          "https://www.visitvaldisole.it/de/rafting"
+        ],
+        [
+          "Val di Sole Guest Card",
+          "https://www.visitvaldisole.it/de/val-di-sole-guest-card"
+        ]
+      ],
+      "heroAlt": "Bergsee mit Spiegelung der umliegenden Berge",
+      "aAlt": "Wanderung mit einem Hund auf einer Bergwiese",
+      "bAlt": "Wanderer im felsigen Hochgebirge",
+      "cAlt": "Eine Pause an einem kleinen Bergsee",
+      "other": "Winter im Val di Sole"
+    },
+    "winter": {
+      "title": "Winter im Val di Sole",
+      "description": "Skifahren, Schneewanderungen und Bergtage: entdecke den Winter im Val di Sole von Appartamenti Tiziana aus.",
+      "intro": "Schnee, Wälder und klare Bergtage.",
+      "a": "Abseits der Pisten",
+      "atext": "Spaziergänge durch verschneite Wälder, Schneeschuhwanderungen und entspannte Tage.",
+      "alink": "Schneeschuhwanderungen",
+      "b": "Gemeinsam im Schnee",
+      "btext": "Winter in den Bergen bedeutet auch Zeit im Freien mit der Familie und dem eigenen Hund.",
+      "blink": "Winteraktivitäten",
+      "c": "Ein Tag auf Skiern",
+      "ctext": "Von Folgarida-Marilleva bis zum Skigebiet Madonna di Campiglio und Pinzolo findest du die passenden Pisten.",
+      "links": [
+        [
+          "Pisten und Lifte",
+          "https://www.visitvaldisole.it/de/pisten-und-lifte-im-winter"
+        ],
+        [
+          "Veranstaltungen",
+          "https://www.visitvaldisole.it/de/events"
+        ]
+      ],
+      "heroAlt": "Verschneite Alpengipfel unter blauem Himmel",
+      "aAlt": "Spaziergang zwischen verschneiten Bäumen",
+      "bAlt": "Eine Person mit ihrem Hund im Schnee",
+      "cAlt": "Hund auf einem verschneiten Weg im Wald",
+      "other": "Sommer im Val di Sole"
+    },
+    "common": {
+      "home": "Home",
+      "useful": "Unsere Tipps",
+      "stay": "Dein Ausgangspunkt im Val di Sole",
+      "stayText": "Zwei Ferienwohnungen, Platz für die Ausrüstung und die Freiheit, deine Tage selbst zu gestalten.",
+      "book": "Verfügbarkeit anfragen",
+      "guide": "/de/gaesteguide/",
+      "booking": "/de/availability/",
+      "homeHref": "/de/"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import copy from '../data/season-editorial.json';
+const {lang='it',season='summer'}=Astro.props;
+const paths={summer:{it:'/estate-val-di-sole/',en:'/en/summer-val-di-sole/',de:'/de/sommer-val-di-sole/'},winter:{it:'/inverno-val-di-sole/',en:'/en/winter-val-di-sole/',de:'/de/winter-val-di-sole/'}};
+const t=copy[lang][season], c=copy[lang].common;
+const other=season==='summer'?'winter':'summer';
+const photo=(name)=>'/photos/seasons/'+season+'-'+name+'.webp';
+const alternatePaths=paths[season],canonicalPath=alternatePaths[lang];
+const title=t.title+' | Appartamenti Tiziana', description=t.description;
+const schema={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:'https://www.appartamentitiziana.it'+canonicalPath,inLanguage:lang,about:{'@type':'TouristDestination',name:'Val di Sole'}};
+const linkA=season==='summer'?{it:'https://www.visitvaldisole.it/it/trekking',en:'https://www.visitvaldisole.it/en/trekking',de:'https://www.visitvaldisole.it/de/trekking'}[lang]:{it:'https://www.visitvaldisole.it/it/ciaspole-e-passeggiate-nella-neve',en:'https://www.visitvaldisole.it/en/snowshoeing-and-walks',de:'https://www.visitvaldisole.it/de/schneeschuhwanderungen'}[lang];
+const linkB=season==='summer'?linkA:{it:'https://www.visitvaldisole.it/it/cosa-fare-in-inverno',en:'https://www.visitvaldisole.it/en/10-things-to-do-in-winter',de:'https://www.visitvaldisole.it/de/10-dinge-man-im-winter-tun-kann'}[lang];
+---
+<BaseLayout {lang} {title} {description} image={photo('hero')} {alternatePaths} {canonicalPath} {schema}>
+  <div class:list={['season-journal',season]}>
+    <header class="journal-masthead">
+      <nav class="journal-breadcrumb" aria-label="Home"><a href={c.homeHref}>{c.home}</a><span aria-hidden="true">/</span><span>{t.title}</span></nav>
+      <div class="journal-title"><h1>{t.title}</h1><p>{t.intro}</p></div>
+      <a class="journal-switch" href={paths[other][lang]}>{t.other}<span aria-hidden="true">↗</span></a>
+    </header>
+    <figure class="journal-cover">
+      <img src={photo('hero')} alt={t.heroAlt} width="1800" height="1013" fetchpriority="high" />
+    </figure>
+    <section class="journal-feature">
+      <div class="journal-feature-copy">
+        <h2>{t.a}</h2><p>{t.atext}</p>
+        <a class="journal-link" href={linkA} target="_blank" rel="noopener noreferrer">{t.alink}<span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="journal-feature-image">
+        <img src={photo('walk')} alt={t.aAlt} loading="lazy" width={season==='summer'?1200:619} height={season==='summer'?675:1100}/>
+      </figure>
+      <figure class="journal-detail-image">
+        <img src={photo(season==='summer'?'climb':'dog')} alt={t.bAlt} loading="lazy" width={season==='summer'?675:563} height={season==='summer'?900:1000}/>
+      </figure>
+      <div class="journal-detail-copy">
+        <h2>{t.b}</h2><p>{t.btext}</p>
+        <a class="journal-link" href={linkB} target="_blank" rel="noopener noreferrer">{t.blink}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="journal-plan">
+      <figure class="journal-plan-image"><img src={photo('home')} alt={t.cAlt} loading="lazy" width={season==='summer'?1400:1000} height={season==='summer'?788:510}/></figure>
+      <div class="journal-plan-copy">
+        <h2>{t.c}</h2><p>{t.ctext}</p>
+        <div class="journal-resources">
+          {t.links.map(([label,href])=><a href={href} target="_blank" rel="noopener noreferrer">{label}<span aria-hidden="true">↗</span></a>)}
+          <a href={c.guide}>{c.useful}<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="journal-end">
+      <div><h2>{c.stay}</h2><p>{c.stayText}</p></div>
+      <a class="journal-book" href={c.booking}>{c.book}<span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</BaseLayout>
+<style>
+.season-journal{--journal-gutter:clamp(20px,5.5vw,100px);--journal-serif:Georgia,'Times New Roman',serif;max-width:1760px;margin:auto;padding:0 var(--journal-gutter);color:var(--ink)}
+.season-journal figure{margin:0;min-width:0}
+.season-journal h1,.season-journal h2{font-family:var(--journal-serif);font-weight:400;letter-spacing:-.045em;line-height:1.04;margin:0;text-wrap:balance}
+.season-journal h1{font-size:clamp(2.8rem,5.3vw,5.15rem)}
+.season-journal h2{font-size:clamp(1.75rem,2.7vw,3.05rem)}
+.season-journal p{font-size:.96rem;line-height:1.65;color:var(--muted);max-width:43ch;margin:12px 0 0}
+.journal-masthead{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:20px;padding:24px 0 27px}
+.journal-breadcrumb{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:.7rem;color:var(--muted);margin-bottom:20px}
+.journal-breadcrumb a:hover{text-decoration:underline}
+.journal-title p{margin:9px 0 0;font-size:1rem}
+.journal-switch{display:inline-flex;align-items:center;gap:15px;align-self:end;font-size:.78rem;font-weight:650;padding-bottom:7px;border-bottom:1px solid #aabf55;white-space:nowrap}
+.journal-switch span{font-size:1.1rem}
+.journal-cover{height:clamp(250px,44vw,555px);overflow:hidden;background:var(--cream)}
+.season-journal img{width:100%;height:100%;object-fit:cover;display:block}
+.journal-cover img{object-position:center 55%}
+.winter .journal-cover img{object-position:center 49%}
+.journal-feature{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.12fr) minmax(0,.68fr);gap:clamp(18px,2.8vw,45px);align-items:center;padding:clamp(35px,5vw,78px) 0}
+.journal-feature-copy{grid-column:1;grid-row:1;align-self:center}
+.journal-feature-image{grid-column:2/4;grid-row:1;aspect-ratio:2.08;overflow:hidden}
+.journal-feature-image img{object-position:center 57%}
+.winter .journal-feature-image img{object-position:center 61%}
+.journal-detail-image{grid-column:1;grid-row:2;aspect-ratio:1.06;overflow:hidden;max-height:335px}
+.journal-detail-image img{object-position:center 53%}
+.journal-detail-copy{grid-column:2/4;grid-row:2;max-width:550px;padding:0 clamp(0px,5vw,80px)}
+.journal-link{display:inline-flex;align-items:center;gap:16px;font-size:.79rem;font-weight:700;border-bottom:1px solid #9eb34e;padding-bottom:5px;margin-top:18px}
+.journal-link span{font-size:1rem}
+.journal-link:hover,.journal-switch:hover{border-color:var(--ink)}
+.journal-plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch;background:var(--cream)}
+.journal-plan-image{min-height:290px;max-height:420px;overflow:hidden}
+.journal-plan-image img{object-position:center}
+.journal-plan-copy{padding:clamp(24px,3.5vw,56px);align-self:center}
+.journal-resources{margin-top:19px;border-top:1px solid var(--line)}
+.journal-resources a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.8rem;font-weight:650}
+.journal-resources a:hover{color:#657b28}
+.journal-end{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:clamp(28px,4vw,60px) 0}
+.journal-end h2{font-size:clamp(1.65rem,2.3vw,2.6rem)}
+.journal-end p{max-width:62ch;font-size:.86rem;margin-top:8px}
+.journal-book{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--lime);font-weight:750;font-size:.83rem;padding:15px 20px;white-space:nowrap}
+.journal-book:hover{background:var(--ink);color:var(--lime)}
+.season-journal a:focus-visible{outline:2px solid #657b28;outline-offset:4px}
+@media(min-width:1000px){.winter .journal-feature{grid-template-columns:minmax(0,.75fr) minmax(0,.95fr) minmax(0,.75fr);grid-template-rows:auto auto}.winter .journal-feature-image{grid-column:2;grid-row:1/3;aspect-ratio:3/4;max-height:470px}.winter .journal-detail-image{grid-column:3;grid-row:1;aspect-ratio:4/5;max-height:280px}.winter .journal-detail-copy{grid-column:3;grid-row:2;padding:0}.winter .journal-detail-copy h2{font-size:clamp(1.5rem,2vw,2.25rem)}.winter .journal-feature-copy{grid-row:1/3}}
+@media(max-width:850px){.journal-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.journal-feature-copy{grid-column:1;grid-row:1}.journal-feature-image{grid-column:2;grid-row:1;aspect-ratio:4/3}.winter .journal-feature-image{aspect-ratio:3/4}.journal-detail-image{grid-column:1;grid-row:2;aspect-ratio:4/3}.journal-detail-copy{grid-column:2;grid-row:2;padding:0}.journal-plan{grid-template-columns:1fr 1fr}.journal-plan-copy{padding:22px}.journal-plan-image{max-height:none;min-height:0}}
+@media(max-width:560px){.journal-masthead{padding:16px 0 20px;grid-template-columns:1fr;row-gap:12px}.journal-breadcrumb{margin-bottom:2px}.season-journal h1{font-size:2.75rem}.journal-title p{font-size:.88rem}.journal-switch{justify-self:start}.journal-cover{height:auto;aspect-ratio:1.45}.journal-feature{grid-template-columns:1fr 1fr;gap:20px 12px;padding:30px 0}.journal-feature-copy{grid-column:1/-1;grid-row:1}.journal-feature-image{grid-column:1/-1;grid-row:2;aspect-ratio:1.75}.winter .journal-feature-image{grid-column:1;grid-row:2;aspect-ratio:3/4}.journal-detail-image{grid-column:1;grid-row:3;aspect-ratio:3/4}.winter .journal-detail-image{grid-column:2;grid-row:2;aspect-ratio:3/4}.journal-detail-copy{grid-column:2;grid-row:3}.winter .journal-detail-copy{grid-column:1/-1;grid-row:3}.journal-detail-copy h2{font-size:1.6rem}.season-journal p{font-size:.86rem}.journal-link{font-size:.73rem;margin-top:12px;gap:8px}.journal-plan{grid-template-columns:1fr}.journal-plan-image{aspect-ratio:1.85}.journal-plan-copy{padding:20px}.journal-end{align-items:flex-start;flex-direction:column;gap:16px}.journal-book{white-space:normal}}
+</style>

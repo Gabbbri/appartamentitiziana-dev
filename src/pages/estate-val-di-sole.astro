@@ -1,22 +1,4 @@
 ---
-import SummerPage from '../components/SummerPage.astro';
-
-const copy = {
-  title: 'Estate in Val di Sole | Vacanze e appartamento a Dimaro',
-  description: 'Vivi l’estate in Val di Sole da Casa Tiziana a Dimaro Folgarida: trekking, bici, rafting, Guest Card, parcheggio privato e spazio per l’attrezzatura.',
-  canonicalPath: '/estate-val-di-sole/',
-  hero: { kicker: 'Estate · Dimaro Folgarida', title: 'La tua estate in Val di Sole, partendo da Dimaro', lede: 'Sentieri, bici, rafting e giornate all’aperto da vivere come vuoi. Casa Tiziana è a Carciato, in una posizione comoda per scoprire tutta la valle e con lo spazio giusto per sentirti a casa quando rientri.' },
-  coverLabel: 'Atmosfera estiva sulle Alpi del Trentino',
-  coverAlt: 'Escursionisti in un paesaggio alpino estivo in Trentino',
-  walks: { kicker: '01 · Sentieri e panorami', title: 'Dal fondovalle, fino ai panorami in quota', text: 'Dalle passeggiate tra boschi e paesi alle escursioni verso laghi e rifugi, puoi decidere ogni mattina quanto vuoi salire. Casa Tiziana è a Dimaro: una base comoda per muoverti nella valle e cambiare sentiero ogni giorno.', href: 'https://www.visitvaldisole.it/it/trekking', link: 'Scopri il trekking in Val di Sole' },
-  action: { kicker: '02 · Bici e rafting', title: 'In bici o sul Noce, cambia il ritmo della giornata', text: 'La ciclabile attraversa il fondovalle ed è perfetta anche per una giornata tranquilla in famiglia; i percorsi MTB portano invece più in alto. E se preferisci l’acqua, il Noce ti aspetta con discese adatte a esperienze e ritmi diversi.', bikeHref: 'https://www.visitvaldisole.it/it/bike', bikeLink: 'Scopri bici e MTB', raftingHref: 'https://www.visitvaldisole.it/it/rafting', raftingLink: 'Scopri il rafting' },
-  home: { kicker: '03 · Il rientro', title: 'Al rientro, tutto lo spazio di Casa Tiziana', text: 'Parcheggi proprio sotto casa, lasci bici e attrezzatura nel loro spazio e rientri in un appartamento ampio. La cucina è fatta per essere usata davvero e il soggiorno ti lascia tutto il posto che serve per stare bene insieme.', text2: 'Casa Tiziana è tutta per te, anche se arrivate in cinque: abbastanza spazio per condividere la vacanza, senza stare gli uni addosso agli altri.', href: '/appartamenti/casa-tiziana/', link: 'Guarda la casa e tutti i servizi', imageAlt: 'Esterno di Casa Tiziana a Carciato' },
-  card: { kicker: 'Val di Sole Guest Card', title: 'La valle, con qualche possibilità in più', text: 'Durante i soggiorni estivi, gli ospiti di Casa Tiziana possono contare anche sulla Val di Sole Guest Card. Trasporti, impianti, cultura, terme e prodotti locali: più occasioni per vivere la valle e costruire ogni giornata come preferisci.', links: [
-    { label: 'Guest Card', detail: 'Scopri tutti i vantaggi', href: 'https://www.visitvaldisole.it/it/val-di-sole-guest-card', external: true },
-    { label: 'Eventi', detail: 'Cosa succede in valle', href: 'https://www.visitvaldisole.it/it/eventi', external: true },
-    { label: 'I nostri consigli', detail: 'Posti scelti da noi', href: '/guida-ospiti/', external: false },
-  ] },
-  cta: { title: 'La tua base per l’estate', text: 'Hai già in mente le date? Dicci quando vorresti partire e quante persone sarete.', availabilityHref: '/disponibilita/', availability: 'Richiedi disponibilità', apartment: 'Scopri Casa Tiziana' },
-};
+import SeasonJournal from '../components/SeasonJournal.astro';
 ---
-<SummerPage lang="it" {copy} />
+<SeasonJournal lang="it" season="summer" />

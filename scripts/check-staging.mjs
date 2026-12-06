@@ -29,7 +29,20 @@ try{
   assert.equal(await page.locator('main .section-head h2').filter({hasText:/Cosa c’è di nuovo|What’s new at Casa Tiziana|Was gibt es Neues/}).count(),0);
   for(const season of await page.locator('.seasons-editorial .home-season').all()){
     const href=await season.getAttribute('href');
-    assert.ok((await page.request.get(new URL(href,base).href)).ok(),'Season link: '+href);
+    const url=new URL(href,base).href;
+    assert.ok((await page.request.get(url)).ok(),'Season link: '+href);
+    const journal=await browser.newPage({viewport:{width:1440,height:900}});
+    await journal.goto(url,{waitUntil:'networkidle'});
+    assert.equal(await journal.locator('.season-journal h1').count(),1);
+    assert.equal(await journal.locator('.season-journal img').count(),4);
+    assert.deepEqual(await journal.locator('.season-journal img').evaluateAll(async imgs=>{await Promise.all(imgs.map(async img=>{img.loading='eager';try{await img.decode()}catch{}}));return imgs.filter(i=>!i.naturalWidth).map(i=>i.src)}),[]);
+    assert.ok(await journal.locator('.journal-book').getAttribute('href'));
+    assert.equal(await journal.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+    if(screenshots&&lang==='it')await journal.screenshot({path:screenshots+'/'+(href.includes('estate')?'summer':'winter')+'-desktop.png',fullPage:true});
+    await journal.setViewportSize({width:390,height:844});
+    assert.equal(await journal.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+    if(screenshots&&lang==='it')await journal.screenshot({path:screenshots+'/'+(href.includes('estate')?'summer':'winter')+'-mobile.png',fullPage:true});
+    await journal.close();
   }
   assert.equal(await page.locator('main .kicker').count(),0,'No numbered homepage labels');
   assert.equal(await page.locator('main #contatto').count(),0,'Remove redundant concluding CTA');

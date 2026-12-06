@@ -1,22 +1,4 @@
 ---
-import SummerPage from '../../components/SummerPage.astro';
-
-const copy = {
-  title: 'Sommer im Val di Sole | Urlaub und Ferienwohnung in Dimaro',
-  description: 'Erlebe den Sommer im Val di Sole von Casa Tiziana in Dimaro Folgarida aus: Wandern, Radfahren, Rafting, Guest Card, Privatparkplatz und Platz für deine Ausrüstung.',
-  canonicalPath: '/de/sommer-val-di-sole/',
-  hero: { kicker: 'Sommer · Dimaro Folgarida', title: 'Dein Sommer im Val di Sole – mit Dimaro als Ausgangspunkt', lede: 'Wandern, Radfahren, Rafting und Tage im Freien, die du so erleben kannst, wie du möchtest. Casa Tiziana liegt in Carciato: günstig, um das ganze Tal zu entdecken, und mit viel Platz, wenn du wieder nach Hause kommst.' },
-  coverLabel: 'Sommerstimmung in den Trentiner Alpen',
-  coverAlt: 'Wanderer in einer sommerlichen Alpenlandschaft im Trentino',
-  walks: { kicker: '01 · Wege und Ausblicke', title: 'Vom Talboden bis zu den Aussichten in der Höhe', text: 'Von Spaziergängen durch Wälder und Dörfer bis zu Touren an Bergseen und Hütten entscheidest du jeden Morgen neu, wie hoch du hinauswillst. Casa Tiziana liegt in Dimaro: ein bequemer Ausgangspunkt, um das Tal zu erkunden und jeden Tag einen anderen Weg zu wählen.', href: 'https://www.visitvaldisole.it/de/trekking', link: 'Wandern im Val di Sole entdecken' },
-  action: { kicker: '02 · Radfahren und Rafting', title: 'Auf dem Rad oder auf dem Noce bekommt der Tag einen neuen Rhythmus', text: 'Der Radweg führt durch den Talboden und eignet sich auch für einen entspannten Tag mit der Familie; die MTB-Strecken bringen dich weiter hinauf. Wenn du lieber aufs Wasser möchtest, bietet der Noce Rafting-Abfahrten für unterschiedliche Erfahrungen und Tempi.', bikeHref: 'https://www.visitvaldisole.it/de/radfahren-und-mountainbiken', bikeLink: 'Radfahren und MTB entdecken', raftingHref: 'https://www.visitvaldisole.it/de/rafting', raftingLink: 'Rafting entdecken' },
-  home: { kicker: '03 · Wieder zu Hause', title: 'Nach der Rückkehr wartet der ganze Platz von Casa Tiziana', text: 'Du parkst direkt unterhalb des Hauses, lässt Fahrräder und Ausrüstung an ihrem Platz und kommst in eine geräumige Wohnung zurück. In der Küche kann man wirklich kochen, und im Wohnzimmer ist genug Platz, damit ihr euch gemeinsam wohlfühlt.', text2: 'Casa Tiziana gehört ganz dir, auch wenn ihr zu fünft anreist: genug Platz, um den Urlaub gemeinsam zu erleben, ohne ständig aufeinanderzusitzen.', href: '/de/casa-tiziana/', link: 'Wohnung und Ausstattung ansehen', imageAlt: 'Außenansicht von Casa Tiziana in Carciato' },
-  card: { kicker: 'Val di Sole Guest Card', title: 'Mehr Möglichkeiten, das Tal zu erleben', text: 'Während eines Sommeraufenthalts können sich die Gäste von Casa Tiziana auch auf die Val di Sole Guest Card freuen. Mobilität, Bergbahnen, Kultur, Thermen und regionale Produkte: mehr Möglichkeiten, das Tal zu entdecken und jeden Tag so zu gestalten, wie du möchtest.', links: [
-    { label: 'Guest Card', detail: 'Alle Vorteile entdecken', href: 'https://www.visitvaldisole.it/de/val-di-sole-guest-card', external: true },
-    { label: 'Veranstaltungen', detail: 'Was im Tal los ist', href: 'https://www.visitvaldisole.it/de/events', external: true },
-    { label: 'Unsere Tipps', detail: 'Von uns ausgewählte Orte', href: '/de/gaesteguide/', external: false },
-  ] },
-  cta: { title: 'Dein Ausgangspunkt für den Sommer', text: 'Hast du schon einen Zeitraum im Kopf? Sag uns, wann du kommen möchtest und wie viele Personen ihr seid.', availabilityHref: '/de/availability/', availability: 'Verfügbarkeit anfragen', apartment: 'Casa Tiziana entdecken' },
-};
+import SeasonJournal from '../../components/SeasonJournal.astro';
 ---
-<SummerPage lang="de" {copy} />
+<SeasonJournal lang="de" season="summer" />
