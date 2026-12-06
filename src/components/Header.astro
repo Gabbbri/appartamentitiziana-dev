@@ -1,6 +1,6 @@
 ---
 import { site, whatsappUrl } from '../data/site.js';
-const { homeHero = false, lang = 'it', alternatePaths = { it: '/', en: '/en/', de: '/de/' } } = Astro.props;
+const { homeHero = false, homePage = true, lang = 'it', alternatePaths = { it: '/', en: '/en/', de: '/de/' } } = Astro.props;
 const base = lang === 'it' ? '' : `/${lang}`;
 const labels = lang === 'de'
   ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole erleben', guide:'Unsere Tipps', news:'Neuigkeiten', availability:'Anfragen', contact:'Kontakt' }
@@ -57,7 +57,7 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
 
   <nav class="desktop-nav" aria-label={lang === 'de' ? 'Hauptnavigation' : lang === 'en' ? 'Main navigation' : 'Navigazione principale'}>
     {homeHero ? <>
-      <a href="#casa">{homeLabels.apartments}</a>
+      <a href={homePage ? "#casa" : `${base}/#casa`}>{homeLabels.apartments}</a>
       <a href={menuRoutes[2][0]}>{homeLabels.live}</a>
       <a href={menuRoutes[3][0]}>{homeLabels.guide}</a>
       <a href={menuRoutes[4][0]}>{homeLabels.news}</a>
@@ -86,7 +86,7 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
       <summary aria-label={lang === 'de' ? 'Menü öffnen' : lang === 'en' ? 'Open menu' : 'Apri il menu'}><span></span><span></span><span></span></summary>
       <div class="mobile-menu-panel">
         {homeHero ? <>
-          <a href="#casa">{homeLabels.apartments}</a>
+          <a href={homePage ? "#casa" : `${base}/#casa`}>{homeLabels.apartments}</a>
           <a href={menuRoutes[2][0]}>{homeLabels.live}</a>
           <a href={menuRoutes[3][0]}>{homeLabels.guide}</a>
           <a href={menuRoutes[4][0]}>{homeLabels.news}</a>

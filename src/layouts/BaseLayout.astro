@@ -14,6 +14,7 @@ const {
   alternatePaths = { it: '/', en: '/en/', de: '/de/' },
   noindex = false,
   homeHero = false,
+  seasonHero = false,
 } = Astro.props;
 
 const baseUrl = Astro.site ?? new URL('https://www.appartamentitiziana.it');
@@ -85,7 +86,7 @@ const schemas = schema ? [...commonSchema, ...(Array.isArray(schema) ? schema : 
   </head>
   <body>
     <a class="skip-link" href="#contenuto">{lang === 'de' ? 'Zum Inhalt' : lang === 'en' ? 'Skip to content' : 'Vai al contenuto'}</a>
-    <Header lang={lang} alternatePaths={alternatePaths} homeHero={homeHero} />
+    <Header lang={lang} alternatePaths={alternatePaths} homeHero={homeHero || seasonHero} homePage={!seasonHero} />
     <main id="contenuto">
       <slot />
     </main>
