@@ -11,13 +11,17 @@ const availabilityHref = lang === 'it' ? '/disponibilita/' : home+'availability/
 ---
 <footer class="footer-compact" id="contatto">
   <div class="footer-inner">
-    <a class="footer-identity" href={home} aria-label="Appartamenti Tiziana — Trentino">
+    <a class="footer-identity" href={home} aria-label="Appartamenti Tiziana — Val di Sole — Trentino">
       <svg class="footer-symbol" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M7 42 24 20l9 12 8-10 16 20" />
         <path d="M18 43h28v13H18z" />
       </svg>
-      <span class="footer-wordmark">Appartamenti Tiziana<span>Trentino</span></span>
+      <span class="footer-wordmark">Appartamenti Tiziana<span>Val di Sole · Trentino</span></span>
     </a>
+    <div class="footer-territory">
+      <img src="/brand/logo-val-di-sole.webp" alt="Val di Sole" width="500" height="132" />
+      <img src="/brand/logo-trentino.webp" alt="Trentino" width="500" height="204" />
+    </div>
     <nav class="footer-links" aria-label={text.contact}>
       <details class="footer-enquiry">
         <summary>{text.enquiry}<span aria-hidden="true">⌄</span></summary>
@@ -31,8 +35,8 @@ const availabilityHref = lang === 'it' ? '/disponibilita/' : home+'availability/
     </nav>
   </div>
   <div class="footer-meta">
-    <span>© {new Date().getFullYear()} Appartamenti Tiziana</span>
-    <span>Val di Sole · Trentino</span>
+    <span>Copyright © {new Date().getFullYear()} APPARTAMENTI TIZIANA</span>
+    <span>{lang === 'it' ? 'Tutti i diritti riservati.' : lang === 'de' ? 'Alle Rechte vorbehalten.' : 'All rights reserved.'}</span>
   </div>
 </footer>
 
@@ -84,6 +88,31 @@ body footer.footer-compact {
   .footer-compact .footer-enquiry>summary{padding-left:0}
   .footer-compact .footer-links>a:last-child{padding-right:0}
   .footer-compact .footer-meta{font-size:.62rem;padding-block:9px}
+}
+
+/* 14 — a territorial signature, not another content section. */
+.footer-compact .footer-inner{display:grid;grid-template-columns:minmax(220px,1fr) auto minmax(0,1.35fr);gap:clamp(20px,3.2vw,52px);min-height:88px}
+.footer-compact .footer-territory{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,30px)}
+.footer-compact .footer-territory img{width:clamp(80px,8vw,120px);height:auto;max-height:41px;object-fit:contain}
+.footer-compact .footer-territory img:last-child{width:clamp(75px,7vw,104px)}
+.footer-compact .footer-links{justify-self:end}
+.footer-compact .footer-meta{justify-content:center;gap:6px;flex-wrap:wrap;text-align:center;font-size:.66rem;letter-spacing:.035em}
+@media(max-width:1120px){
+ .footer-compact .footer-inner{grid-template-columns:1fr auto;gap:4px 20px;padding:12px 0 8px}
+ .footer-compact .footer-territory{justify-self:end}
+ .footer-compact .footer-links{grid-column:1/-1;justify-self:center}
+}
+@media(max-width:680px){
+ .footer-compact .footer-inner{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0 6px}
+ .footer-compact .footer-identity{gap:7px}
+ .footer-compact .footer-symbol{width:32px;height:32px}
+ .footer-compact .footer-wordmark{font-size:.86rem;letter-spacing:-.02em}
+ .footer-compact .footer-wordmark>span{font-size:.48rem;letter-spacing:.07em}
+ .footer-compact .footer-territory{gap:7px}
+ .footer-compact .footer-territory img{width:clamp(48px,15vw,71px);max-height:28px}
+ .footer-compact .footer-territory img:last-child{width:clamp(43px,13vw,64px)}
+ .footer-compact .footer-links{margin-top:0}
+ .footer-compact .footer-meta{gap:3px 6px;font-size:.57rem;line-height:1.4}
 }
 </style>
 <script>

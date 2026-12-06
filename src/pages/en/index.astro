@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import AvailabilityRequest from '../../components/AvailabilityRequest.astro';
 import NewsTeaser from '../../components/NewsTeaser.astro';
-import { site } from '../../data/site.js';
+import GuestReviews from '../../components/GuestReviews.astro';
 
 const title = 'Appartamenti Tiziana | Holiday apartment in Dimaro, Val di Sole';
 const description = "Holiday apartments in Val di Sole, Trentino. Tiziana and Marco, private parking, pets welcome and direct contact.";
@@ -84,30 +84,7 @@ const homePhotos = [
       </div></div>
   </section>
 
-  <div class="home-reviews-wrap"><section class="home-chapter home-reviews" id="recensioni" aria-labelledby="reviews-title">
-    <div class="section-head reviews-heading">
-      <div><h2 id="reviews-title">What our guests think</h2></div>
-      <div class="reviews-intro"><p>A clean and comfortable home, of course. But above all, you will find someone you can ask: for a recommendation, a place to eat, a hike or simply some help planning your day.</p></div>
-    </div>
-    <div class="reviews-grid">
-      <article class="review-card review-featured">
-        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>“Very spacious accommodation, spotlessly clean and equipped with everything you need. The location is ideal for anyone looking for peace and quiet, surrounded by the beautiful nature of Val di Sole. The owner was extremely kind, helpful and attentive to every need.”</blockquote>
-        <cite><strong>Mihaela</strong><span>Google</span></cite>
-      </article>
-      <article class="review-card">
-        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>“Clean, tidy and comfortable apartment in a convenient location for getting around Val di Sole. I was especially impressed by the warm welcome and kindness of the owners, who were available for anything we needed. Highly recommended!”</blockquote>
-        <cite><strong>Daniele</strong><span>Google</span></cite>
-      </article>
-      <article class="review-card">
-        <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>“Great apartment in Dimaro, in an excellent location for exploring Val di Sole and the surrounding area. Its size and the reserved parking right below the house make it ideal for families. The host was always available and even recommended hikes and activities. Recommended!”</blockquote>
-        <cite><strong>Giovanni</strong><span>Google</span></cite>
-      </article>
-    </div>
-    <div class="reviews-foot"><p class="review-note">The reviews have been translated from the original text.</p><a class="reviews-all" href={site.maps} target="_blank" rel="noopener noreferrer"><span><strong>All reviews</strong><small>on Google Maps</small></span><span class="reviews-arrow" aria-hidden="true">↗</span></a></div>
-  </section></div>
+  <GuestReviews lang="en" />
 
   <NewsTeaser lang="en" />
 

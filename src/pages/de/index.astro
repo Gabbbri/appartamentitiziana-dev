@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import AvailabilityRequest from '../../components/AvailabilityRequest.astro';
 import NewsTeaser from '../../components/NewsTeaser.astro';
-import { site } from '../../data/site.js';
+import GuestReviews from '../../components/GuestReviews.astro';
 
 const title = 'Appartamenti Tiziana | Ferienwohnung in Dimaro, Val di Sole';
 const description = "Ferienwohnungen im Val di Sole, Trentino. Tiziana und Marco, Privatparkplatz, Haustiere willkommen und direkter Kontakt.";
@@ -84,30 +84,7 @@ const homePhotos = [
       </div></div>
   </section>
 
-  <div class="home-reviews-wrap"><section class="home-chapter home-reviews" id="recensioni" aria-labelledby="reviews-title">
-    <div class="section-head reviews-heading">
-      <div><h2 id="reviews-title">Was unsere Gäste denken</h2></div>
-      <div class="reviews-intro"><p>Eine saubere und komfortable Wohnung, natürlich. Vor allem aber findest du jemanden, den du fragen kannst: nach einem Tipp, einem guten Restaurant, einer Wanderung oder einfach nach Hilfe bei der Planung deines Tages.</p></div>
-    </div>
-    <div class="reviews-grid">
-      <article class="review-card review-featured">
-        <div class="review-stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div>
-        <blockquote>„Sehr geräumige Unterkunft, makellos sauber und mit allem ausgestattet, was man braucht. Die Lage ist ideal für alle, die Ruhe suchen, umgeben von der wunderschönen Natur des Val di Sole. Der Gastgeber war äußerst freundlich, hilfsbereit und aufmerksam.“</blockquote>
-        <cite><strong>Mihaela</strong><span>Google</span></cite>
-      </article>
-      <article class="review-card">
-        <div class="review-stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div>
-        <blockquote>„Saubere, ordentliche und komfortable Wohnung in einer günstigen Lage, um sich im Val di Sole gut fortzubewegen. Besonders beeindruckt haben mich der herzliche Empfang und die Freundlichkeit der Gastgeber, die bei jedem Anliegen hilfsbereit waren. Sehr zu empfehlen!“</blockquote>
-        <cite><strong>Daniele</strong><span>Google</span></cite>
-      </article>
-      <article class="review-card">
-        <div class="review-stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div>
-        <blockquote>„Tolle Wohnung in Dimaro, in sehr guter Lage, um das Val di Sole und die Umgebung zu erkunden. Die Größe und der reservierte Parkplatz direkt unter dem Haus machen sie ideal für Familien. Der Gastgeber war immer erreichbar und hat uns sogar Wanderungen und Aktivitäten empfohlen. Sehr zu empfehlen!“</blockquote>
-        <cite><strong>Giovanni</strong><span>Google</span></cite>
-      </article>
-    </div>
-    <div class="reviews-foot"><p class="review-note">Die Bewertungen wurden aus dem Originaltext übersetzt.</p><a class="reviews-all" href={site.maps} target="_blank" rel="noopener noreferrer"><span><strong>Alle Bewertungen</strong><small>auf Google Maps</small></span><span class="reviews-arrow" aria-hidden="true">↗</span></a></div>
-  </section></div>
+  <GuestReviews lang="de" />
 
   <NewsTeaser lang="de" />
 

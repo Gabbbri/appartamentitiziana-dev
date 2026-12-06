@@ -24,8 +24,20 @@ try{
   assert.equal(await page.locator('.stay-bar').count(),1);
   assert.equal(await page.locator('main .kicker').count(),0,'No numbered homepage labels');
   assert.equal(await page.locator('main #contatto').count(),0,'Remove redundant concluding CTA');
-  assert.equal(await page.locator('.home-reviews .review-card').count(),3);
-  assert.ok((await page.locator('.reviews-all').getAttribute('href')).startsWith('https://maps.app.goo.gl/'));
+  assert.equal(await page.locator('.guest-review').count(),3);
+  assert.equal(await page.locator('.guest-voices a[href^="http"]').count(),0);
+  assert.ok(await page.locator('.guest-voices').evaluate(el=>el.getBoundingClientRect().height<350),'Compact review section');
+  assert.ok(await page.locator('.guest-voices-track').evaluate(el=>el.scrollWidth>el.clientWidth),'Review carousel is scrollable');
+  await page.locator('[data-review-next]').click();
+  await page.waitForFunction(()=>document.querySelector('[data-review-track]').scrollLeft>10);
+  await page.locator('.guest-voices-all').click();
+  assert.ok(await page.locator('[data-reviews-dialog]').isVisible());
+  assert.equal(await page.locator('[data-full-review]').count(),3);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('[data-reviews-dialog]').isVisible(),false);
+  assert.equal(await page.locator('.footer-territory img').count(),2);
+  assert.ok((await page.locator('.footer-meta').textContent()).includes('Copyright ©'));
+  assert.ok(await page.locator('.footer-territory img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth>0)}));
   const footerMetrics=await page.locator('.footer-compact').evaluate(el=>({height:el.getBoundingClientRect().height,display:getComputedStyle(el).display,padding:getComputedStyle(el).padding,background:getComputedStyle(el).backgroundColor}));
   console.log('Footer '+lang+': '+JSON.stringify(footerMetrics));
   assert.ok(footerMetrics.height<150,'Compact footer desktop: '+JSON.stringify(footerMetrics));
@@ -37,7 +49,8 @@ try{
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.footer-enquiry').getAttribute('open'),null);
   if(screenshots&&lang==='it'){
-    await page.locator('.home-reviews').screenshot({path:screenshots+'/reviews-desktop.png'});
+    await page.locator('[data-review-track]').evaluate(el=>el.scrollTo({left:0,behavior:'instant'}));
+    await page.locator('.guest-voices').screenshot({path:screenshots+'/reviews-desktop.png'});
     await page.locator('.footer-compact').screenshot({path:screenshots+'/footer-desktop.png'});
   }
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
@@ -119,6 +132,13 @@ try{
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert.equal(overflow,false,'Horizontal overflow: '+target);
    assert.ok(await page.locator('.footer-compact').evaluate(el=>el.getBoundingClientRect().height<190),'Compact footer mobile');
+   if(!target.includes('?')){
+     assert.ok(await page.locator('.guest-voices-track').evaluate(el=>el.scrollWidth>el.clientWidth));
+     await page.locator('.guest-review-read').first().click();
+     assert.ok(await page.locator('[data-reviews-dialog]').isVisible());
+     await page.keyboard.press('Escape');
+     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+   }
    if(!target.includes('?')){
      assert.ok(Math.abs((await page.locator('.home-opening').evaluate(e=>e.getBoundingClientRect().bottom))-844)<2,'Mobile first fold');
      assert.ok(await page.locator('.stay-destination-left').isVisible());

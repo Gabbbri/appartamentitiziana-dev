@@ -1,0 +1,53 @@
+{
+  "it": [
+    {
+      "name": "Mihaela",
+      "rating": 5,
+      "text": "Alloggio molto spazioso, impeccabilmente pulito e dotato di tutto il necessario. La posizione è ideale per chi cerca tranquillità, immersa nella splendida natura della Val di Sole. Il proprietario si è dimostrato estremamente gentile, disponibile e attento a ogni esigenza."
+    },
+    {
+      "name": "Daniele",
+      "rating": 5,
+      "text": "Appartamento pulito, in ordine e confortevole situato in una posizione favorevole per gli spostamenti nella Val di Sole. Mi ha colpito molto l'accoglienza e gentilezza dei proprietari che si sono dimostrati disponibili per qualsiasi esigenza. Lo consiglio!"
+    },
+    {
+      "name": "Giovanni",
+      "rating": 5,
+      "text": "Ottimo appartamento a Dimaro, posizione ottima per visitare la Val di Sole e dintorni. Le dimensioni e il parcheggio riservato sotto casa lo rendono ideale per famiglie. L'host è sempre stato disponibile e ci ha pure consigliato escursioni e attività. Consigliato!"
+    }
+  ],
+  "en": [
+    {
+      "name": "Mihaela",
+      "rating": 5,
+      "text": "Very spacious accommodation, spotlessly clean and equipped with everything you need. The location is ideal for anyone looking for peace and quiet, surrounded by the beautiful nature of Val di Sole. The owner was extremely kind, helpful and attentive to every need."
+    },
+    {
+      "name": "Daniele",
+      "rating": 5,
+      "text": "Clean, tidy and comfortable apartment in a convenient location for getting around Val di Sole. I was especially impressed by the warm welcome and kindness of the owners, who were available for anything we needed. Highly recommended!"
+    },
+    {
+      "name": "Giovanni",
+      "rating": 5,
+      "text": "Great apartment in Dimaro, in an excellent location for exploring Val di Sole and the surrounding area. Its size and the reserved parking right below the house make it ideal for families. The host was always available and even recommended hikes and activities. Recommended!"
+    }
+  ],
+  "de": [
+    {
+      "name": "Mihaela",
+      "rating": 5,
+      "text": "Sehr geräumige Unterkunft, makellos sauber und mit allem ausgestattet, was man braucht. Die Lage ist ideal für alle, die Ruhe suchen, umgeben von der wunderschönen Natur des Val di Sole. Der Gastgeber war äußerst freundlich, hilfsbereit und aufmerksam.“"
+    },
+    {
+      "name": "Daniele",
+      "rating": 5,
+      "text": "Saubere, ordentliche und komfortable Wohnung in einer günstigen Lage, um sich im Val di Sole gut fortzubewegen. Besonders beeindruckt haben mich der herzliche Empfang und die Freundlichkeit der Gastgeber, die bei jedem Anliegen hilfsbereit waren. Sehr zu empfehlen!“"
+    },
+    {
+      "name": "Giovanni",
+      "rating": 5,
+      "text": "Tolle Wohnung in Dimaro, in sehr guter Lage, um das Val di Sole und die Umgebung zu erkunden. Die Größe und der reservierte Parkplatz direkt unter dem Haus machen sie ideal für Familien. Der Gastgeber war immer erreichbar und hat uns sogar Wanderungen und Aktivitäten empfohlen. Sehr zu empfehlen!“"
+    }
+  ]
+}
