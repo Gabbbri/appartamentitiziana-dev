@@ -3,9 +3,9 @@ import { site } from '../data/site.js';
 import availability from '../data/availability.json';
 const { lang = 'it', compact = false } = Astro.props;
 const translations = {
- it: { arrival:'Arrivo', departure:'Partenza', guests:'Ospiti', submit:'Verifica disponibilità', title:'Disponibilità', travel:'Date del soggiorno', apartments:'Appartamenti', choose:'Qualsiasi appartamento', guest:'ospite', guestsWord:'ospiti', request:'Invia richiesta su WhatsApp', confirmation:'Disponibilità e prezzo da confermare direttamente con noi.', missing:'Seleziona le date del soggiorno.', invalid:'Controlla le date del soggiorno.', nights:'notti', night:'notte', prev:'Mese precedente', next:'Mese successivo', clear:'Azzera date', available:'Disponibile · da confermare', occupied:'Non disponibile', unknown:'Da verificare', capacity:'Capienza superata', select:'Seleziona', calendar:'Calendario', selected:'Periodo selezionato', message:'Buongiorno, vorrei richiedere disponibilità e prezzo', from:'dal', to:'al', for:'per', apartment:'appartamento', either:'per uno dei vostri appartamenti', noData:'Le disponibilità non sono ancora pubblicate.', parking:'Parcheggio privato', flexible:'Date flessibili? Contattaci direttamente.', dayLabels:['L','M','M','G','V','S','D'] },
- en: { arrival:'Arrival', departure:'Departure', guests:'Guests', submit:'Check availability', title:'Availability', travel:'Travel dates', apartments:'Apartments', choose:'Either apartment', guest:'guest', guestsWord:'guests', request:'Send enquiry via WhatsApp', confirmation:'Availability and price are subject to our confirmation.', missing:'Select your travel dates.', invalid:'Check your travel dates.', nights:'nights', night:'night', prev:'Previous month', next:'Next month', clear:'Clear dates', available:'Available · subject to confirmation', occupied:'Unavailable', unknown:'On request', capacity:'Capacity exceeded', select:'Select', calendar:'Calendar', selected:'Selected dates', message:'Hello, I would like to enquire about availability and price', from:'from', to:'to', for:'for', apartment:'apartment', either:'for either of your apartments', noData:'Availability has not been published yet.', parking:'Private parking', flexible:'Flexible dates? Contact us directly.', dayLabels:['M','T','W','T','F','S','S'] },
- de: { arrival:'Anreise', departure:'Abreise', guests:'Gäste', submit:'Verfügbarkeit prüfen', title:'Verfügbarkeit', travel:'Reisedaten', apartments:'Ferienwohnungen', choose:'Beliebige Wohnung', guest:'Gast', guestsWord:'Gäste', request:'Anfrage per WhatsApp senden', confirmation:'Verfügbarkeit und Preis werden von uns bestätigt.', missing:'Wähle deine Reisedaten.', invalid:'Überprüfe deine Reisedaten.', nights:'Nächte', night:'Nacht', prev:'Vorheriger Monat', next:'Nächster Monat', clear:'Daten zurücksetzen', available:'Verfügbar · auf Bestätigung', occupied:'Nicht verfügbar', unknown:'Auf Anfrage', capacity:'Kapazität überschritten', select:'Auswählen', calendar:'Kalender', selected:'Ausgewählter Zeitraum', message:'Guten Tag, ich möchte Verfügbarkeit und Preis erfragen', from:'vom', to:'bis', for:'für', apartment:'Ferienwohnung', either:'für eine Ihrer Ferienwohnungen', noData:'Die Verfügbarkeiten sind noch nicht veröffentlicht.', parking:'Privatparkplatz', flexible:'Flexible Reisedaten? Kontaktiere uns direkt.', dayLabels:['M','D','M','D','F','S','S'] }
+ it: { arrival:'Arrivo', departure:'Partenza', guests:'Ospiti', submit:'Prenota ora', title:'Disponibilità', travel:'Date del soggiorno', apartments:'Appartamenti', choose:'Qualsiasi appartamento', guest:'ospite', guestsWord:'ospiti', request:'Invia richiesta su WhatsApp', confirmation:'Disponibilità e prezzo da confermare direttamente con noi.', missing:'Seleziona le date del soggiorno.', invalid:'Controlla le date del soggiorno.', nights:'notti', night:'notte', prev:'Mese precedente', next:'Mese successivo', clear:'Azzera date', available:'Disponibile · da confermare', occupied:'Non disponibile', unknown:'Da verificare', capacity:'Capienza superata', select:'Seleziona', calendar:'Calendario', selected:'Periodo selezionato', message:'Buongiorno, vorrei richiedere disponibilità e prezzo', from:'dal', to:'al', for:'per', apartment:'appartamento', either:'per uno dei vostri appartamenti', noData:'Le disponibilità non sono ancora pubblicate.', parking:'Parcheggio privato', flexible:'Date flessibili? Contattaci direttamente.', dayLabels:['L','M','M','G','V','S','D'] },
+ en: { arrival:'Arrival', departure:'Departure', guests:'Guests', submit:'Book now', title:'Availability', travel:'Travel dates', apartments:'Apartments', choose:'Either apartment', guest:'guest', guestsWord:'guests', request:'Send enquiry via WhatsApp', confirmation:'Availability and price are subject to our confirmation.', missing:'Select your travel dates.', invalid:'Check your travel dates.', nights:'nights', night:'night', prev:'Previous month', next:'Next month', clear:'Clear dates', available:'Available · subject to confirmation', occupied:'Unavailable', unknown:'On request', capacity:'Capacity exceeded', select:'Select', calendar:'Calendar', selected:'Selected dates', message:'Hello, I would like to enquire about availability and price', from:'from', to:'to', for:'for', apartment:'apartment', either:'for either of your apartments', noData:'Availability has not been published yet.', parking:'Private parking', flexible:'Flexible dates? Contact us directly.', dayLabels:['M','T','W','T','F','S','S'] },
+ de: { arrival:'Anreise', departure:'Abreise', guests:'Gäste', submit:'Jetzt buchen', title:'Verfügbarkeit', travel:'Reisedaten', apartments:'Ferienwohnungen', choose:'Beliebige Wohnung', guest:'Gast', guestsWord:'Gäste', request:'Anfrage per WhatsApp senden', confirmation:'Verfügbarkeit und Preis werden von uns bestätigt.', missing:'Wähle deine Reisedaten.', invalid:'Überprüfe deine Reisedaten.', nights:'Nächte', night:'Nacht', prev:'Vorheriger Monat', next:'Nächster Monat', clear:'Daten zurücksetzen', available:'Verfügbar · auf Bestätigung', occupied:'Nicht verfügbar', unknown:'Auf Anfrage', capacity:'Kapazität überschritten', select:'Auswählen', calendar:'Kalender', selected:'Ausgewählter Zeitraum', message:'Guten Tag, ich möchte Verfügbarkeit und Preis erfragen', from:'vom', to:'bis', for:'für', apartment:'Ferienwohnung', either:'für eine Ihrer Ferienwohnungen', noData:'Die Verfügbarkeiten sind noch nicht veröffentlicht.', parking:'Privatparkplatz', flexible:'Flexible Reisedaten? Kontaktiere uns direkt.', dayLabels:['M','D','M','D','F','S','S'] }
 };
 const t = translations[lang];
 const locale = {it:'it-IT',en:'en-GB',de:'de-DE'}[lang];
@@ -17,11 +17,19 @@ const suffix = compact ? 'bar' : 'details';
   <form class="stay-form" action={route} method="get">
     {!compact && <h2 class="stay-section-title">{t.travel}</h2>}
     <div class="stay-fields">
-      <div class="stay-field"><label for={suffix+'-arrival'}>{t.arrival}</label><span class="stay-date-control"><input id={suffix+'-arrival'} name="arrival" type="date" required />{compact && <span class="stay-date-value" data-date-display="arrival" aria-hidden="true"></span>}</span></div>
-      <div class="stay-field"><label for={suffix+'-departure'}>{t.departure}</label><span class="stay-date-control"><input id={suffix+'-departure'} name="departure" type="date" required />{compact && <span class="stay-date-value" data-date-display="departure" aria-hidden="true"></span>}</span></div>
+      <div class="stay-field"><label for={suffix+'-arrival'}>{t.arrival}</label><span class="stay-date-control"><input id={suffix+'-arrival'} name="arrival" type="date" required />{compact && <button type="button" class="stay-date-value" data-date-display="arrival" aria-label={t.arrival} aria-haspopup="dialog" aria-expanded="false" aria-controls={suffix+'-picker'}></button>}</span></div>
+      <div class="stay-field"><label for={suffix+'-departure'}>{t.departure}</label><span class="stay-date-control"><input id={suffix+'-departure'} name="departure" type="date" required />{compact && <button type="button" class="stay-date-value" data-date-display="departure" aria-label={t.departure} aria-haspopup="dialog" aria-expanded="false" aria-controls={suffix+'-picker'}></button>}</span></div>
       <div class="stay-field stay-guests"><label for={suffix+'-guests'}>{t.guests}</label><select id={suffix+'-guests'} name="guests">{[1,2,3,4,5,6].map(n=><option value={n} selected={n===2}>{n} {n===1?t.guest:t.guestsWord}</option>)}</select></div>
       {compact && <button class="stay-submit" type="submit">{t.submit}<span aria-hidden="true">↗</span></button>}
     </div>
+    {compact && <div class="stay-picker" id={suffix+'-picker'} role="dialog" aria-label={t.calendar} hidden>
+      <div class="stay-picker-head">
+        <button type="button" data-picker-prev aria-label={t.prev}>‹</button>
+        <span data-picker-title></span>
+        <button type="button" data-picker-next aria-label={t.next}>›</button>
+      </div>
+      <div class="stay-picker-grid" data-picker-grid></div>
+    </div>}
     {!compact && <>
       <div class="stay-workspace">
         <section class="stay-calendar-panel" aria-label={t.calendar}>
@@ -166,6 +174,53 @@ body:has(.stay-details) .site-footer .footer-bottom span:last-child{display:none
  .stay-bar .stay-submit{font-size:.8rem;margin-top:8px}
 }
 
+
+/* 05 — a compact, horizontal travel desk with an independent date picker. */
+.stay-bar{position:relative;z-index:5;padding:0 clamp(16px,5vw,86px);background:#fbfaf6}
+.stay-bar .stay-form{position:relative;max-width:1120px}
+.stay-bar .stay-fields{min-height:110px;grid-template-columns:1fr 1fr .8fr 1.15fr}
+.stay-bar .stay-field{padding:9px 22px;gap:7px;min-height:65px}
+.stay-bar .stay-field label{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:720;color:var(--ink);cursor:pointer}
+.stay-bar .stay-date-value{font:inherit;border:0;background:none;padding:0;cursor:pointer;min-height:34px}
+.stay-bar[data-enhanced=true] .stay-date-value{pointer-events:auto;font-size:1.04rem;gap:12px}
+.stay-bar[data-enhanced=true] input[type=date]{pointer-events:none}
+.stay-bar .stay-date-value[aria-expanded=true]{box-shadow:0 2px var(--lime)}
+.stay-bar .stay-submit{min-height:57px;font-size:.81rem;letter-spacing:.13em;text-transform:uppercase;font-weight:760;margin-left:24px;padding:12px 24px}
+.stay-picker[hidden]{display:none}
+.stay-picker{position:absolute;bottom:calc(100% + 10px);left:0;width:min(340px,100%);background:var(--paper);color:var(--ink);padding:17px;border:1px solid var(--line);box-shadow:0 10px 40px #0003;z-index:10;max-height:calc(100svh - 135px);overflow:auto}
+.stay-picker:has(.range-edge){border-top:3px solid var(--lime)}
+.stay-picker-head{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;text-align:center;gap:5px;margin-bottom:12px}
+.stay-picker-head span{font-size:.9rem;font-weight:700;text-transform:capitalize}
+.stay-picker-head button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.5rem;height:36px;cursor:pointer}
+.stay-picker-head button:disabled{opacity:.3;cursor:default}
+.stay-picker-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.stay-picker-grid>span{text-align:center;font-size:.72rem;color:var(--muted);padding:7px 0}
+.stay-picker-grid button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:.84rem;min-height:37px;cursor:pointer;border-radius:0}
+.stay-picker-grid button:hover:not(:disabled){background:#eff4d8}
+.stay-picker-grid button:disabled{color:#aaa;cursor:default}
+.stay-picker-grid .range-edge{background:var(--lime);font-weight:750}
+.stay-picker-grid .in-range{background:#edf3d5}
+.stay-picker-grid .is-today:not(.range-edge){box-shadow:inset 0 -2px #8f9e48}
+.stay-details .stay-month-title{font-size:1rem;font-weight:700;letter-spacing:.025em}
+.stay-details .stay-days{gap:2px}
+.stay-details .stay-days button{height:42px;border-radius:0}
+.stay-details .stay-days button.in-range{background:#edf3d5}
+.stay-details .stay-days button.range-edge{background:var(--lime);color:var(--ink)}
+@media(max-width:850px){
+ .stay-bar .stay-fields{min-height:0;grid-template-columns:1fr 1fr .8fr;padding:9px 0 12px}
+ .stay-bar .stay-field{min-height:56px;padding:7px 12px}
+ .stay-bar .stay-field:first-child{padding-left:12px}
+ .stay-bar .stay-submit{min-height:46px;margin:6px auto 0}
+}
+@media(max-width:520px){
+ .stay-bar{padding-inline:14px}
+ .stay-bar .stay-field,.stay-bar .stay-field:first-child{padding:6px 4px;gap:4px;min-height:48px}
+ .stay-bar .stay-field label{font-size:.64rem;letter-spacing:.07em}
+ .stay-bar[data-enhanced=true] .stay-date-value{font-size:.82rem;gap:5px}
+ .stay-bar .stay-submit{font-size:.75rem;min-height:44px}
+ .stay-picker{left:50%;transform:translateX(-50%);max-height:calc(100svh - 155px)}
+}
+
 </style>
 
 <script>
@@ -211,7 +266,7 @@ document.querySelectorAll('[data-stay]').forEach(root=>{
     const updateDisplay=()=>{
       for(const field of [a,d]){
         const display=root.querySelector('[data-date-display="'+field.name+'"]');
-        if(display)display.textContent=field.value?field.value.split('-').reverse().join('/'):'dd/mm/yyyy';
+        if(display){display.textContent=field.value?field.value.split('-').reverse().join('/'):'dd/mm/yyyy';display.setAttribute('aria-label',t[field.name]+': '+display.textContent);}
       }
     };
     const arrivalChanged=()=>{
@@ -226,9 +281,59 @@ document.querySelectorAll('[data-stay]').forEach(root=>{
     a.addEventListener('change',arrivalChanged);
     d.addEventListener('input',updateDisplay);
     d.addEventListener('change',updateDisplay);
-    for(const field of [a,d]){
-      field.addEventListener('click',()=>{try{field.showPicker?.()}catch{}});
+    const popup=root.querySelector('.stay-picker'),grid=root.querySelector('[data-picker-grid]'),title=root.querySelector('[data-picker-title]');
+    const prev=root.querySelector('[data-picker-prev]'),next=root.querySelector('[data-picker-next]');
+    const triggers=Array.from(root.querySelectorAll('[data-date-display]'));
+    let active=a,view=parse(a.value);
+    view.setDate(1);
+    const lower=()=>active===a?today:dayAfter(a.value||today);
+    function closePicker(focus=false){
+      popup.hidden=true;triggers.forEach(x=>x.setAttribute('aria-expanded','false'));
+      if(focus)triggers.find(x=>x.dataset.dateDisplay===active.name)?.focus();
     }
+    function renderPicker(){
+      title.textContent=view.toLocaleDateString(locale,{month:'long',year:'numeric'});
+      grid.replaceChildren();
+      for(const day of t.dayLabels){const s=document.createElement('span');s.textContent=day;grid.append(s)}
+      for(let p=0;p<(view.getDay()+6)%7;p++)grid.append(document.createElement('span'));
+      const count=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+      for(let n=1;n<=count;n++){
+        const date=new Date(view.getFullYear(),view.getMonth(),n,12),value=iso(date);
+        const button=document.createElement('button');button.type='button';button.textContent=String(n);
+        button.disabled=value<lower();button.dataset.day=value;button.setAttribute('aria-label',fmt(value));
+        button.setAttribute('aria-pressed',String(value===active.value));
+        if(value===a.value||value===d.value)button.classList.add('range-edge');
+        else if(value>a.value&&value<d.value)button.classList.add('in-range');
+        if(value===today)button.classList.add('is-today');
+        button.addEventListener('click',()=>{
+          active.value=value;active.dispatchEvent(new Event('input',{bubbles:true}));active.dispatchEvent(new Event('change',{bubbles:true}));
+          closePicker(true);
+        });
+        grid.append(button);
+      }
+      const minimum=parse(lower());minimum.setDate(1);
+      prev.disabled=view<=minimum;
+    }
+    function openPicker(field){
+      if(!popup.hidden&&active===field){closePicker(true);return}
+      active=field;
+      view=parse(field.value||lower());view.setDate(1);
+      popup.hidden=false;
+      triggers.forEach(x=>x.setAttribute('aria-expanded',String(x.dataset.dateDisplay===field.name)));
+      renderPicker();
+      (grid.querySelector('[data-day="'+field.value+'"]:not(:disabled)')||grid.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});
+    }
+    for(const field of [a,d]){
+      field.tabIndex=-1;
+      const trigger=triggers.find(x=>x.dataset.dateDisplay===field.name);
+      trigger.addEventListener('click',()=>openPicker(field));
+      const label=root.querySelector('label[for="'+field.id+'"]');
+      label?.addEventListener('click',event=>{event.preventDefault();openPicker(field)});
+    }
+    prev.addEventListener('click',()=>{view.setMonth(view.getMonth()-1);renderPicker()});
+    next.addEventListener('click',()=>{view.setMonth(view.getMonth()+1);renderPicker()});
+    document.addEventListener('click',event=>{if(!popup.hidden&&!popup.contains(event.target)&&!event.target.closest('.stay-date-control')&&!event.target.closest('.stay-field label'))closePicker()});
+    root.addEventListener('keydown',event=>{if(event.key==='Escape'&&!popup.hidden){event.preventDefault();closePicker(true)}});
     return;
   }
   const months=root.querySelector('[data-months]'),note=root.querySelector('[data-calendar-note]'),summary=root.querySelector('[data-summary]'),error=root.querySelector('[data-error]');
