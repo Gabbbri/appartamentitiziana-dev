@@ -28,6 +28,24 @@ jobs:
         env:
           PUBLIC_INDEXABLE: "false"
       - run: python3 scripts/staging.py
+      - name: Check homepage and enquiry in Chromium
+        run: |
+          mkdir -p "$RUNNER_TEMP/staging-preview" "$RUNNER_TEMP/staging-check"
+          ln -s "$GITHUB_WORKSPACE/dist" "$RUNNER_TEMP/staging-preview/appartamentitiziana-dev"
+          npm install --prefix "$RUNNER_TEMP/staging-check" --no-save playwright-core
+          cp scripts/check-staging.mjs "$RUNNER_TEMP/staging-check/"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/staging-preview" > "$RUNNER_TEMP/staging-http.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/appartamentitiziana-dev/ >/dev/null && break; sleep 1; done
+          SCREENSHOT_DIR="$RUNNER_TEMP/staging-screenshots" node "$RUNNER_TEMP/staging-check/check-staging.mjs"
+      - name: Upload visual checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-screenshots
+          path: ${{ runner.temp }}/staging-screenshots
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
