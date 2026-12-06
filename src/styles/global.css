@@ -442,3 +442,104 @@ button, input { font: inherit; }
 @media (max-width: 620px) {
   .availability-form { grid-template-columns: 1fr !important; }
 }
+
+
+/* Casa Tiziana 2.0 — editorial homepage. Existing brand palette, no new dependencies. */
+body:has(main > .hero) {
+  --home-gutter: clamp(24px, 6.5vw, 110px);
+  --home-display: Georgia, 'Times New Roman', serif;
+}
+body:has(main > .hero) .site-header {height:72px; background:var(--paper); box-shadow:none; gap:16px; padding-inline:clamp(16px,3vw,48px)}
+body:has(main > .hero) .brand-mark {border-radius:50%;width:40px;height:40px}
+body:has(main > .hero) .desktop-nav {gap:clamp(12px,1.4vw,25px);font-size:.82rem}
+body:has(main > .hero) .availability-quick {background:var(--forest);color:white;border-color:var(--forest)}
+body:has(main > .hero) .contact-quick {background:transparent;border-color:var(--line)}
+body:has(main > .hero) .hero {padding:0;min-height:0;display:block}
+body:has(main > .hero) .hero-card {min-height:clamp(560px,76svh,820px);border-radius:0;box-shadow:none;display:grid;grid-template-columns: minmax(0, .88fr) minmax(0,1.12fr);align-items:stretch;background:var(--forest)}
+body:has(main > .hero) .hero-card::after {display:none}
+body:has(main > .hero) .hero-card > picture {grid-column:2;grid-row:1;position:relative;overflow:hidden}
+body:has(main > .hero) .hero-card > picture img {object-position:50% 50%}
+body:has(main > .hero) .hero-copy {grid-column:1;grid-row:1;align-self:center;max-width:none;padding:clamp(34px,5.5vw,90px) clamp(24px,4.2vw,72px);color:var(--paper)}
+body:has(main > .hero) .hero h1 {font-family:var(--home-display);font-weight:400;font-size:clamp(3.6rem,6.1vw,7.2rem);line-height:.98;letter-spacing:-.055em;max-width:11ch;margin:26px 0}
+body:has(main > .hero) .hero h1 em {font-style:italic;font-weight:400;color:var(--lime)}
+body:has(main > .hero) .hero-lede {font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.75;max-width:42ch}
+body:has(main > .hero) .hero-actions {gap:12px;align-items:center;margin-top:28px}
+body:has(main > .hero) .hero-actions .pill-button {font-size:.84rem;min-height:48px;padding-inline:20px; font-weight:700}
+body:has(main > .hero) .hero-actions .pill-button.ghost {border-color:rgba(255,255,255,.55)}
+body:has(main > .hero) .hero-place {top:auto;bottom:24px;right:26px;background:var(--paper);color:var(--forest);padding:14px 18px;text-align:left}
+body:has(main > .hero) .hero-place strong {font-size:.72rem}
+body:has(main > .hero) .hero-place span {font-size:.65rem}
+body:has(main > .hero) .place-strip {justify-content:center;gap:18px;padding:20px var(--home-gutter);font-size:.64rem;letter-spacing:.16em;font-weight:700}
+body:has(main > .hero) main > .section {padding:clamp(62px,7vw,112px) var(--home-gutter)}
+body:has(main > .hero) main > .section .section-head {gap:clamp(30px,7vw,100px);grid-template-columns:1fr .85fr;align-items:end;margin-bottom:42px}
+body:has(main > .hero) main > .section .section-head h2,body:has(main > .hero) .cta-panel h2 {font-family:var(--home-display);font-weight:400;line-height:1.06;font-size:clamp(2.5rem,4.4vw,4.85rem);letter-spacing:-.04em;margin-top:16px;max-width:18ch}
+body:has(main > .hero) main > .section .section-head p,body:has(main > .hero) .recommendations-copy p {font-size:1.04rem;line-height:1.75;max-width:58ch}
+body:has(main > .hero) .kicker {font-size:.68rem;letter-spacing:.14em;font-weight:750}
+body:has(main > .hero) .text-link {font-size:.9rem;font-weight:700; padding-bottom:6px;margin-top:20px}
+body:has(main > .hero) #casa .feature-strip {margin-top:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+body:has(main > .hero) #casa .feature-strip div {padding:22px 16px}
+body:has(main > .hero) #casa .feature-strip strong {font-family:var(--home-display);font-size:clamp(1.3rem,2.4vw,2.35rem);font-weight:400;letter-spacing:-.035em;color:var(--forest)}
+body:has(main > .hero) #casa .feature-strip span {font-size:.66rem;letter-spacing:.1em}
+body:has(main > .hero) #casa .photo-grid {grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:clamp(140px,18vw,290px);gap:10px;align-items:stretch}
+body:has(main > .hero) #casa .photo-grid figure {border-radius:2px;box-shadow:none}
+body:has(main > .hero) #casa .photo-grid .photo-large {grid-row:span 2}
+body:has(main > .hero) #esperienze .activity-teasers {grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin:0}
+body:has(main > .hero) #esperienze .activity-teaser {border-radius:2px;min-height:clamp(260px,28vw,460px);grid-column:span 4}
+body:has(main > .hero) #esperienze .activity-teaser:first-child {grid-column:span 8}
+body:has(main > .hero) #esperienze .activity-teaser:last-child {grid-column:span 8}
+body:has(main > .hero) #esperienze .activity-teaser > div {padding:clamp(20px,3vw,40px)}
+body:has(main > .hero) #esperienze .activity-teaser h3 {font-family:var(--home-display);font-size:clamp(2rem,3.8vw,4rem);font-weight:400;letter-spacing:-.03em}
+body:has(main > .hero) #esperienze .activity-teaser p {font-size:.93rem;margin-bottom:0}
+body:has(main > .hero) #consigli {background:var(--cream)}
+body:has(main > .hero) #consigli .recommendations-heading {display:block;margin-bottom:28px}
+body:has(main > .hero) #consigli .recommendations-heading h2 {max-width:20ch}
+body:has(main > .hero) #consigli .recommendations-body {gap:clamp(30px,7vw,100px)}
+body:has(main > .hero) #consigli .recommendations-labels {gap:0; border-top:1px solid var(--line)}
+body:has(main > .hero) #consigli .recommendation-label {border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:16px 10px 16px 0}
+body:has(main > .hero) #consigli .recommendation-label span {font-weight:650;font-size:.86rem}
+body:has(main > .hero) main > .section:has(.reviews-grid) {background:var(--paper)}
+body:has(main > .hero) .reviews-grid {gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+body:has(main > .hero) .reviews-grid .review-card {border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent;padding:28px clamp(18px,2.5vw,38px)}
+body:has(main > .hero) .reviews-grid .review-card:last-child {border-right:0}
+body:has(main > .hero) .reviews-grid .review-card blockquote {font-size:1rem;line-height:1.65;letter-spacing:0}
+body:has(main > .hero) .review-stars {color:var(--forest-2);letter-spacing:.13em}
+body:has(main > .hero) #contatto {padding-top:40px}
+body:has(main > .hero) .cta-panel {border-radius:2px;background:var(--lime);padding:clamp(28px,5vw,70px)}
+body:has(main > .hero) .cta-panel h2 {max-width:13ch}
+body:has(main > .hero) .site-footer {gap:36px;padding:clamp(48px,5vw,80px) var(--home-gutter) 24px}
+body:has(main > .hero) .site-footer h2 {font-family:var(--home-display);font-weight:400;letter-spacing:-.04em;font-size:clamp(2rem,3.5vw,4rem)}
+body:has(main > .hero) a:focus-visible,body:has(main > .hero) button:focus-visible {outline:3px solid var(--terracotta);outline-offset:4px}
+@media(min-width:1121px) and (max-width:1380px) {
+  body:has(main > .hero) .desktop-nav {gap:12px;font-size:.75rem}
+  body:has(main > .hero) .brand-copy small {display:none}
+  body:has(main > .hero) .header-quick {padding-inline:10px;font-size:.7rem}
+}
+@media(max-width:980px) {
+  body:has(main > .hero) .hero-card {grid-template-columns:1fr;min-height:0}
+  body:has(main > .hero) .hero-card > picture {grid-column:1;grid-row:1;aspect-ratio: 16/10}
+  body:has(main > .hero) .hero-copy {grid-column:1;grid-row:2;padding:44px var(--home-gutter) 48px}
+  body:has(main > .hero) .hero h1 {font-size:clamp(3rem,8vw,5.5rem);max-width:15ch}
+  body:has(main > .hero) .hero-place {display:none}
+  body:has(main > .hero) main > .section .section-head {grid-template-columns:1fr;gap:22px}
+  body:has(main > .hero) #casa .photo-grid {grid-template-columns:1fr 1fr;grid-auto-rows:clamp(150px,28vw,260px)}
+  body:has(main > .hero) #casa .photo-grid .photo-large {grid-column:1/-1;grid-row:auto;height:clamp(240px,55vw,480px)}
+  body:has(main > .hero) .reviews-grid .review-card {border-right:0;border-bottom:1px solid var(--line)}
+  body:has(main > .hero) .reviews-grid .review-card:last-child {border-bottom:0}
+}
+@media(max-width:620px) {
+  body:has(main > .hero) {--home-gutter:20px}
+  body:has(main > .hero) .site-header {height:64px;gap:6px;padding-inline:12px}
+  body:has(main > .hero) .brand-mark {width:34px;height:34px}
+  body:has(main > .hero) .hero-card > picture {aspect-ratio:4/3}
+  body:has(main > .hero) .hero-copy {padding-top:30px;padding-bottom:34px}
+  body:has(main > .hero) .hero h1 {font-size:clamp(2.85rem,12vw,4rem);margin:18px 0}
+  body:has(main > .hero) .hero-lede {font-size:.96rem}
+  body:has(main > .hero) .hero-actions {display:grid;grid-template-columns:1fr;gap:8px}
+  body:has(main > .hero) .place-strip {font-size:.56rem;gap:7px;letter-spacing:.08em;padding-block:15px}
+  body:has(main > .hero) #casa .feature-strip {grid-template-columns:1fr 1fr}
+  body:has(main > .hero) #casa .feature-strip div {padding:16px 12px}
+  body:has(main > .hero) #esperienze .activity-teasers {grid-template-columns:1fr;gap:10px}
+  body:has(main > .hero) #esperienze .activity-teaser:nth-child(n) {grid-column:1;min-height:280px}
+  body:has(main > .hero) #consigli .recommendations-labels {grid-template-columns:1fr 1fr}
+  body:has(main > .hero) #consigli .recommendation-label span {font-size:.76rem}
+}
