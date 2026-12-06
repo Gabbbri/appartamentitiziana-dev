@@ -17,8 +17,8 @@ const suffix = compact ? 'bar' : 'details';
   <form class="stay-form" action={route} method="get">
     {!compact && <h2 class="stay-section-title">{t.travel}</h2>}
     <div class="stay-fields">
-      <div class="stay-field"><label for={suffix+'-arrival'}>{t.arrival}</label><input id={suffix+'-arrival'} name="arrival" type="date" required /></div>
-      <div class="stay-field"><label for={suffix+'-departure'}>{t.departure}</label><input id={suffix+'-departure'} name="departure" type="date" required /></div>
+      <div class="stay-field"><label for={suffix+'-arrival'}>{t.arrival}</label><span class="stay-date-control"><input id={suffix+'-arrival'} name="arrival" type="date" required />{compact && <span class="stay-date-value" data-date-display="arrival" aria-hidden="true"></span>}</span></div>
+      <div class="stay-field"><label for={suffix+'-departure'}>{t.departure}</label><span class="stay-date-control"><input id={suffix+'-departure'} name="departure" type="date" required />{compact && <span class="stay-date-value" data-date-display="departure" aria-hidden="true"></span>}</span></div>
       <div class="stay-field stay-guests"><label for={suffix+'-guests'}>{t.guests}</label><select id={suffix+'-guests'} name="guests">{[1,2,3,4,5,6].map(n=><option value={n} selected={n===2}>{n} {n===1?t.guest:t.guestsWord}</option>)}</select></div>
       {compact && <button class="stay-submit" type="submit">{t.submit}<span aria-hidden="true">↗</span></button>}
     </div>
@@ -128,6 +128,44 @@ body:has(.stay-details) .site-footer .footer-bottom span:last-child{display:none
  body:has(.stay-details) .site-footer{grid-template-columns:1fr;padding-block:26px 18px;gap:16px}
 }
 
+
+/* Iteration 04 — centered travel strip and lime accent. */
+.stay-bar{background:var(--paper);padding:0 clamp(16px,4vw,64px);border-bottom:1px solid var(--line)}
+.stay-bar .stay-form{max-width:1070px;margin:0 auto}
+.stay-bar .stay-fields{grid-template-columns:1fr 1fr .75fr 1.28fr;min-height:96px;align-items:center}
+.stay-bar .stay-field{align-items:center;text-align:center;padding:11px 22px;gap:6px;min-height:56px}
+.stay-bar .stay-field:first-child{padding-left:22px}
+.stay-bar .stay-field label{font-size:.72rem;text-transform:none;letter-spacing:.045em;font-weight:600;color:var(--muted)}
+.stay-bar .stay-field select{text-align:center;text-align-last:center;max-width:130px;color:var(--ink);font-weight:500;min-height:34px}
+.stay-bar .stay-date-control{position:relative;display:grid;place-items:center;min-height:34px;min-width:0;width:100%;max-width:178px}
+.stay-bar .stay-date-value{display:none}
+.stay-bar[data-enhanced=true] .stay-date-value{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.04rem;letter-spacing:.015em;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;pointer-events:none}
+.stay-bar[data-enhanced=true] .stay-date-value::after{content:'';display:block;width:13px;height:13px;border:1px solid currentColor;border-radius:2px;background:linear-gradient(currentColor,currentColor) center 3px/100% 1px no-repeat;opacity:.72}
+.stay-bar[data-enhanced=true] input[type=date]{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}
+.stay-bar[data-enhanced=true] input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.stay-bar .stay-date-control:focus-within{outline:2px solid var(--forest);outline-offset:3px}
+.stay-bar .stay-submit,.stay-details .stay-submit{background:var(--lime);color:var(--ink);border:1px solid transparent;justify-content:center;gap:12px;min-height:48px;font-weight:650}
+.stay-bar .stay-submit{margin-left:18px;padding:12px 18px;font-size:.82rem}
+.stay-bar .stay-submit:hover,.stay-details .stay-submit:hover{background:#c9e15a;color:var(--ink)}
+.stay-days button.range-edge{background:var(--lime);color:var(--ink);font-weight:700}
+.stay-days button.in-range,.stay-legend i.legend-selected{background:#eef4d6}
+.stay-option:has(input:checked){border-color:#788943;background:#f5f8e9}
+.stay-option input{accent-color:#788943}
+@media(max-width:850px){
+ .stay-bar .stay-fields{grid-template-columns:1fr 1fr .75fr;min-height:0;padding:10px 0 14px}
+ .stay-bar .stay-field{padding:9px 12px}
+ .stay-bar .stay-field:first-child{padding-left:12px}
+ .stay-bar .stay-submit{grid-column:1/-1;margin:7px auto 0;width:min(360px,100%);min-height:44px}
+}
+@media(max-width:520px){
+ .stay-bar .stay-field,.stay-bar .stay-field:first-child{padding:7px 5px}
+ .stay-bar .stay-field label{font-size:.68rem}
+ .stay-bar[data-enhanced=true] .stay-date-value{font-size:.81rem;gap:5px}
+ .stay-bar[data-enhanced=true] .stay-date-value::after{width:10px;height:10px}
+ .stay-bar .stay-field select{font-size:.82rem}
+ .stay-bar .stay-submit{font-size:.8rem;margin-top:8px}
+}
+
 </style>
 
 <script>
@@ -164,7 +202,35 @@ document.querySelectorAll('[data-stay]').forEach(root=>{
   };
   const syncMin=()=>{d.min=dayAfter(a.value||today);if(d.value&&d.value<d.min)d.value=''};
   syncMin();
-  if(compact){a.addEventListener('change',syncMin);return;}
+  if(compact){
+    const first=parse(today);
+    first.setDate(first.getDate()+((6-first.getDay()+7)%7||7));
+    if(!validDate(a.value)||a.value<today)a.value=iso(first);
+    const weekLater=()=>{const end=parse(a.value);end.setDate(end.getDate()+7);return iso(end)};
+    if(!validDate(d.value)||d.value<=a.value)d.value=weekLater();
+    const updateDisplay=()=>{
+      for(const field of [a,d]){
+        const display=root.querySelector('[data-date-display="'+field.name+'"]');
+        if(display)display.textContent=field.value?field.value.split('-').reverse().join('/'):'dd/mm/yyyy';
+      }
+    };
+    const arrivalChanged=()=>{
+      syncMin();
+      if(validDate(a.value)&&!d.value)d.value=weekLater();
+      updateDisplay();
+    };
+    syncMin();
+    updateDisplay();
+    root.dataset.enhanced='true';
+    a.addEventListener('input',arrivalChanged);
+    a.addEventListener('change',arrivalChanged);
+    d.addEventListener('input',updateDisplay);
+    d.addEventListener('change',updateDisplay);
+    for(const field of [a,d]){
+      field.addEventListener('click',()=>{try{field.showPicker?.()}catch{}});
+    }
+    return;
+  }
   const months=root.querySelector('[data-months]'),note=root.querySelector('[data-calendar-note]'),summary=root.querySelector('[data-summary]'),error=root.querySelector('[data-error]');
   const prev=root.querySelector('[data-prev]'),next=root.querySelector('[data-next]');
   const start=parse(a.value||today);
