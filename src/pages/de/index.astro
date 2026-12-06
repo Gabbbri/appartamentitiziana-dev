@@ -16,9 +16,10 @@ const homePhotos = [
   ['CameraCastello1', 'Zimmer mit Etagenbett von Casa Tiziana'],
 ];
 ---
-<BaseLayout lang="de" {title} {description} {alternatePaths} homeHero image="/photos/Carciato/webp/Tetto-1520.webp" canonicalPath="/de/">
+<BaseLayout lang="de" {title} {description} {alternatePaths} homeHero image="/photos/hero-carciato-1920.webp" canonicalPath="/de/">
+  <div class="home-opening">
   <section class="home-hero">
-    <picture><source srcset="/photos/Carciato/webp/Tetto-760.webp 760w, /photos/Carciato/webp/Tetto-1520.webp 1520w" sizes="100vw" type="image/webp" /><img src="/photos/Carciato/webp/Tetto-1520.webp" alt="Blick vom Dach auf Carciato und das Val di Sole" fetchpriority="high" width="1520" height="1330" /></picture>
+    <picture><source srcset="/photos/hero-carciato-960.webp 960w, /photos/hero-carciato-1520.webp 1520w, /photos/hero-carciato-1920.webp 1920w" sizes="100vw" type="image/webp" /><img src="/photos/hero-carciato-1920.webp" alt="Blick vom Dach auf Carciato und das Val di Sole" fetchpriority="high" width="1920" height="1064" /></picture>
     <div class="hero-copy">
       <h1>Willkommen im<br /><em>Val di Sole</em></h1>
       <p class="hero-signature">Appartamenti Tiziana · Trentino</p>
@@ -29,6 +30,7 @@ const homePhotos = [
 
   
   <AvailabilityRequest compact lang="de" />
+  </div>
 
   <section class="home-chapter home-house" id="casa">
     <div class="house-copy">
