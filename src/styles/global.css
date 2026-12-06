@@ -797,3 +797,43 @@ body:has(.home-hero) .home-header:not(.is-scrolled) .brand{position:relative;iso
  .seasons-editorial .home-season .season-arrow{width:26px;height:26px}
  .seasons-editorial .home-season p{font-size:.73rem}
 }
+
+
+/* 17 — a quiet photographic diptych, rather than a list of activities. */
+.home-chapter.home-seasons.seasons-editorial{
+  grid-template-columns:minmax(210px,.68fr) minmax(0,2.25fr);
+  gap:clamp(24px,3.8vw,60px);padding-block:clamp(32px,3.8vw,56px)
+}
+.seasons-editorial .seasons-editorial-intro h2{margin:0 0 17px;font-size:clamp(1.95rem,2.85vw,3.15rem);line-height:1.09}
+.seasons-editorial .seasons-editorial-intro h2 em{font-weight:400}
+.seasons-editorial .home-season-grid{gap:clamp(12px,1.5vw,24px)}
+.seasons-editorial .home-season{position:relative;isolation:isolate;overflow:hidden;color:white}
+.seasons-editorial .home-season:nth-child(n) picture{aspect-ratio:16/9;max-height:265px}
+.seasons-editorial .home-season:nth-child(n) img{object-position:center}
+.seasons-editorial .home-season::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(12,21,24,.12) 36%,rgba(12,21,24,.64) 100%);pointer-events:none}
+body:has(.home-hero) .seasons-editorial .home-season .season-label{
+ position:absolute;z-index:1;inset:auto 0 0;display:flex;align-items:end;justify-content:space-between;
+ padding:clamp(12px,1.65vw,24px);border:0;color:white;gap:8px;
+}
+.seasons-editorial .home-season h3{font-size:clamp(1.65rem,2.5vw,2.6rem);font-weight:400;color:white;line-height:1;text-shadow:0 1px 5px #0005}
+body:has(.home-hero) .seasons-editorial .home-season .season-arrow{width:32px;height:32px;color:var(--ink);background:var(--lime);border:0;transition:transform .2s,background .2s}
+body:has(.home-hero) .seasons-editorial .home-season:hover .season-arrow{transform:translate(2px,-2px);background:white;color:var(--ink)}
+.seasons-editorial .home-season:focus-visible{outline-offset:3px}
+@media(min-width:1650px){.seasons-editorial .home-season:nth-child(n) picture{aspect-ratio:1.9;max-height:280px}}
+@media(max-width:1000px){
+ .home-chapter.home-seasons.seasons-editorial{grid-template-columns:1fr;gap:20px}
+ .seasons-editorial .seasons-editorial-intro{display:flex;justify-content:space-between;align-items:end;gap:12px 24px}
+ .seasons-editorial .seasons-editorial-intro h2{margin:0;max-width:none}
+ .seasons-editorial .seasons-editorial-intro .text-link{flex-shrink:0;margin:0}
+}
+@media(max-width:560px){
+ .home-chapter.home-seasons.seasons-editorial{padding-block:28px;gap:16px}
+ .seasons-editorial .seasons-editorial-intro{display:block}
+ .seasons-editorial .seasons-editorial-intro h2{font-size:2rem;margin-bottom:8px}
+ .seasons-editorial .seasons-editorial-intro h2 br{display:initial}
+ .seasons-editorial .home-season-grid{gap:10px}
+ .seasons-editorial .home-season:nth-child(n) picture{aspect-ratio:1.35;max-height:none}
+ body:has(.home-hero) .seasons-editorial .home-season .season-label{padding:10px}
+ .seasons-editorial .home-season h3{font-size:1.35rem}
+ body:has(.home-hero) .seasons-editorial .home-season .season-arrow{width:24px;height:24px;font-size:.8rem}
+}

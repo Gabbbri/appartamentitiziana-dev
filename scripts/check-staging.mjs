@@ -23,6 +23,9 @@ try{
   assert.deepEqual(broken,[],'Broken homepage images: '+lang);
   assert.equal(await page.locator('.stay-bar').count(),1);
   assert.equal(await page.locator('.seasons-editorial .home-season').count(),2);
+  assert.equal(await page.locator('.seasons-editorial p').count(),0,'Season diptych without activity lists');
+  assert.deepEqual(await page.locator('.seasons-editorial .home-season img').evaluateAll(imgs=>imgs.map(img=>img.getAttribute('src').split('/').pop())),['summer-home-approved.webp','winter-home-approved.webp']);
+  assert.ok(await page.locator('.seasons-editorial .season-label').evaluateAll(labels=>labels.every(el=>getComputedStyle(el).position==='absolute')),'Photo labels must overlay images');
   assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<420),'Compact desktop seasons');
   assert.equal(await page.locator('.guest-review cite').filter({hasText:'Cristina'}).count(),1);
   assert.equal(await page.locator('.guest-review').filter({has:page.locator('cite',{hasText:'Giada'})}).locator('.guest-review-stars').count(),0);
