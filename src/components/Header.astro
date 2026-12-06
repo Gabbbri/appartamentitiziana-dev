@@ -77,7 +77,12 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
     <details class="mobile-menu">
       <summary aria-label={lang === 'de' ? 'Menü öffnen' : lang === 'en' ? 'Open menu' : 'Apri il menu'}><span></span><span></span><span></span></summary>
       <div class="mobile-menu-panel">
-        {menuRoutes.map(([href,label]) => <a href={href}>{label}</a>)}
+        {homeHero ? <>
+          <a href="#casa">{homeLabels.apartments}</a>
+          <a href={menuRoutes[2][0]}>{homeLabels.live}</a>
+          <a href={menuRoutes[3][0]}>{homeLabels.guide}</a>
+          <a href={menuRoutes[4][0]}>{homeLabels.news}</a>
+        </> : menuRoutes.map(([href,label]) => <a href={href}>{label}</a>)}
         <div class="mobile-menu-actions">
           <a class="mobile-availability" href={availabilityHref}>{labels.availability}<span aria-hidden="true">↗</span></a>
           <a class="mobile-contact" href={contactHref}>{labels.contact}<span aria-hidden="true">→</span></a>
