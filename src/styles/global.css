@@ -444,130 +444,55 @@ button, input { font: inherit; }
 }
 
 
-/* Casa Tiziana 2.0 — editorial homepage. Existing brand palette, no new dependencies. */
-body:has(main > .hero) {
-  --home-gutter: clamp(24px, 6.5vw, 110px);
-  --home-display: Georgia, 'Times New Roman', serif;
-}
-body:has(main > .hero) .site-header {height:72px; background:var(--paper); box-shadow:none; gap:16px; padding-inline:clamp(16px,3vw,48px)}
-body:has(main > .hero) .brand-mark {border-radius:50%;width:40px;height:40px}
-body:has(main > .hero) .desktop-nav {gap:clamp(12px,1.4vw,25px);font-size:.82rem}
-body:has(main > .hero) .availability-quick {background:var(--forest);color:white;border-color:var(--forest)}
-body:has(main > .hero) .contact-quick {background:transparent;border-color:var(--line)}
-body:has(main > .hero) .hero {padding:0;min-height:0;display:block}
-body:has(main > .hero) .hero-card {min-height:clamp(560px,76svh,820px);border-radius:0;box-shadow:none;display:grid;grid-template-columns: minmax(0, .88fr) minmax(0,1.12fr);align-items:stretch;background:var(--forest)}
-body:has(main > .hero) .hero-card::after {display:none}
-body:has(main > .hero) .hero-card > picture {grid-column:2;grid-row:1;position:relative;overflow:hidden}
-body:has(main > .hero) .hero-card > picture img {object-position:50% 50%}
-body:has(main > .hero) .hero-copy {grid-column:1;grid-row:1;align-self:center;max-width:none;padding:clamp(34px,5.5vw,90px) clamp(24px,4.2vw,72px);color:var(--paper)}
-body:has(main > .hero) .hero h1 {font-family:var(--home-display);font-weight:400;font-size:clamp(3.6rem,6.1vw,7.2rem);line-height:.98;letter-spacing:-.055em;max-width:11ch;margin:26px 0}
-body:has(main > .hero) .hero h1 em {font-style:italic;font-weight:400;color:var(--lime)}
-body:has(main > .hero) .hero-lede {font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.75;max-width:42ch}
-body:has(main > .hero) .hero-actions {gap:12px;align-items:center;margin-top:28px}
-body:has(main > .hero) .hero-actions .pill-button {font-size:.84rem;min-height:48px;padding-inline:20px; font-weight:700}
-body:has(main > .hero) .hero-actions .pill-button.ghost {border-color:rgba(255,255,255,.55)}
-body:has(main > .hero) .hero-place {top:auto;bottom:24px;right:26px;background:var(--paper);color:var(--forest);padding:14px 18px;text-align:left}
-body:has(main > .hero) .hero-place strong {font-size:.72rem}
-body:has(main > .hero) .hero-place span {font-size:.65rem}
-body:has(main > .hero) .place-strip {justify-content:center;gap:18px;padding:20px var(--home-gutter);font-size:.64rem;letter-spacing:.16em;font-weight:700}
-body:has(main > .hero) main > .section {padding:clamp(62px,7vw,112px) var(--home-gutter)}
-body:has(main > .hero) main > .section .section-head {gap:clamp(30px,7vw,100px);grid-template-columns:1fr .85fr;align-items:end;margin-bottom:42px}
-body:has(main > .hero) main > .section .section-head h2,body:has(main > .hero) .cta-panel h2 {font-family:var(--home-display);font-weight:400;line-height:1.06;font-size:clamp(2.5rem,4.4vw,4.85rem);letter-spacing:-.04em;margin-top:16px;max-width:18ch}
-body:has(main > .hero) main > .section .section-head p,body:has(main > .hero) .recommendations-copy p {font-size:1.04rem;line-height:1.75;max-width:58ch}
-body:has(main > .hero) .kicker {font-size:.68rem;letter-spacing:.14em;font-weight:750}
-body:has(main > .hero) .text-link {font-size:.9rem;font-weight:700; padding-bottom:6px;margin-top:20px}
-body:has(main > .hero) #casa .feature-strip {margin-top:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
-body:has(main > .hero) #casa .feature-strip div {padding:22px 16px}
-body:has(main > .hero) #casa .feature-strip strong {font-family:var(--home-display);font-size:clamp(1.3rem,2.4vw,2.35rem);font-weight:400;letter-spacing:-.035em;color:var(--forest)}
-body:has(main > .hero) #casa .feature-strip span {font-size:.66rem;letter-spacing:.1em}
-body:has(main > .hero) #casa .photo-grid {grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:clamp(140px,18vw,290px);gap:10px;align-items:stretch}
-body:has(main > .hero) #casa .photo-grid figure {border-radius:2px;box-shadow:none}
-body:has(main > .hero) #casa .photo-grid .photo-large {grid-row:span 2}
-body:has(main > .hero) #esperienze .activity-teasers {grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin:0}
-body:has(main > .hero) #esperienze .activity-teaser {border-radius:2px;min-height:clamp(260px,28vw,460px);grid-column:span 4}
-body:has(main > .hero) #esperienze .activity-teaser:first-child {grid-column:span 8}
-body:has(main > .hero) #esperienze .activity-teaser:last-child {grid-column:span 8}
-body:has(main > .hero) #esperienze .activity-teaser > div {padding:clamp(20px,3vw,40px)}
-body:has(main > .hero) #esperienze .activity-teaser h3 {font-family:var(--home-display);font-size:clamp(2rem,3.8vw,4rem);font-weight:400;letter-spacing:-.03em}
-body:has(main > .hero) #esperienze .activity-teaser p {font-size:.93rem;margin-bottom:0}
-body:has(main > .hero) #consigli {background:var(--cream)}
-body:has(main > .hero) #consigli .recommendations-heading {display:block;margin-bottom:28px}
-body:has(main > .hero) #consigli .recommendations-heading h2 {max-width:20ch}
-body:has(main > .hero) #consigli .recommendations-body {gap:clamp(30px,7vw,100px)}
-body:has(main > .hero) #consigli .recommendations-labels {gap:0; border-top:1px solid var(--line)}
-body:has(main > .hero) #consigli .recommendation-label {border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:16px 10px 16px 0}
-body:has(main > .hero) #consigli .recommendation-label span {font-weight:650;font-size:.86rem}
-body:has(main > .hero) main > .section:has(.reviews-grid) {background:var(--paper)}
-body:has(main > .hero) .reviews-grid {gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-body:has(main > .hero) .reviews-grid .review-card {border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent;padding:28px clamp(18px,2.5vw,38px)}
-body:has(main > .hero) .reviews-grid .review-card:last-child {border-right:0}
-body:has(main > .hero) .reviews-grid .review-card blockquote {font-size:1rem;line-height:1.65;letter-spacing:0}
-body:has(main > .hero) .review-stars {color:var(--forest-2);letter-spacing:.13em}
-body:has(main > .hero) #contatto {padding-top:40px}
-body:has(main > .hero) .cta-panel {border-radius:2px;background:var(--lime);padding:clamp(28px,5vw,70px)}
-body:has(main > .hero) .cta-panel h2 {max-width:13ch}
-body:has(main > .hero) .site-footer {gap:36px;padding:clamp(48px,5vw,80px) var(--home-gutter) 24px}
-body:has(main > .hero) .site-footer h2 {font-family:var(--home-display);font-weight:400;letter-spacing:-.04em;font-size:clamp(2rem,3.5vw,4rem)}
-body:has(main > .hero) a:focus-visible,body:has(main > .hero) button:focus-visible {outline:3px solid var(--terracotta);outline-offset:4px}
-@media(min-width:1121px) and (max-width:1380px) {
-  body:has(main > .hero) .desktop-nav {gap:12px;font-size:.75rem}
-  body:has(main > .hero) .brand-copy small {display:none}
-  body:has(main > .hero) .header-quick {padding-inline:10px;font-size:.7rem}
-}
-@media(max-width:980px) {
-  body:has(main > .hero) .hero-card {grid-template-columns:1fr;min-height:0}
-  body:has(main > .hero) .hero-card > picture {grid-column:1;grid-row:1;aspect-ratio: 16/10}
-  body:has(main > .hero) .hero-copy {grid-column:1;grid-row:2;padding:44px var(--home-gutter) 48px}
-  body:has(main > .hero) .hero h1 {font-size:clamp(3rem,8vw,5.5rem);max-width:15ch}
-  body:has(main > .hero) .hero-place {display:none}
-  body:has(main > .hero) main > .section .section-head {grid-template-columns:1fr;gap:22px}
-  body:has(main > .hero) #casa .photo-grid {grid-template-columns:1fr 1fr;grid-auto-rows:clamp(150px,28vw,260px)}
-  body:has(main > .hero) #casa .photo-grid .photo-large {grid-column:1/-1;grid-row:auto;height:clamp(240px,55vw,480px)}
-  body:has(main > .hero) .reviews-grid .review-card {border-right:0;border-bottom:1px solid var(--line)}
-  body:has(main > .hero) .reviews-grid .review-card:last-child {border-bottom:0}
-}
-@media(max-width:620px) {
-  body:has(main > .hero) {--home-gutter:20px}
-  body:has(main > .hero) .site-header {height:64px;gap:6px;padding-inline:12px}
-  body:has(main > .hero) .brand-mark {width:34px;height:34px}
-  body:has(main > .hero) .hero-card > picture {aspect-ratio:4/3}
-  body:has(main > .hero) .hero-copy {padding-top:30px;padding-bottom:34px}
-  body:has(main > .hero) .hero h1 {font-size:clamp(2.85rem,12vw,4rem);margin:18px 0}
-  body:has(main > .hero) .hero-lede {font-size:.96rem}
-  body:has(main > .hero) .hero-actions {display:grid;grid-template-columns:1fr;gap:8px}
-  body:has(main > .hero) .place-strip {font-size:.56rem;gap:7px;letter-spacing:.08em;padding-block:15px}
-  body:has(main > .hero) #casa .feature-strip {grid-template-columns:1fr 1fr}
-  body:has(main > .hero) #casa .feature-strip div {padding:16px 12px}
-  body:has(main > .hero) #esperienze .activity-teasers {grid-template-columns:1fr;gap:10px}
-  body:has(main > .hero) #esperienze .activity-teaser:nth-child(n) {grid-column:1;min-height:280px}
-  body:has(main > .hero) #consigli .recommendations-labels {grid-template-columns:1fr 1fr}
-  body:has(main > .hero) #consigli .recommendation-label span {font-size:.76rem}
-}
 
 
-/* Direct enquiry: a quiet editorial transition from hero to apartment. */
-.home-enquiry {padding:0 var(--home-gutter);background:var(--cream);scroll-margin-top:85px}
-.home-enquiry .availability-demo {max-width:none;display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.8fr);gap:clamp(20px,4vw,60px);align-items:center;padding:30px 0 24px;border-radius:0;background:transparent}
-.home-enquiry .availability-intro h2 {font-family:var(--home-display);font-weight:400;font-size:clamp(1.6rem,2.1vw,2.5rem);line-height:1.1;letter-spacing:-.03em;margin:8px 0}
-.home-enquiry .availability-intro p {font-size:.8rem;margin:0;line-height:1.5}
-.home-enquiry .availability-form {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) !important;gap:12px;align-items:end}
-.home-enquiry .availability-form .pill-button {grid-column:1/-1;justify-self:end;min-height:44px;font-size:.85rem;white-space:normal}
-.home-enquiry .availability-form .field {min-width:0}
-.home-enquiry .availability-form .field input,.home-enquiry .availability-form .field select {min-width:0;border-radius:4px;padding-inline:10px;height:46px;font-size:.9rem}
-.home-enquiry .availability-form .field label {font-size:.67rem}
-.home-enquiry .form-error {min-height:0;margin:0}
-.home-enquiry .form-error:empty {display:none}
-body:has(main > .hero) #esperienze .activity-teaser b {font-size:.78rem;margin-top:12px;font-weight:650}
-@media(min-width:1450px) {
-  .home-enquiry .availability-form {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) auto !important}
-  .home-enquiry .availability-form .pill-button {grid-column:auto;min-height:46px}
-}
-@media(max-width:980px) {
-  .home-enquiry .availability-demo {grid-template-columns:1fr;gap:18px}
-  .home-enquiry .availability-form .pill-button {justify-self:stretch}
-}
-@media(max-width:620px) {
-  .home-enquiry .availability-demo {padding:26px 0}
-  .home-enquiry .availability-form {grid-template-columns:1fr 1fr !important;gap:12px 8px}
-  .home-enquiry .availability-form .field:nth-child(3) {grid-column:1/-1}
-}
+/* Casa Tiziana / 02 — chapters, not containers. */
+body:has(.home-hero){--home-max:1320px;--home-gutter:clamp(20px,5vw,76px);--home-serif:Georgia,'Times New Roman',serif}
+body:has(.home-hero) .site-header{height:72px;padding-inline:clamp(16px,3vw,48px);gap:14px;background:var(--paper)}
+body:has(.home-hero) .desktop-nav{gap:clamp(12px,1.4vw,25px);font-size:.82rem}
+body:has(.home-hero) .availability-quick{background:var(--forest);color:white;border-color:var(--forest)}
+body:has(.home-hero) .contact-quick{background:transparent;border-color:var(--line)}
+.home-hero{position:relative;isolation:isolate;min-height:clamp(510px,76svh,810px);display:flex;align-items:flex-end;overflow:hidden;background:var(--forest);color:white}
+.home-hero picture,.home-hero picture img,.home-hero::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home-hero picture{z-index:-2}.home-hero picture img{object-position:center 55%}
+.home-hero::before{content:'';z-index:-1;background:linear-gradient(90deg,rgba(8,24,20,.60),rgba(8,24,20,.13) 72%),linear-gradient(0deg,rgba(8,24,20,.80),transparent 82%)}
+.home-hero .hero-copy{width:100%;max-width:var(--home-max);margin-inline:auto;padding:clamp(32px,6vw,88px) var(--home-gutter) clamp(40px,6vw,84px)}
+.home-hero .kicker{color:#fff;font-size:.73rem;letter-spacing:.14em;font-weight:650}.home-hero .kicker::before{width:23px;background:var(--lime)}
+.home-hero h1{font-family:var(--home-serif);font-weight:400;font-size:clamp(4rem,7.4vw,8rem);letter-spacing:-.06em;line-height:.98;max-width:12ch;margin:18px 0 18px;text-wrap:balance}
+.home-hero h1 em{font-weight:400;color:#fff;font-style:italic}
+.home-hero .hero-lede{font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.55;max-width:53ch;margin:0;color:white}
+.home-hero .hero-actions{margin-top:22px}.home-hero .pill-button{font-size:.88rem;min-height:46px;font-weight:720}
+.home-hero .hero-caption{position:absolute;right:var(--home-gutter);bottom:30px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;display:flex;gap:12px;align-items:center;color:#fff}.hero-caption::before{content:'';width:32px;height:1px;background:currentColor}
+.home-chapter{max-width:var(--home-max);margin:auto;padding:clamp(48px,5.6vw,86px) var(--home-gutter)}
+.home-chapter .kicker{color:var(--forest-2);font-size:.69rem;letter-spacing:.12em;font-weight:700}.home-chapter .kicker::before{width:22px;height:1px}
+.home-chapter h2{font-family:var(--home-serif);font-weight:400;font-size:clamp(2.35rem,3.8vw,4.2rem);line-height:1.02;letter-spacing:-.045em;margin:12px 0 18px;text-wrap:balance}
+.home-chapter p{font-size:1rem;line-height:1.65;color:var(--muted);margin:0 0 12px}
+.home-chapter .text-link{color:var(--forest);font-size:.87rem;font-weight:720;margin-top:12px;padding-bottom:5px}
+.home-house{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px clamp(28px,5vw,76px);align-items:center}
+.home-house .house-copy h2{max-width:13ch}.home-house .house-copy p{max-width:48ch}
+.home-house .photo-grid{grid-template-columns:1.2fr .8fr;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:auto;aspect-ratio:1.43;gap:8px;align-self:stretch}
+.home-house .photo-grid figure{position:relative;border-radius:3px;min-height:0}.home-house .photo-grid figure picture,.home-house .photo-grid figure img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.home-house .photo-grid .photo-large{grid-column:1;grid-row:1/3;height:auto}.home-house .photo-grid figure:nth-child(2){grid-column:2;grid-row:1}.home-house .photo-grid figure:nth-child(3){grid-column:2;grid-row:2}
+.home-house .feature-strip{grid-column:1/-1;margin-top:5px;grid-template-columns:repeat(4,minmax(0,1fr));border-color:var(--line)}
+.home-house .feature-strip div{padding:18px clamp(12px,2vw,28px)}.home-house .feature-strip strong{color:var(--forest);font-size:clamp(1.25rem,2.2vw,2rem);font-weight:650;letter-spacing:-.045em;overflow-wrap:anywhere}.home-house .feature-strip span{font-size:.68rem;letter-spacing:.08em;margin-top:5px}
+.home-seasons-wrap{background:var(--cream)}
+.home-seasons .season-intro{display:grid;grid-template-columns:1fr .95fr;gap:clamp(24px,6vw,80px);align-items:end;margin-bottom:28px}.home-seasons .season-intro h2{margin-bottom:0}.home-seasons .season-intro p{margin:0}
+.home-season-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(16px,3vw,40px);align-items:start}
+.home-season{display:block;min-width:0}.home-season:nth-child(2){margin-top:34px}.home-season picture{display:block;overflow:hidden;aspect-ratio:1.55;border-radius:3px}.home-season:nth-child(2) picture{aspect-ratio:1.25}.home-season img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}.home-season:hover img{transform:scale(1.035)}
+.home-season .season-label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0 10px;border-bottom:1px solid var(--line);color:var(--forest)}.home-season h3{margin:0;font:400 clamp(1.8rem,3vw,3rem)/1.1 var(--home-serif);letter-spacing:-.04em}.home-season .season-arrow{display:grid;place-items:center;width:37px;height:37px;flex-shrink:0;border:1px solid var(--forest);border-radius:50%;font-size:1.1rem;transition:background .2s,color .2s}.home-season:hover .season-arrow{background:var(--forest);color:white}.home-season p{margin:10px 0 0;font-size:.88rem}
+.home-guide{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,6vw,80px);align-items:center}.home-guide-photo{margin:0;position:relative;min-height:0}.home-guide-photo img{width:100%;height:auto;aspect-ratio:1.18;object-fit:cover;border-radius:3px}.home-guide-photo figcaption{font-size:.68rem;letter-spacing:.1em;color:var(--forest-2);text-transform:uppercase;margin-top:9px;display:flex;align-items:center;gap:10px}.home-guide-photo figcaption::before{content:'';height:1px;width:22px;background:var(--terracotta)}
+.home-guide h2{max-width:19ch}.home-guide .guide-copy>p{max-width:60ch}.home-guide .recommendations-labels{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:19px;border-top:1px solid var(--line)}.home-guide .recommendation-label{display:flex;align-items:center;gap:10px;padding:11px 0;min-height:48px;border-bottom:1px solid var(--line);color:var(--forest)}.home-guide .recommendation-label img{flex:none;width:24px;height:24px}.home-guide .recommendation-label span{font-size:.8rem;font-weight:650;line-height:1.3}
+.home-reviews-wrap{background:var(--cream)}.home-reviews .section-head{display:grid;grid-template-columns:1fr .95fr;gap:clamp(24px,6vw,80px);align-items:end;margin-bottom:26px}.home-reviews .section-head h2{margin-bottom:0}.home-reviews .section-head p{margin:0}.home-reviews .reviews-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.home-reviews .reviews-grid .review-card{background:none;border:0;border-right:1px solid var(--line);border-radius:0;padding:24px clamp(15px,2.4vw,32px);max-width:none;display:flex;flex-direction:column}.home-reviews .reviews-grid .review-card:first-child{padding-left:0}.home-reviews .reviews-grid .review-card:last-child{padding-right:0;border-right:0}.home-reviews .review-stars{color:#a96012;letter-spacing:.13em;font-size:1.05rem}.home-reviews .reviews-grid .review-card blockquote{margin:12px 0 18px;font-size:.94rem;line-height:1.6;letter-spacing:0}.home-reviews .review-card cite{margin-top:auto;color:#91472e;font-size:.86rem;font-weight:750}.home-reviews .review-note{font-size:.73rem;margin:10px 0 0}
+body:has(.home-hero) main>.section:has(.section-head):not(:has(.cta-panel)){max-width:var(--home-max);margin:auto;padding:36px var(--home-gutter)}
+body:has(.home-hero) main>.section:has(.section-head):not(:has(.cta-panel)) .section-head{margin:0;gap:24px;align-items:center;grid-template-columns:.75fr 1.25fr;padding-bottom:24px;border-bottom:1px solid var(--line)}
+body:has(.home-hero) main>.section:has(.section-head):not(:has(.cta-panel)) h2{font:400 clamp(1.7rem,2.6vw,2.7rem)/1.1 var(--home-serif);letter-spacing:-.04em;margin-top:8px}
+body:has(.home-hero) main>.section:has(.section-head):not(:has(.cta-panel)) p{font-size:.94rem;line-height:1.55}
+/* Quiet conversion panels throughout the site, not giant lime rectangles. */
+.section:has(>.cta-panel){padding-block:clamp(30px,4vw,56px)}
+.cta-panel{border-radius:4px;padding:clamp(24px,3.4vw,46px);gap:clamp(18px,3vw,40px);background:var(--cream);border-left:4px solid var(--lime);grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
+.cta-panel h2{font-size:clamp(2rem,3.1vw,3.25rem);max-width:20ch;line-height:1.08;letter-spacing:-.045em;margin-top:8px;font-weight:650}.cta-panel .kicker{color:var(--forest-2);font-size:.68rem}.cta-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center}.cta-actions p{width:100%;margin:0 0 5px;font-size:.96rem;color:var(--muted)}.cta-actions .pill-button{font-size:.82rem;min-height:44px;padding-inline:16px;font-weight:700}.cta-actions .pill-button.ghost{color:var(--forest)}
+body:has(.home-hero) #contatto{max-width:var(--home-max);margin:auto;padding:0 var(--home-gutter) 42px}body:has(.home-hero) #contatto .cta-panel h2{font-family:var(--home-serif);font-weight:400}
+body:has(.home-hero) .site-footer{padding:clamp(36px,4.5vw,64px) var(--home-gutter) 24px;gap:24px 60px}body:has(.home-hero) .site-footer h2{font-family:var(--home-serif);font-weight:400;font-size:clamp(2rem,3vw,3.5rem);line-height:1.05}
+@media (min-width:1121px) and (max-width:1380px){body:has(.home-hero) .desktop-nav{gap:12px;font-size:.75rem}body:has(.home-hero) .brand-copy small{display:none}body:has(.home-hero) .header-quick{padding-inline:10px;font-size:.7rem}}
+@media(max-width:850px){.home-house,.home-guide,.home-seasons .season-intro,.home-reviews .section-head{grid-template-columns:1fr;gap:22px}.home-house .house-copy h2,.home-guide h2{max-width:24ch}.home-house .photo-grid{aspect-ratio:1.6}.home-guide-photo img{aspect-ratio:1.9}.home-guide .home-guide-photo{order:2}.home-reviews .reviews-grid{grid-template-columns:1fr}.home-reviews .reviews-grid .review-card:nth-child(n){border-right:0;border-bottom:1px solid var(--line);padding:19px 0}.home-reviews .reviews-grid .review-card:last-child{border-bottom:0}.cta-panel{grid-template-columns:1fr}.home-hero .hero-caption{display:none}}
+@media(max-width:560px){body:has(.home-hero) .site-header{height:64px;gap:6px;padding-inline:12px}.home-hero{min-height:clamp(500px,78svh,660px)}.home-hero h1{font-size:clamp(3.1rem,12.5vw,4.3rem);max-width:11ch}.home-hero .hero-copy{padding:30px var(--home-gutter) 34px}.home-hero .hero-lede{font-size:.96rem}.home-hero picture img{object-position:58% center}.home-chapter{padding-block:38px}.home-chapter h2{font-size:2.4rem}.home-house .photo-grid{aspect-ratio:1.2;gap:5px}.home-house .feature-strip{grid-template-columns:1fr 1fr}.home-house .feature-strip div:nth-child(2){border-right:0}.home-house .feature-strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}.home-season-grid{grid-template-columns:1fr;gap:25px}.home-season:nth-child(2){margin-top:0}.home-season:nth-child(2) picture,.home-season picture{aspect-ratio:1.65}.home-guide .recommendations-labels{gap:0 10px}.home-guide .recommendation-label span{font-size:.76rem}body:has(.home-hero) main>.section:has(.section-head):not(:has(.cta-panel)) .section-head{grid-template-columns:1fr;gap:10px}.cta-actions .pill-button{flex-grow:1}.home-hero .kicker{font-size:.62rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.home-hero *, .home-chapter *{transition:none!important}}
