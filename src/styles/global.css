@@ -719,9 +719,9 @@ body:has(.home-hero) .home-header:not(.is-scrolled) .brand{position:relative;iso
 @media(max-height:550px) and (min-width:621px){.home-destination-marks{bottom:12px;left:18px}.home-destination-marks img{max-height:34px;width:98px}}
 
 /* 08 — clean hero typography and a clearer language switcher. */
-.home-opening .home-hero h1{font-size:clamp(4.7rem,8vw,8.9rem);font-weight:600;text-shadow:none}
-.home-opening .home-hero h1 em{font-weight:600}
-.home-opening .home-hero .hero-signature{font-size:.92rem;font-weight:750;text-shadow:none}
+
+
+
 .home-header .language a{font-size:.92rem;font-weight:750;opacity:.86}
 .home-header .language a.active,.home-header .language a:hover{opacity:1}
 .home-header .language-always{gap:12px!important}
@@ -730,12 +730,20 @@ body:has(.home-hero) .home-header:not(.is-scrolled) .brand{position:relative;iso
  .home-header .language a{font-size:.84rem}
 }
 @media(max-width:620px){
- .home-opening .home-hero h1{font-size:clamp(3.12rem,13vw,5.2rem)}
- .home-opening .home-hero .hero-signature{font-size:.74rem;letter-spacing:.13em}
+
+
  .home-header .language-always{gap:7px!important}
  .home-header .language a{font-size:.76rem}
 }
-@media(max-height:550px) and (min-width:621px){
- .home-opening .home-hero h1{font-size:clamp(2.5rem,9.3vh,4.4rem)}
- .home-opening .home-hero .hero-signature{font-size:.68rem}
+
+
+/* 09 — restore the lighter editorial title and improve local contrast. */
+.home-opening .home-hero h1{font-weight:400;text-shadow:0 2px 6px rgba(0,0,0,.32),0 0 12px rgba(0,0,0,.13)}
+.home-opening .home-hero h1 em{font-weight:400}
+.home-opening .home-hero .hero-signature{text-shadow:0 1px 5px rgba(0,0,0,.55)}
+.home-destination-marks{isolation:isolate}
+.home-destination-marks::before{content:'';position:absolute;inset:-8px -10px;z-index:-1;background:rgba(12,21,24,.13);box-shadow:0 0 12px 5px rgba(12,21,24,.12);border-radius:3px;pointer-events:none}
+.home-destination-marks img{filter:drop-shadow(0 0 2px rgba(255,255,255,.62)) drop-shadow(0 2px 4px rgba(0,0,0,.48))}
+@media(max-width:620px){
+ .home-destination-marks::before{inset:-5px -7px;box-shadow:0 0 8px 3px rgba(12,21,24,.12)}
 }
