@@ -543,3 +543,31 @@ body:has(main > .hero) a:focus-visible,body:has(main > .hero) button:focus-visib
   body:has(main > .hero) #consigli .recommendations-labels {grid-template-columns:1fr 1fr}
   body:has(main > .hero) #consigli .recommendation-label span {font-size:.76rem}
 }
+
+
+/* Direct enquiry: a quiet editorial transition from hero to apartment. */
+.home-enquiry {padding:0 var(--home-gutter);background:var(--cream);scroll-margin-top:85px}
+.home-enquiry .availability-demo {max-width:none;display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.8fr);gap:clamp(20px,4vw,60px);align-items:center;padding:30px 0 24px;border-radius:0;background:transparent}
+.home-enquiry .availability-intro h2 {font-family:var(--home-display);font-weight:400;font-size:clamp(1.6rem,2.1vw,2.5rem);line-height:1.1;letter-spacing:-.03em;margin:8px 0}
+.home-enquiry .availability-intro p {font-size:.8rem;margin:0;line-height:1.5}
+.home-enquiry .availability-form {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) !important;gap:12px;align-items:end}
+.home-enquiry .availability-form .pill-button {grid-column:1/-1;justify-self:end;min-height:44px;font-size:.85rem;white-space:normal}
+.home-enquiry .availability-form .field {min-width:0}
+.home-enquiry .availability-form .field input,.home-enquiry .availability-form .field select {min-width:0;border-radius:4px;padding-inline:10px;height:46px;font-size:.9rem}
+.home-enquiry .availability-form .field label {font-size:.67rem}
+.home-enquiry .form-error {min-height:0;margin:0}
+.home-enquiry .form-error:empty {display:none}
+body:has(main > .hero) #esperienze .activity-teaser b {font-size:.78rem;margin-top:12px;font-weight:650}
+@media(min-width:1450px) {
+  .home-enquiry .availability-form {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) auto !important}
+  .home-enquiry .availability-form .pill-button {grid-column:auto;min-height:46px}
+}
+@media(max-width:980px) {
+  .home-enquiry .availability-demo {grid-template-columns:1fr;gap:18px}
+  .home-enquiry .availability-form .pill-button {justify-self:stretch}
+}
+@media(max-width:620px) {
+  .home-enquiry .availability-demo {padding:26px 0}
+  .home-enquiry .availability-form {grid-template-columns:1fr 1fr !important;gap:12px 8px}
+  .home-enquiry .availability-form .field:nth-child(3) {grid-column:1/-1}
+}
