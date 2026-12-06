@@ -1,4 +1,5 @@
 ---
+import AvailabilityRequest from '../components/AvailabilityRequest.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
 import FeatureStrip from '../components/FeatureStrip.astro';
@@ -29,7 +30,7 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
         <p class="hero-lede">Casa Tiziana è a Carciato, in un angolo tranquillo di Dimaro Folgarida. Da qui sei vicino al centro e hai tutta la Val di Sole davanti: trekking, bici, rafting e sci.</p>
         <div class="hero-actions">
           <a class="pill-button" href="/appartamenti/casa-tiziana/">Scopri Casa Tiziana →</a>
-          <a class="pill-button ghost" href="/disponibilita/">Richiedi disponibilità</a>
+          <a class="pill-button ghost" href="#richiesta">Richiedi disponibilità</a>
         </div>
       </div>
       <div class="hero-place">
@@ -39,8 +40,8 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
     </div>
   </section>
 
-  <section class="place-strip" aria-label="Posizione">
-    <span>CARCIATO</span><i>→</i><span>DIMARO FOLGARIDA</span><i>→</i><span>VAL DI SOLE</span><i>→</i><span>TRENTINO</span>
+  <section class="home-enquiry" id="richiesta">
+    <AvailabilityRequest lang="it" />
   </section>
 
   <section class="section" id="casa">
@@ -63,22 +64,22 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
     </div>
 
     <div class="activity-teasers">
-      <article class="activity-teaser">
+      <a class="activity-teaser" href="/estate-val-di-sole/" aria-label="Scopri l’estate">
         <img src="/photos/attivita-trekking.webp" alt="Trekking nelle Dolomiti del Trentino" loading="lazy" />
-        <div><span>Estate</span><h3>Escursioni</h3><p>Dalle passeggiate più facili fino alle giornate in quota tra laghi, boschi e rifugi.</p></div>
-      </article>
-      <article class="activity-teaser">
+        <div><span>Estate</span><h3>Escursioni</h3><p>Dalle passeggiate più facili fino alle giornate in quota tra laghi, boschi e rifugi.</p><b>Scopri l’estate →</b></div>
+      </a>
+      <a class="activity-teaser" href="/estate-val-di-sole/" aria-label="Scopri l’estate">
         <img src="/photos/attivita-rafting.webp" alt="Rafting su un fiume di montagna" loading="lazy" />
-        <div><span>Fiume Noce</span><h3>Rafting</h3><p>Rapide, acqua e una delle esperienze più caratteristiche della Val di Sole.</p></div>
-      </article>
-      <article class="activity-teaser">
+        <div><span>Fiume Noce</span><h3>Rafting</h3><p>Rapide, acqua e una delle esperienze più caratteristiche della Val di Sole.</p><b>Scopri l’estate →</b></div>
+      </a>
+      <a class="activity-teaser" href="/estate-val-di-sole/" aria-label="Scopri l’estate">
         <img src="/photos/attivita-bike.webp" alt="Mountain bike sulle Alpi italiane" loading="lazy" />
-        <div><span>Bike</span><h3>Bici e MTB</h3><p>Ciclabile per tutta la famiglia, sentieri e trail se cerchi qualcosa di più dinamico.</p></div>
-      </article>
-      <article class="activity-teaser">
+        <div><span>Bike</span><h3>Bici e MTB</h3><p>Ciclabile per tutta la famiglia, sentieri e trail se cerchi qualcosa di più dinamico.</p><b>Scopri l’estate →</b></div>
+      </a>
+      <a class="activity-teaser" href="/inverno-val-di-sole/" aria-label="Scopri l’inverno">
         <img src="/photos/inverno-val-di-sole-1600.webp" alt="Paesaggio alpino innevato in Trentino" loading="lazy" />
-        <div><span>Inverno</span><h3>Sci e neve</h3><p>Da Folgarida-Marilleva al comprensorio collegato con Madonna di Campiglio e Pinzolo.</p></div>
-      </article>
+        <div><span>Inverno</span><h3>Sci e neve</h3><p>Da Folgarida-Marilleva al comprensorio collegato con Madonna di Campiglio e Pinzolo.</p><b>Scopri l’inverno →</b></div>
+      </a>
     </div>
     <a class="text-link bright-link" href="/cosa-fare/">Scopri la Val di Sole →</a>
   </section>
