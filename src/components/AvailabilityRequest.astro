@@ -46,7 +46,7 @@ const suffix = compact ? 'bar' : 'details';
   </form>
 </div>
 
-<style>
+<style is:global>
 .stay-widget{font-family:inherit;color:var(--forest);--stay-serif:Georgia,'Times New Roman',serif}
 .stay-bar{background:var(--paper);border-bottom:1px solid var(--line);padding:0 clamp(20px,5vw,86px)}
 .stay-bar .stay-form{max-width:1530px;margin:auto}
@@ -156,16 +156,15 @@ document.querySelectorAll('[data-stay]').forEach(root=>{
   const thisMonth=new Date(parse(today).getFullYear(),parse(today).getMonth(),1,12);
   const selected=()=>form.elements.namedItem('apartment').value||'either';
   function draw(){
-    const availableHouses=houses.filter(h=>!['occupied','capacity'].includes(state(h)));
+    const availableHouses=houses.filter(h=>Number(g.value)<=h.capacity);
     for(const h of houses){
       const s=state(h),el=root.querySelector('[data-status="'+h.id+'"]'),radio=form.querySelector('input[value="'+h.id+'"]');
-      el.textContent=t[s];el.dataset.state=s;radio.disabled=['occupied','capacity'].includes(s);
-      if(radio.disabled&&radio.checked)form.querySelector('input[value=either]').checked=true;
+      el.textContent=t[s];el.dataset.state=s;radio.disabled=false;
     }
     const sel=selected();
     const records=sel==='either'?availableHouses.map(h=>range(h.id)).filter(Boolean):[range(sel)].filter(Boolean);
     const blockedOn=s=>records.length>0&&records.every(r=>r.occupied.some(b=>s>=b.arrival&&s<b.departure));
-    const known=records.some(r=>r.coverage);
+    const known=records.some(r=>r.coverage||r.occupied.length);
     note.textContent=known?'':t.noData;
     months.replaceChildren();
     for(let offset=0;offset<2;offset++){
