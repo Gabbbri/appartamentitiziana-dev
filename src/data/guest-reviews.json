@@ -14,6 +14,31 @@
       "name": "Giovanni",
       "rating": 5,
       "text": "Ottimo appartamento a Dimaro, posizione ottima per visitare la Val di Sole e dintorni. Le dimensioni e il parcheggio riservato sotto casa lo rendono ideale per famiglie. L'host è sempre stato disponibile e ci ha pure consigliato escursioni e attività. Consigliato!"
+    },
+    {
+      "name": "Cristina",
+      "rating": 5,
+      "text": "Abbiamo alloggiato nelle due settimane centrali di Agosto, in tre con un cane di taglia media. Ci siamo trovati benissimo, la casa è spaziosa e molto ben attrezzata. Appena arrivati, la casa era pulita e in ordine, e il proprietario è molto cordiale e disponibile per qualsiasi dubbio o necessità. É ammirabile il suo impegno e bravura nel migliorare e rendere più accogliente possibile il posto. Ci sentiamo di consigliare caldamente un soggiorno presso casa Tiziana, situata in un angolo tranquillo ma facilmente accessibile a Carciato, a due passi da Dimaro e dalle passeggiate nei boschi, comodo anche per chi ha cani. Consigliamo anche la visita del sito web, completo e molto utile per qualsiasi necessità."
+    },
+    {
+      "name": "Elisa",
+      "rating": 5,
+      "text": "Ho soggiornato con la mia famiglia in questo appartamento e oggi siamo ripartiti. Davvero molto accogliente, comodo e pulito e cosa fondamentale per noi, abbiamo potuto portare anche Thor, il nostro cane. L'host Gabriele è stato molto gentile e premuroso ci torneremo sicuramente!"
+    },
+    {
+      "name": "Giada",
+      "rating": null,
+      "text": "Tutto perfetto! Gabriele ci ha seguiti da prima del nostro arrivo fino alla partenza, ragazzo gentile e disponibile per consigli personalizzati sul da farsi nella valle. Conosce bene le zone e ci ha indirizzati in trekking, esperienze e cucine locali senza mai sbagliare un colpo! L’appartamento era pulito, lenzuola e asciugamani a disposizione, tutto il necessario per trascorrere una settimana in vacanza senza pensieri. Torneremo sicuramente a soggiornare da lui!"
+    },
+    {
+      "name": "Daniela",
+      "rating": 5,
+      "text": "Il soggiorno presso la casa di Gabriele è stato molto piacevole; la casa è pulita, ampia e confortevole. Io e la mia famiglia siamo stati accolti con cura e attenzione e la vacanza molto piacevole"
+    },
+    {
+      "name": "Utku",
+      "rating": 5,
+      "text": "Natura fantastica, l’appartamento era pulito e i proprietari sono stati molto disponibili e gentili. Consigliatissimo!"
     }
   ],
   "en": [
@@ -31,6 +56,31 @@
       "name": "Giovanni",
       "rating": 5,
       "text": "Great apartment in Dimaro, in an excellent location for exploring Val di Sole and the surrounding area. Its size and the reserved parking right below the house make it ideal for families. The host was always available and even recommended hikes and activities. Recommended!"
+    },
+    {
+      "name": "Cristina",
+      "rating": 5,
+      "text": "We stayed during the middle two weeks of August, three of us with a medium-sized dog. We had a wonderful time; the house is spacious and very well equipped. When we arrived, it was clean and tidy, and the owner was very friendly and available for any questions or needs. His dedication and skill in improving the place and making it as welcoming as possible are admirable. We warmly recommend a stay at Casa Tiziana, in a quiet but easily accessible corner of Carciato, just a short walk from Dimaro and woodland walks, convenient for those with dogs too. We also recommend visiting the website, which is comprehensive and very useful for anything you might need."
+    },
+    {
+      "name": "Elisa",
+      "rating": 5,
+      "text": "I stayed in this apartment with my family and we left today. Really welcoming, comfortable and clean, and most importantly for us, we were able to bring Thor, our dog. Our host Gabriele was very kind and attentive. We will definitely come back!"
+    },
+    {
+      "name": "Giada",
+      "rating": null,
+      "text": "Everything was perfect! Gabriele looked after us from before our arrival until our departure, a kind and helpful person who gave us personalised advice on what to do in the valley. He knows the area well and recommended hikes, experiences and local cuisine without ever missing the mark! The apartment was clean, with sheets and towels available, and everything we needed to spend a carefree week on holiday. We will definitely stay with him again!"
+    },
+    {
+      "name": "Daniela",
+      "rating": 5,
+      "text": "Our stay at Gabriele’s house was very enjoyable; the house is clean, spacious and comfortable. My family and I were welcomed with care and attention, and the holiday was very pleasant."
+    },
+    {
+      "name": "Utku",
+      "rating": 5,
+      "text": "Fantastic nature, apartment was clean and the owners were very helpful and kind. Highly recommend !"
     }
   ],
   "de": [
@@ -48,6 +98,31 @@
       "name": "Giovanni",
       "rating": 5,
       "text": "Tolle Wohnung in Dimaro, in sehr guter Lage, um das Val di Sole und die Umgebung zu erkunden. Die Größe und der reservierte Parkplatz direkt unter dem Haus machen sie ideal für Familien. Der Gastgeber war immer erreichbar und hat uns sogar Wanderungen und Aktivitäten empfohlen. Sehr zu empfehlen!“"
+    },
+    {
+      "name": "Cristina",
+      "rating": 5,
+      "text": "Wir haben die beiden mittleren Augustwochen zu dritt mit einem mittelgroßen Hund hier verbracht. Wir haben uns sehr wohlgefühlt; das Haus ist geräumig und sehr gut ausgestattet. Bei unserer Ankunft war alles sauber und ordentlich, und der Eigentümer war sehr freundlich und bei allen Fragen oder Anliegen hilfsbereit. Sein Engagement und sein Geschick, die Unterkunft zu verbessern und möglichst einladend zu gestalten, sind bewundernswert. Wir können einen Aufenthalt in der Casa Tiziana wärmstens empfehlen. Sie liegt in einer ruhigen, aber gut erreichbaren Ecke von Carciato, nur wenige Schritte von Dimaro und den Spazierwegen im Wald entfernt, auch ideal für Gäste mit Hund. Wir empfehlen auch einen Besuch der Website, die umfassend und für alle Anliegen sehr hilfreich ist."
+    },
+    {
+      "name": "Elisa",
+      "rating": 5,
+      "text": "Ich habe mit meiner Familie in dieser Ferienwohnung übernachtet, und heute sind wir wieder abgereist. Wirklich sehr einladend, bequem und sauber. Und was für uns besonders wichtig war: Wir konnten auch Thor, unseren Hund, mitbringen. Unser Gastgeber Gabriele war sehr freundlich und fürsorglich. Wir kommen auf jeden Fall wieder!"
+    },
+    {
+      "name": "Giada",
+      "rating": null,
+      "text": "Alles perfekt! Gabriele hat uns schon vor unserer Ankunft bis zur Abreise betreut. Er ist freundlich und hilfsbereit und gab uns persönliche Tipps für Unternehmungen im Tal. Er kennt die Gegend gut und hat uns Wanderungen, Erlebnisse und lokale Küche empfohlen – jedes Mal ein Volltreffer! Die Wohnung war sauber, Bettwäsche und Handtücher standen zur Verfügung, und es war alles da, was man für eine unbeschwerte Urlaubswoche braucht. Wir werden auf jeden Fall wieder bei ihm übernachten!"
+    },
+    {
+      "name": "Daniela",
+      "rating": 5,
+      "text": "Der Aufenthalt in Gabrieles Haus war sehr angenehm; das Haus ist sauber, geräumig und komfortabel. Meine Familie und ich wurden mit viel Sorgfalt und Aufmerksamkeit empfangen, und der Urlaub war sehr schön."
+    },
+    {
+      "name": "Utku",
+      "rating": 5,
+      "text": "Fantastische Natur, die Wohnung war sauber und die Eigentümer waren sehr hilfsbereit und freundlich. Sehr zu empfehlen!"
     }
   ]
 }

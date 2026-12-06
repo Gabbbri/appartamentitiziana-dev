@@ -2,8 +2,8 @@
 import reviewsByLanguage from '../data/guest-reviews.json';
 const { lang = 'it' } = Astro.props;
 const t = {
-  it:{title:'Dicono di noi',all:'Tutte le recensioni',read:'Leggi tutto',prev:'Recensione precedente',next:'Recensione successiva',close:'Chiudi',rating:'stelle su 5',selection:'Selezione di recensioni Google',count:'recensioni'},
-  en:{title:'Guest voices',all:'All reviews',read:'Read more',prev:'Previous review',next:'Next review',close:'Close',rating:'out of 5 stars',selection:'Selected Google reviews · translated',count:'reviews'},
+  it:{title:'Dicono di noi',all:'Tutte le recensioni',read:'Leggi tutto',prev:'Recensione precedente',next:'Recensione successiva',close:'Chiudi',rating:'stelle su 5',selection:'Selezione di recensioni Google · alcune tradotte',count:'recensioni'},
+  en:{title:'Guest voices',all:'All reviews',read:'Read more',prev:'Previous review',next:'Next review',close:'Close',rating:'out of 5 stars',selection:'Selected Google reviews · some translated',count:'reviews'},
   de:{title:'Gästestimmen',all:'Alle Bewertungen',read:'Weiterlesen',prev:'Vorherige Bewertung',next:'Nächste Bewertung',close:'Schließen',rating:'von 5 Sternen',selection:'Ausgewählte Google-Bewertungen · übersetzt',count:'Bewertungen'}
 }[lang];
 const reviews = reviewsByLanguage[lang];
@@ -23,7 +23,7 @@ const reviews = reviewsByLanguage[lang];
       <div class="guest-voices-track" data-review-track tabindex="0" aria-label={t.title}>
         {reviews.map((review,i)=><article class="guest-review">
           <div class="guest-review-top">
-            <span class="guest-review-stars" role="img" aria-label={review.rating+' '+t.rating}>{'★'.repeat(review.rating)}</span>
+            {review.rating != null && <span class="guest-review-stars" role="img" aria-label={review.rating+' '+t.rating}>{'★'.repeat(review.rating)}</span>}
             <span class="guest-review-source">Google</span>
           </div>
           <blockquote>{review.text}</blockquote>
@@ -43,7 +43,7 @@ const reviews = reviewsByLanguage[lang];
     </div>
     <div class="guest-dialog-list">
       {reviews.map((review,i)=><article data-full-review={String(i)} tabindex="-1">
-        <div class="guest-review-top"><strong>{review.name}</strong><span class="guest-review-stars" role="img" aria-label={review.rating+' '+t.rating}>{'★'.repeat(review.rating)}</span></div>
+        <div class="guest-review-top"><strong>{review.name}</strong>{review.rating != null && <span class="guest-review-stars" role="img" aria-label={review.rating+' '+t.rating}>{'★'.repeat(review.rating)}</span>}</div>
         <p>{review.text}</p><small>Google</small>
       </article>)}
     </div>
@@ -66,7 +66,7 @@ const reviews = reviewsByLanguage[lang];
 .guest-review{flex:0 0 calc((100% - 24px)/2.25);min-width:0;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);padding:17px 19px 14px;display:flex;flex-direction:column;gap:11px;box-shadow:none}
 .guest-review-top,.guest-review-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .guest-review-stars{color:#a96012;letter-spacing:.11em;font-size:.88rem;white-space:nowrap}
-.guest-review-source{font-size:.69rem;color:var(--muted);font-weight:550}
+.guest-review-source{margin-left:auto;font-size:.69rem;color:var(--muted);font-weight:550}
 .guest-review blockquote{margin:0;color:var(--ink);font-size:.9rem;line-height:1.58;font-weight:400;letter-spacing:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;min-height:5.688em}
 .guest-review-bottom{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
 .guest-review cite{font-style:normal;font-size:.81rem;font-weight:750;color:#91472e}

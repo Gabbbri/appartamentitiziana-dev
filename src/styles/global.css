@@ -751,3 +751,49 @@ body:has(.home-hero) .home-header:not(.is-scrolled) .brand{position:relative;iso
 
 
 .home-house .house-copy h2,.home-guide h2,.home-seasons .season-intro h2{margin-top:0}
+
+
+/* 15 — two seasonal photographs in a compact, horizontal editorial chapter. */
+.home-chapter.home-seasons.seasons-editorial{
+ display:grid;grid-template-columns:minmax(210px,.68fr) minmax(0,2.25fr);
+ align-items:center;gap:clamp(25px,3.8vw,62px);
+ padding-block:clamp(34px,4vw,60px);
+}
+.seasons-editorial .seasons-editorial-intro h2{
+ font-size:clamp(2rem,2.85vw,3.15rem);line-height:1.08;max-width:16ch;margin:0 0 15px;text-wrap:initial;
+}
+.seasons-editorial .seasons-editorial-intro p{font-size:.9rem;line-height:1.6;max-width:34ch;margin:0 0 13px}
+.seasons-editorial .seasons-editorial-intro .text-link{font-size:.8rem;margin-top:3px}
+.seasons-editorial .home-season-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(12px,1.8vw,28px)}
+.seasons-editorial .home-season:nth-child(n){margin:0}
+.seasons-editorial .home-season:nth-child(n) picture{aspect-ratio:2.08;max-height:250px;border-radius:0}
+.seasons-editorial .home-season img{object-fit:cover;object-position:center}
+.seasons-editorial .home-season:nth-child(2) img{object-position:center 55%}
+.seasons-editorial .home-season:hover img{transform:scale(1.025)}
+.seasons-editorial .home-season .season-label{padding:10px 0 7px;border-color:var(--line)}
+.seasons-editorial .home-season h3{font-size:clamp(1.5rem,2vw,2.15rem);line-height:1.1}
+.seasons-editorial .home-season .season-arrow{width:30px;height:30px;border:0;background:var(--lime);font-size:.95rem}
+.seasons-editorial .home-season:hover .season-arrow{background:var(--ink);color:var(--lime)}
+.seasons-editorial .home-season p{font-size:.79rem;line-height:1.45;margin:7px 0 0}
+.seasons-editorial .home-season:focus-visible{outline:2px solid #87963e;outline-offset:4px}
+@media(min-width:1650px){.seasons-editorial .home-season:nth-child(n) picture{aspect-ratio:2.35;max-height:260px}}
+@media(max-width:1000px){
+ .home-chapter.home-seasons.seasons-editorial{grid-template-columns:1fr;gap:20px}
+ .seasons-editorial .seasons-editorial-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:8px 26px}
+ .seasons-editorial .seasons-editorial-intro h2{margin:0;max-width:none;grid-row:1/3}
+ .seasons-editorial .seasons-editorial-intro p{margin:0;max-width:none}
+ .seasons-editorial .seasons-editorial-intro .text-link{justify-self:start}
+}
+@media(max-width:560px){
+ .home-chapter.home-seasons.seasons-editorial{padding-block:29px;gap:17px}
+ .seasons-editorial .seasons-editorial-intro{display:block}
+ .seasons-editorial .seasons-editorial-intro h2{font-size:2rem;margin-bottom:9px}
+ .seasons-editorial .seasons-editorial-intro h2 br{display:none}
+ .seasons-editorial .seasons-editorial-intro p{font-size:.84rem;margin-bottom:8px}
+ .seasons-editorial .home-season-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .seasons-editorial .home-season:nth-child(n) picture{aspect-ratio:1.45;max-height:190px}
+ .seasons-editorial .home-season .season-label{padding:7px 0 5px}
+ .seasons-editorial .home-season h3{font-size:1.45rem}
+ .seasons-editorial .home-season .season-arrow{width:26px;height:26px}
+ .seasons-editorial .home-season p{font-size:.73rem}
+}

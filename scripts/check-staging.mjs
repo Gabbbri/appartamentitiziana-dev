@@ -22,9 +22,18 @@ try{
   });
   assert.deepEqual(broken,[],'Broken homepage images: '+lang);
   assert.equal(await page.locator('.stay-bar').count(),1);
+  assert.equal(await page.locator('.seasons-editorial .home-season').count(),2);
+  assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<420),'Compact desktop seasons');
+  assert.equal(await page.locator('.guest-review cite').filter({hasText:'Cristina'}).count(),1);
+  assert.equal(await page.locator('.guest-review').filter({has:page.locator('cite',{hasText:'Giada'})}).locator('.guest-review-stars').count(),0);
+  assert.equal(await page.locator('main .section-head h2').filter({hasText:/Cosa c’è di nuovo|What’s new at Casa Tiziana|Was gibt es Neues/}).count(),0);
+  for(const season of await page.locator('.seasons-editorial .home-season').all()){
+    const href=await season.getAttribute('href');
+    assert.ok((await page.request.get(new URL(href,base).href)).ok(),'Season link: '+href);
+  }
   assert.equal(await page.locator('main .kicker').count(),0,'No numbered homepage labels');
   assert.equal(await page.locator('main #contatto').count(),0,'Remove redundant concluding CTA');
-  assert.equal(await page.locator('.guest-review').count(),3);
+  assert.equal(await page.locator('.guest-review').count(),8);
   assert.equal(await page.locator('.guest-voices a[href^="http"]').count(),0);
   assert.ok(await page.locator('.guest-voices').evaluate(el=>el.getBoundingClientRect().height<350),'Compact review section');
   assert.ok(await page.locator('.guest-voices-track').evaluate(el=>el.scrollWidth>el.clientWidth),'Review carousel is scrollable');
@@ -32,7 +41,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('[data-review-track]').scrollLeft>10);
   await page.locator('.guest-voices-all').click();
   assert.ok(await page.locator('[data-reviews-dialog]').isVisible());
-  assert.equal(await page.locator('[data-full-review]').count(),3);
+  assert.equal(await page.locator('[data-full-review]').count(),8);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('[data-reviews-dialog]').isVisible(),false);
   assert.equal(await page.locator('.footer-territory img').count(),2);
@@ -50,6 +59,7 @@ try{
   assert.equal(await page.locator('.footer-enquiry').getAttribute('open'),null);
   if(screenshots&&lang==='it'){
     await page.locator('[data-review-track]').evaluate(el=>el.scrollTo({left:0,behavior:'instant'}));
+    await page.locator('.seasons-editorial').screenshot({path:screenshots+'/seasons-desktop.png'});
     await page.locator('.guest-voices').screenshot({path:screenshots+'/reviews-desktop.png'});
     await page.locator('.footer-compact').screenshot({path:screenshots+'/footer-desktop.png'});
   }
@@ -133,6 +143,7 @@ try{
    assert.equal(overflow,false,'Horizontal overflow: '+target);
    assert.ok(await page.locator('.footer-compact').evaluate(el=>el.getBoundingClientRect().height<190),'Compact footer mobile');
    if(!target.includes('?')){
+     assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<430),'Compact mobile seasons');
      assert.ok(await page.locator('.guest-voices-track').evaluate(el=>el.scrollWidth>el.clientWidth));
      await page.locator('.guest-review-read').first().click();
      assert.ok(await page.locator('[data-reviews-dialog]').isVisible());

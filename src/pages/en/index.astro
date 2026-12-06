@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import AvailabilityRequest from '../../components/AvailabilityRequest.astro';
-import NewsTeaser from '../../components/NewsTeaser.astro';
 import GuestReviews from '../../components/GuestReviews.astro';
 
 const title = 'Appartamenti Tiziana | Holiday apartment in Dimaro, Val di Sole';
@@ -45,15 +44,16 @@ const homePhotos = [
     <div class="feature-strip home-features"><div><strong>2</strong><span>apartments</span></div><div><strong>80–100 m²</strong><span>of space</span></div><div><strong>Parking</strong><span>private</span></div><div><strong>Pet friendly</strong><span>pets welcome</span></div></div>
   </section>
 
-  <div class="home-seasons-wrap"><section class="home-chapter home-seasons" id="esperienze">
-    <div class="season-intro">
-      <div><h2>Experience Val di Sole in every season</h2></div>
-      <div><p>You can shape your holiday exactly as you like. In summer you can walk among lakes and mountain huts, ride the trails and go rafting on the Noce river. In winter, Folgarida-Marilleva and the Madonna di Campiglio ski area are only a few minutes away. And when you want to slow down, there are villages, alpine dairies, thermal baths and, above all, great food.</p></div></div>
+  <div class="home-seasons-wrap"><section class="home-chapter home-seasons seasons-editorial" id="esperienze" aria-labelledby="seasons-title">
+    <div class="seasons-editorial-intro">
+      <h2 id="seasons-title">Val di Sole,<br />in every season</h2>
+      <p>Lakes, trails and rafting on the Noce. Skiing and snow, from Folgarida-Marilleva to Madonna di Campiglio.</p>
+      <a class="text-link" href="/en/val-di-sole/">Discover Val di Sole <span aria-hidden="true">→</span></a>
+    </div>
     <div class="home-season-grid">
       <a class="home-season" href="/en/summer-val-di-sole/"><picture><img src="/photos/attivita-trekking.webp" alt="Summer · Val di Sole" loading="lazy" width="800" height="450" /></picture><div class="season-label"><h3>Summer</h3><span class="season-arrow" aria-hidden="true">↗</span></div><p>Trails, lakes, cycling and rafting on the Noce.</p></a>
       <a class="home-season" href="/en/winter-val-di-sole/"><picture><source srcset="/photos/inverno-val-di-sole-800.webp 800w, /photos/inverno-val-di-sole-1600.webp 1600w" sizes="(max-width: 560px) 100vw, 50vw" type="image/webp"/><img src="/photos/inverno-val-di-sole-800.webp" alt="Winter · Val di Sole" loading="lazy" width="800" height="450" /></picture><div class="season-label"><h3>Winter</h3><span class="season-arrow" aria-hidden="true">↗</span></div><p>Skiing and snow, from Folgarida-Marilleva to Madonna di Campiglio.</p></a>
     </div>
-    <a class="text-link" href="/en/val-di-sole/">Discover Val di Sole →</a>
   </section></div>
 
   <section class="home-chapter home-guide" id="consigli">
@@ -85,8 +85,6 @@ const homePhotos = [
   </section>
 
   <GuestReviews lang="en" />
-
-  <NewsTeaser lang="en" />
 
   
 
