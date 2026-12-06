@@ -22,15 +22,30 @@ try{
   });
   assert.deepEqual(broken,[],'Broken homepage images: '+lang);
   assert.equal(await page.locator('.stay-bar').count(),1);
-  assert.equal(await page.locator('.home-header .header-topline a').count(),3);
+  assert.equal(await page.locator('.home-header .header-topline > *').count(),3);
+  assert.ok((await page.locator('.header-call').getAttribute('href')).startsWith('tel:'));
+  await page.locator('.header-enquiry summary').click();
+  assert.equal(await page.locator('.header-enquiry-menu a').count(),2);
+  assert.ok(await page.locator('.header-enquiry-menu a').first().isVisible());
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.header-enquiry').getAttribute('open'),null);
+  const fold=await page.locator('.home-opening').evaluate(e=>e.getBoundingClientRect().bottom);
+  assert.ok(Math.abs(fold-900)<2,'Opening must fill the viewport: '+fold);
   assert.equal(await page.locator('.home-hero .pill-button').count(),0);
-  assert.ok((await page.locator('.home-hero img').getAttribute('src')).includes('Tetto-1520.webp'));
+  assert.ok((await page.locator('.home-hero img').getAttribute('src')).includes('hero-carciato-1920.webp'));
   const defaults=await page.locator('.stay-bar input[type=date]').evaluateAll(inputs=>inputs.map(input=>input.value));
   assert.ok(defaults.every(Boolean),'Date defaults are required');
   assert.equal((Date.parse(defaults[1])-Date.parse(defaults[0]))/86400000,7);
   assert.equal(new Date(defaults[0]+'T12:00:00Z').getUTCDay(),6);
   assert.equal(await page.locator('[data-date-display=arrival]').textContent(),defaults[0].split('-').reverse().join('/'));
   assert.equal(await page.locator('.stay-bar select').inputValue(),'2');
+  await page.locator('[data-date-display=arrival]').click();
+  assert.ok(await page.locator('.stay-picker').isVisible());
+  assert.ok(await page.locator('.stay-picker-grid button').count()>27);
+  if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/cover-calendar.png'});
+  await page.locator('.stay-picker-grid [data-day="'+defaults[0]+'"]').click();
+  assert.equal(await page.locator('.stay-picker').isVisible(),false);
+  assert.equal(await page.locator('[name=arrival]').inputValue(),defaults[0]);
   if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/cover-desktop.png'});
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
   await page.locator('.stay-bar [name=arrival]').fill(arrival);
@@ -59,6 +74,13 @@ try{
    await page.goto(target,{waitUntil:'networkidle'});
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert.equal(overflow,false,'Horizontal overflow: '+target);
+   if(!target.includes('?')){
+     assert.ok(Math.abs((await page.locator('.home-opening').evaluate(e=>e.getBoundingClientRect().bottom))-844)<2,'Mobile first fold');
+     await page.locator('[data-date-display=departure]').click();
+     assert.ok(await page.locator('.stay-picker').isVisible());
+     if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/calendar-mobile.png'});
+     await page.keyboard.press('Escape');
+   }
    if(screenshots&&lang==='it')await page.screenshot({path:screenshots+'/'+(target.includes('?')?'availability':'home')+'-mobile.png',fullPage:true});
   }
   await page.close();
