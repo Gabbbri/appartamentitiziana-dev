@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "prebuild": "node scripts/grade-hero.mjs",
+    "predev": "node scripts/grade-hero.mjs"
   },
   "dependencies": {
     "astro": "^7.2.0"
