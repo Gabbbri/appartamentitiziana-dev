@@ -673,3 +673,28 @@ body:has(.home-hero) .home-header .desktop-nav{font-size:clamp(.79rem,1.02vw,.99
  .home-opening .home-hero .hero-signature{font-size:.61rem}
  .home-opening .home-hero .hero-signature::before{margin-bottom:8px}
 }
+
+
+/* 06 — approved cover, a legible brand and a subtle travel-desk shadow. */
+.home-opening .stay-bar{box-shadow:0 -4px 18px rgba(20,29,25,.07),0 5px 16px rgba(20,29,25,.08)}
+.home-opening .home-hero picture img{object-position:center 50%}
+.home-opening .home-hero::before{background:linear-gradient(180deg,rgba(8,19,30,.43),rgba(8,19,30,.025) 27%,transparent 73%,rgba(8,19,30,.07)),radial-gradient(ellipse at 50% 49%,rgba(8,20,30,.18),transparent 58%)}
+body:has(.home-hero) .home-header .brand{gap:11px;min-width:0}
+body:has(.home-hero) .home-header .brand-mark{width:53px;height:53px;padding:2px;filter:drop-shadow(0 1px 5px rgba(0,0,0,.24))}
+body:has(.home-hero) .home-header .brand-copy strong{font-size:clamp(1rem,1.3vw,1.3rem);font-weight:780;letter-spacing:-.025em;line-height:1.15}
+body:has(.home-hero) .home-header .brand-copy small{font-size:.72rem;opacity:.95}
+.home-header:not(.is-scrolled) .brand-copy{text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.home-opening .home-hero .hero-signature{font-size:.82rem;font-weight:650;letter-spacing:.18em}
+.home-header.is-scrolled .brand-mark{filter:none}
+@media(min-width:1121px) and (max-width:1280px){
+ body:has(.home-hero) .home-header .brand-mark{width:44px;height:44px}
+ body:has(.home-hero) .home-header .brand-copy strong{font-size:1.02rem}
+ body:has(.home-hero) .home-header .brand-copy small{display:none}
+}
+@media(max-width:620px){
+ body:has(.home-hero) .home-header .brand{gap:7px}
+ body:has(.home-hero) .home-header .brand-mark{width:40px;height:40px}
+ body:has(.home-hero) .home-header .brand-copy strong{font-size:.88rem;max-width:17ch}
+ body:has(.home-hero) .home-header .brand-copy small{display:none}
+ .home-opening .home-hero .hero-signature{font-size:.68rem}
+}

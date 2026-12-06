@@ -32,7 +32,7 @@ try{
   const fold=await page.locator('.home-opening').evaluate(e=>e.getBoundingClientRect().bottom);
   assert.ok(Math.abs(fold-900)<2,'Opening must fill the viewport: '+fold);
   assert.equal(await page.locator('.home-hero .pill-button').count(),0);
-  assert.ok((await page.locator('.home-hero img').getAttribute('src')).includes('hero-carciato-1920.webp'));
+  assert.ok((await page.locator('.home-hero img').getAttribute('src')).includes('hero-approved.webp'));
   const defaults=await page.locator('.stay-bar input[type=date]').evaluateAll(inputs=>inputs.map(input=>input.value));
   assert.ok(defaults.every(Boolean),'Date defaults are required');
   assert.equal((Date.parse(defaults[1])-Date.parse(defaults[0]))/86400000,7);
