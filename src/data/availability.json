@@ -1,0 +1,13 @@
+{
+  "updated_at": null,
+  "apartments": {
+    "tiziana": {
+      "coverage": null,
+      "occupied": []
+    },
+    "marco": {
+      "coverage": null,
+      "occupied": []
+    }
+  }
+}
