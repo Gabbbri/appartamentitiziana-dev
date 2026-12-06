@@ -16,9 +16,10 @@ const homePhotos = [
 ];
 const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
 ---
-<BaseLayout {title} {description} {alternatePaths} homeHero image="/photos/Carciato/webp/Tetto-1520.webp">
+<BaseLayout {title} {description} {alternatePaths} homeHero image="/photos/hero-carciato-1920.webp">
+  <div class="home-opening">
   <section class="home-hero">
-    <picture><source srcset="/photos/Carciato/webp/Tetto-760.webp 760w, /photos/Carciato/webp/Tetto-1520.webp 1520w" sizes="100vw" type="image/webp" /><img src="/photos/Carciato/webp/Tetto-1520.webp" alt="Vista dal tetto su Carciato e la Val di Sole" fetchpriority="high" width="1520" height="1330" /></picture>
+    <picture><source srcset="/photos/hero-carciato-960.webp 960w, /photos/hero-carciato-1520.webp 1520w, /photos/hero-carciato-1920.webp 1920w" sizes="100vw" type="image/webp" /><img src="/photos/hero-carciato-1920.webp" alt="Vista dal tetto su Carciato e la Val di Sole" fetchpriority="high" width="1920" height="1064" /></picture>
     <div class="hero-copy">
       <h1>Benvenuti in<br /><em>Val di Sole</em></h1>
       <p class="hero-signature">Appartamenti Tiziana · Trentino</p>
@@ -29,6 +30,7 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
 
   
   <AvailabilityRequest compact lang="it" />
+  </div>
 
   <section class="home-chapter home-house" id="casa">
     <div class="house-copy">
