@@ -9,7 +9,7 @@ const text = lang === 'de'
 const home = lang === 'it' ? '/' : '/'+lang+'/';
 const availabilityHref = lang === 'it' ? '/disponibilita/' : home+'availability/';
 ---
-<footer class="site-footer footer-compact" id="contatto">
+<footer class="footer-compact" id="contatto">
   <div class="footer-inner">
     <a class="footer-identity" href={home} aria-label="Appartamenti Tiziana — Trentino">
       <svg class="footer-symbol" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
@@ -38,8 +38,10 @@ const availabilityHref = lang === 'it' ? '/disponibilita/' : home+'availability/
 
 <style is:global>
 /* A compact signature, shared by every page. */
-body footer.site-footer.footer-compact {
+body footer.footer-compact {
   display:block;
+  min-height:0;
+  margin:0;
   background:var(--lime);
   color:var(--ink);
   padding:0 clamp(20px,4.2vw,72px);
@@ -73,7 +75,7 @@ body footer.site-footer.footer-compact {
 .footer-compact .footer-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0 11px;border-top:1px solid rgba(17,34,30,.21);font-size:.68rem;letter-spacing:.015em;color:#364326}
 .footer-compact :is(a,summary):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:680px){
-  body footer.site-footer.footer-compact{padding-inline:20px}
+  body footer.footer-compact{padding-inline:20px}
   .footer-compact .footer-inner{min-height:0;flex-direction:column;align-items:flex-start;gap:5px;padding:14px 0 9px}
   .footer-compact .footer-symbol{width:37px;height:37px}
   .footer-compact .footer-links{width:100%;margin-top:5px}

@@ -26,7 +26,9 @@ try{
   assert.equal(await page.locator('main #contatto').count(),0,'Remove redundant concluding CTA');
   assert.equal(await page.locator('.home-reviews .review-card').count(),3);
   assert.ok((await page.locator('.reviews-all').getAttribute('href')).startsWith('https://maps.app.goo.gl/'));
-  assert.ok(await page.locator('.footer-compact').evaluate(el=>el.getBoundingClientRect().height<150),'Compact footer desktop');
+  const footerMetrics=await page.locator('.footer-compact').evaluate(el=>({height:el.getBoundingClientRect().height,display:getComputedStyle(el).display,padding:getComputedStyle(el).padding,background:getComputedStyle(el).backgroundColor}));
+  console.log('Footer '+lang+': '+JSON.stringify(footerMetrics));
+  assert.ok(footerMetrics.height<150,'Compact footer desktop: '+JSON.stringify(footerMetrics));
   assert.equal(await page.locator('.footer-compact').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(217, 240, 110)');
   assert.ok((await page.locator('.footer-call').getAttribute('href')).startsWith('tel:'));
   assert.ok((await page.locator('.footer-book').getAttribute('href')).endsWith(lang==='it'?'/disponibilita/':'/'+lang+'/availability/'));
