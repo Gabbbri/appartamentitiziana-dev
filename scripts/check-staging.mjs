@@ -35,11 +35,13 @@ try{
   assert.ok(await aptPage.locator('[data-apt-lightbox] img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}),'Full-size apartment gallery photo must load');
   await aptPage.keyboard.press('Escape');
   assert.equal(await aptPage.locator('[data-apt-lightbox]').isVisible(),false);
-  await aptPage.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  await aptPage.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'})});
   assert.equal(await aptPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
   if(screenshots&&lang==='it')await aptPage.screenshot({path:screenshots+'/apartments-desktop.png',fullPage:true});
   await aptPage.setViewportSize({width:390,height:844});
   assert.equal(await aptPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+  const thumbs=await aptPage.locator('.apt-room-images button').evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().height));
+  assert.ok(Math.max(...thumbs)<90,'Mobile room thumbnails must remain compact');
   if(screenshots&&lang==='it')await aptPage.screenshot({path:screenshots+'/apartments-mobile.png',fullPage:true});
   for(const id of ['tiziana','marco']){
     const href=await aptPage.locator('#'+id+' .apt-book').getAttribute('href');
