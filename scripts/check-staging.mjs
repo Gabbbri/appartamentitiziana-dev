@@ -15,7 +15,38 @@ try{
   const page=await browser.newPage({viewport:{width:1440,height:900},locale:({it:'it-IT',en:'en-GB',de:'de-DE'})[lang]});
   const path=lang==='it'?'':lang+'/';
   await page.goto(base+path,{waitUntil:'networkidle'});
-  assert.equal(await page.locator('.home-house .photo-grid figure').count(),5);
+  assert.equal(await page.locator('.apartment-preview .apt-preview-option').count(),2);
+  assert.equal(await page.locator('.apartment-preview img').count(),2);
+  const previewHeight=await page.locator('.apartment-preview').evaluate(el=>el.getBoundingClientRect().height);
+  console.log('Apartment preview '+lang+': '+previewHeight+'px');
+  if(screenshots&&lang==='it')await page.locator('.apartment-preview').screenshot({path:screenshots+'/apartments-preview-desktop.png'});
+  assert.ok(previewHeight<560,'Compact apartment preview: '+previewHeight);
+  const apartmentUrl=new URL(await page.locator('.apt-preview-all').getAttribute('href'),base).href;
+  const aptPage=await browser.newPage({viewport:{width:1440,height:900}});
+  await aptPage.goto(apartmentUrl,{waitUntil:'networkidle'});
+  assert.equal(await aptPage.locator('.apt-unit').count(),2);
+  assert.equal(await aptPage.locator('.home-header').count(),1);
+  assert.deepEqual(await aptPage.locator('.apt-photo img').evaluateAll(async imgs=>{await Promise.all(imgs.map(async img=>{img.loading='eager';try{await img.decode()}catch{}}));return imgs.filter(i=>!i.naturalWidth).map(i=>i.src)}),[]);
+  assert.equal(await aptPage.locator('.apt-marco-placeholder').count(),1);
+  await aptPage.locator('.apt-gallery-all').click();
+  assert.ok(await aptPage.locator('[data-apt-lightbox]').isVisible());
+  await aptPage.locator('[data-apt-next]').click();
+  assert.equal(await aptPage.locator('[data-apt-counter]').textContent(),'2 / 15');
+  await aptPage.keyboard.press('Escape');
+  assert.equal(await aptPage.locator('[data-apt-lightbox]').isVisible(),false);
+  await aptPage.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  assert.equal(await aptPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+  if(screenshots&&lang==='it')await aptPage.screenshot({path:screenshots+'/apartments-desktop.png',fullPage:true});
+  await aptPage.setViewportSize({width:390,height:844});
+  assert.equal(await aptPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+  if(screenshots&&lang==='it')await aptPage.screenshot({path:screenshots+'/apartments-mobile.png',fullPage:true});
+  for(const id of ['tiziana','marco']){
+    const href=await aptPage.locator('#'+id+' .apt-book').getAttribute('href');
+    await aptPage.goto(new URL(href,base).href,{waitUntil:'networkidle'});
+    assert.equal(await aptPage.locator('input[name=apartment]:checked').inputValue(),id);
+    await aptPage.goto(apartmentUrl,{waitUntil:'networkidle'});
+  }
+  await aptPage.close();
   const broken=await page.locator('main img').evaluateAll(async images=>{
     await Promise.all(images.map(async img=>{img.loading='eager';try{await img.decode()}catch{}}));
     return images.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src);

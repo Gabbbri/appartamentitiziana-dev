@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import copy from '../data/apartment-editorial.json';
+import { site, vacationRentalSchema } from '../data/site.js';
+const {lang='it'}=Astro.props;
+const t=copy[lang],alternatePaths={it:'/appartamenti/casa-tiziana/',en:'/en/casa-tiziana/',de:'/de/casa-tiziana/'},canonicalPath=alternatePaths[lang],booking=lang==='it'?'/disponibilita/':'/'+lang+'/availability/';
+const title={it:'Appartamenti Tiziana e Marco | Val di Sole, Trentino',en:'Tiziana and Marco apartments | Val di Sole, Trentino',de:'Ferienwohnungen Tiziana und Marco | Val di Sole, Trentino'}[lang];
+const description=t.pageIntro+' '+t.tiziana.short+' · '+t.marco.short;
+const schema=vacationRentalSchema('https://www.appartamentitiziana.it'+canonicalPath+'#tiziana',t.tiziana.intro);
+const base='/photos/Carciato/webp/';
+const photos=['Soggiorno3','Soggiorno1','Soggiorno2','Cucina1','CameraMatrim2','CameraMatrim1','CameraMatrim3','CameraCastello1','CameraCastello2','CameraSingola1','Bagno1','Esterno2','Esterno1','Tetto','Paese'];
+const image=(id,size=760)=>base+id+'-'+size+'.webp';
+const groups=[{title:t.living,ids:['Soggiorno3','Soggiorno1','Cucina1']},{title:t.sleep,ids:['CameraMatrim2','CameraCastello1','CameraSingola1']},{title:t.other,ids:['Bagno1']},{title:t.outside,ids:['Esterno2','Paese','Tetto']}];
+---
+<BaseLayout {lang} {title} {description} {alternatePaths} {canonicalPath} {schema} seasonHero image={image('Esterno2',1520)}>
+ <div class="apartments-page" data-apartments-page data-photos={JSON.stringify(photos.map(id=>({src:image(id,1520),alt:t.alt[id]})))}>
+  <header class="apartments-intro">
+    <div><h1 set:html={t.pageTitle}/><p>{t.pageIntro}</p></div>
+    <nav class="apartments-tabs" aria-label={t.pageTitle.replace(/<[^>]*>/g,'')}>
+     <a href="#tiziana">Tiziana <span aria-hidden="true">↓</span><small>{t.tiziana.location}</small></a>
+     <a href="#marco">Marco <span aria-hidden="true">↓</span><small>{t.marco.location}</small></a>
+    </nav>
+  </header>
+  <section class="apt-unit apt-tiziana" id="tiziana" aria-labelledby="tiziana-heading">
+   <div class="apt-unit-spread">
+    <div class="apt-unit-photos">
+     <button class="apt-photo apt-photo-large" type="button" data-apt-photo="0" aria-label={t.alt.Soggiorno3}><img src={image('Soggiorno3',1520)} alt={t.alt.Soggiorno3} fetchpriority="high" /></button>
+     <button class="apt-photo" type="button" data-apt-photo={photos.indexOf('CameraMatrim2')} aria-label={t.alt.CameraMatrim2}><img src={image('CameraMatrim2')} alt={t.alt.CameraMatrim2} loading="lazy" /></button>
+     <button class="apt-photo" type="button" data-apt-photo={photos.indexOf('Esterno2')} aria-label={t.alt.Esterno2}><img src={image('Esterno2')} alt={t.alt.Esterno2} loading="lazy" /></button>
+     <button class="apt-gallery-all" type="button" data-apt-photo="0">{t.gallery} <span>({photos.length}) ↗</span></button>
+    </div>
+    <div class="apt-unit-copy">
+     <div class="apt-unit-name"><h2 id="tiziana-heading">Tiziana</h2><span>{t.tiziana.location}</span></div>
+     <div class="apt-unit-numbers"><span><strong>80 m²</strong></span><span><strong>5</strong> {t.guests}</span><span><strong>3</strong> {t.bedrooms}</span></div>
+     <p>{t.tiziana.intro}</p>
+     <ul class="apt-facilities">{t.tiziana.extras.map(x=><li>{x}</li>)}</ul>
+     <a class="apt-book" href={booking+'?apartment=tiziana'}>{t.book}<span aria-hidden="true">↗</span></a>
+    </div>
+   </div>
+   <div class="apt-room-index">
+    {groups.map(g=><div class="apt-room-group"><h3>{g.title}</h3><div class="apt-room-images">{g.ids.map(id=><button type="button" data-apt-photo={photos.indexOf(id)} class="apt-photo" aria-label={t.alt[id]}><img src={image(id)} alt={t.alt[id]} loading="lazy" /></button>)}</div></div>)}
+   </div>
+  </section>
+  <section class="apt-unit apt-marco" id="marco" aria-labelledby="marco-heading">
+   <div class="apt-unit-spread">
+    <div class="apt-marco-placeholder"><svg viewBox="0 0 80 54" width="56" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 53 24 20l15 18 13-13 27 28"/><circle cx="59" cy="12" r="7"/></svg><span>{t.missing}</span></div>
+    <div class="apt-unit-copy">
+     <div class="apt-unit-name"><h2 id="marco-heading">Marco</h2><span>{t.marco.location}</span></div>
+     <div class="apt-unit-numbers"><span><strong>100 m²</strong></span><span><strong>6</strong> {t.guests}</span><span><strong>3</strong> {t.bedrooms}</span></div>
+     <p>{t.marco.intro}</p>
+     <ul class="apt-facilities">{t.marco.extras.map(x=><li>{x}</li>)}</ul>
+     <a class="apt-book" href={booking+'?apartment=marco'}>{t.book}<span aria-hidden="true">↗</span></a>
+    </div>
+   </div>
+  </section>
+  <section class="apt-common"><h2>{t.common}</h2><div class="apt-common-list">{[t.kitchen,t.parking,t.pets,t.storage].map(x=><span>{x}</span>)}</div></section>
+  <section class="apt-locations"><h2>{t.location}</h2><div><h3>Tiziana <small>{t.tiziana.location}</small></h3><p>{t.tiziana.where}</p><a href={site.maps} target="_blank" rel="noopener noreferrer">{t.map} ↗</a></div><div><h3>Marco <small>{t.marco.location}</small></h3><p>{t.marco.where}</p></div></section>
+  <dialog class="apt-lightbox" data-apt-lightbox aria-label={t.gallery}>
+   <div class="apt-lightbox-bar"><span data-apt-counter></span><button type="button" data-apt-close aria-label={t.close}>×</button></div>
+   <div class="apt-lightbox-stage"><button type="button" data-apt-prev aria-label={t.previous}>←</button><img alt="" /><button type="button" data-apt-next aria-label={t.next}>→</button></div>
+   <p data-apt-caption></p>
+  </dialog>
+ </div>
+</BaseLayout>
+<style is:global>
+body:has(.apartments-page) .site-header.home-header:not(.is-scrolled){color:var(--ink);background:var(--paper);border-bottom:1px solid var(--line)}
+body:has(.apartments-page) .home-header:not(.is-scrolled) .brand::before{display:none}
+body:has(.apartments-page) .home-header:not(.is-scrolled) .brand-copy{text-shadow:none}
+body:has(.apartments-page) .home-header:not(.is-scrolled) .brand-mark{color:var(--ink);filter:none}
+body:has(.apartments-page) .home-header .language a.active{border-bottom-color:#87963e}
+.apartments-page{--apt-gutter:clamp(20px,4.2vw,72px);max-width:1760px;margin:auto;padding:130px var(--apt-gutter) 40px;color:var(--ink)}
+.apartments-page h1,.apartments-page h2,.apartments-page h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.06;letter-spacing:-.04em;margin:0}
+.apartments-page p{font-size:.93rem;line-height:1.65;color:var(--muted);max-width:58ch}
+.apartments-intro{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:end;padding:26px 0 30px;border-bottom:1px solid var(--line)}
+.apartments-intro h1{font-size:clamp(2.7rem,5vw,4.75rem)}
+.apartments-intro h1 em{font-weight:400}
+.apartments-intro p{margin:12px 0 0}
+.apartments-tabs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.apartments-tabs a{font:400 1.55rem/1.1 Georgia,serif;letter-spacing:-.025em;border-bottom:1px solid var(--line);padding:8px 0 10px}
+.apartments-tabs a>span{float:right;font:400 1rem/1.5 system-ui}
+.apartments-tabs small{display:block;font:400 .72rem/1.4 system-ui;letter-spacing:0;color:var(--muted);margin-top:7px}
+.apartments-tabs a:hover{border-color:#87963e}
+.apt-unit{padding:32px 0 40px;scroll-margin-top:96px}
+.apt-unit-spread{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);gap:clamp(24px,4vw,65px);align-items:center}
+.apt-unit-photos{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:clamp(135px,15vw,220px) clamp(135px,15vw,220px) auto;gap:10px}
+.apt-photo{display:block;min-width:0;min-height:0;overflow:hidden;border:0;padding:0;background:var(--cream);cursor:zoom-in}
+.apt-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.apt-photo:hover img{transform:scale(1.02)}
+.apt-photo-large{grid-row:1/3}
+.apt-photo-large img{object-position:center}
+.apt-gallery-all{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:7px 0 9px;font-size:.8rem;font-weight:650;color:var(--ink);cursor:pointer}
+.apt-gallery-all:hover{border-color:#87963e}
+.apt-unit-name{display:flex;flex-direction:column;gap:7px}
+.apt-unit-name h2{font-size:clamp(2.3rem,4vw,3.75rem)}
+.apt-unit-name>span{font-size:.82rem;color:var(--muted)}
+.apt-unit-numbers{display:flex;align-items:center;gap:0;margin:20px 0 14px;padding:12px 0;border-block:1px solid var(--line)}
+.apt-unit-numbers span{font-size:.78rem;padding:0 clamp(10px,1.4vw,20px)}
+.apt-unit-numbers span:first-child{padding-left:0}
+.apt-unit-numbers span+span{border-left:1px solid var(--line)}
+.apt-unit-numbers strong{font:400 1.45rem/1.1 Georgia,serif;white-space:nowrap}
+.apt-unit-copy p{margin:0 0 15px}
+.apt-facilities{list-style:none;padding:0;margin:0 0 19px;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
+.apt-facilities li{font-size:.79rem;line-height:1.35;display:flex;gap:7px;align-items:baseline}
+.apt-facilities li::before{content:'';width:5px;height:5px;background:#a5ba4a;flex-shrink:0;transform:translateY(-2px)}
+.apt-book{background:var(--lime);padding:12px 16px;display:inline-flex;align-items:center;gap:26px;justify-content:space-between;font-size:.8rem;font-weight:750}
+.apt-book:hover{background:var(--ink);color:var(--lime)}
+.apt-room-index{display:grid;grid-template-columns:3fr 3fr 1fr 3fr;gap:17px;margin-top:27px;border-top:1px solid var(--line);padding-top:17px}
+.apt-room-group{min-width:0}
+.apt-room-group h3{font-size:1.25rem;margin-bottom:9px}
+.apt-room-images{display:flex;gap:5px}
+.apt-room-images button{flex:1;aspect-ratio:1.12}
+.apt-marco{border-top:1px solid var(--line)}
+.apt-marco .apt-unit-spread{grid-template-columns:minmax(0,1fr) minmax(0,1.58fr)}
+.apt-marco .apt-unit-copy{grid-column:1;grid-row:1}
+.apt-marco-placeholder{grid-column:2;grid-row:1;min-height:290px;aspect-ratio:2.05;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--cream);border:1px dashed #c1c5b7;color:var(--muted);font-size:.76rem}
+.apt-common{display:grid;grid-template-columns:1fr 1.7fr;align-items:center;gap:22px;padding:23px 24px;background:var(--cream)}
+.apt-common h2,.apt-locations h2{font-size:clamp(1.55rem,2.4vw,2.15rem)}
+.apt-common-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.apt-common-list span{font-size:.83rem;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.apt-locations{display:grid;grid-template-columns:.75fr 1fr 1fr;gap:28px;padding-top:34px}
+.apt-locations h3{font-size:1.5rem}
+.apt-locations h3 small{display:block;font:400 .73rem/1.4 system-ui;color:var(--muted);letter-spacing:0;margin-top:5px}
+.apt-locations p{font-size:.83rem;margin:9px 0}
+.apt-locations a{font-size:.77rem;border-bottom:1px solid #87963e;padding-bottom:3px}
+.apt-lightbox{width:min(1040px,96vw);max-width:96vw;max-height:94dvh;padding:14px 14px 10px;border:0;background:#11221e;color:white;overflow:auto}
+.apt-lightbox::backdrop{background:#071413da}
+.apt-lightbox-bar{display:flex;justify-content:space-between;align-items:center;padding:0 3px 8px;font-size:.8rem}
+.apt-lightbox button{background:none;border:0;color:white;cursor:pointer;font-size:1.45rem;padding:5px}
+.apt-lightbox-stage{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}
+.apt-lightbox-stage img{width:100%;max-height:77dvh;object-fit:contain}
+.apt-lightbox p{font-size:.8rem;color:white;text-align:center;max-width:none;margin:8px 0 0}
+.apartments-page :is(a,button):focus-visible{outline:2px solid #87963e;outline-offset:3px}
+@media(max-width:850px){.apartments-page{padding-top:115px}.apt-unit-spread,.apt-marco .apt-unit-spread{grid-template-columns:1fr;gap:22px}.apt-unit-photos{grid-template-rows:clamp(135px,24vw,200px) clamp(135px,24vw,200px) auto}.apt-marco-placeholder{grid-column:1;grid-row:2;min-height:200px}.apt-marco .apt-unit-copy{grid-column:1;grid-row:1}.apt-unit-copy p{max-width:68ch}.apt-room-index{grid-template-columns:3fr 3fr 1fr 3fr;gap:10px}.apt-room-group h3{font-size:1.1rem}.apartments-intro{gap:18px}.apt-locations{grid-template-columns:1fr 1fr}.apt-locations h2{grid-column:1/-1}}
+@media(max-width:560px){.apartments-page{padding-top:100px;padding-bottom:28px}.apartments-intro{grid-template-columns:1fr;padding:12px 0 21px;gap:16px}.apartments-intro h1{font-size:2.75rem}.apartments-intro p{font-size:.85rem;margin-top:8px}.apartments-tabs a{font-size:1.35rem}.apt-unit{padding:23px 0 28px}.apt-unit-photos{grid-template-columns:1.5fr 1fr;grid-template-rows:110px 110px auto;gap:7px}.apt-unit-spread,.apt-marco .apt-unit-spread{gap:16px}.apt-unit-name h2{font-size:2.5rem}.apt-unit-numbers{margin:13px 0 12px}.apt-unit-numbers span{padding:0 10px}.apt-unit-numbers strong{font-size:1.2rem}.apt-unit-copy p{font-size:.86rem}.apt-room-index{grid-template-columns:3fr 3fr;gap:15px 12px;margin-top:21px}.apt-room-images button{aspect-ratio:1}.apt-common{grid-template-columns:1fr;padding:17px;gap:12px}.apt-common-list span{font-size:.77rem}.apt-locations{gap:17px;padding-top:25px}.apt-locations h3{font-size:1.35rem}.apt-marco-placeholder{min-height:0;aspect-ratio:1.8}.apt-lightbox-stage{grid-template-columns:24px minmax(0,1fr) 24px;gap:4px}.apt-lightbox{padding:9px}}
+@media(prefers-reduced-motion:reduce){.apt-photo img{transition:none}}
+</style>
+<script>
+document.querySelectorAll('[data-apartments-page]').forEach(root=>{
+ const photos=JSON.parse(root.dataset.photos),dialog=root.querySelector('[data-apt-lightbox]'),img=dialog.querySelector('img');let index=0,opener;
+ const show=i=>{index=(i+photos.length)%photos.length;img.src=photos[index].src;img.alt=photos[index].alt;dialog.querySelector('[data-apt-caption]').textContent=img.alt;dialog.querySelector('[data-apt-counter]').textContent=(index+1)+' / '+photos.length};
+ root.querySelectorAll('[data-apt-photo]').forEach(b=>b.addEventListener('click',()=>{opener=b;show(Number(b.dataset.aptPhoto));dialog.showModal()}));
+ dialog.querySelector('[data-apt-prev]').addEventListener('click',()=>show(index-1));dialog.querySelector('[data-apt-next]').addEventListener('click',()=>show(index+1));dialog.querySelector('[data-apt-close]').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}else if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}});
+ dialog.addEventListener('close',()=>opener?.focus());
+});
+</script>

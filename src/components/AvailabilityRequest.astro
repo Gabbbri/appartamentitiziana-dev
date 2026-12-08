@@ -302,6 +302,8 @@ document.querySelectorAll('[data-stay]').forEach(root=>{
     if(validDate(ar)&&ar>=today)a.value=ar;
     if(validDate(dep)&&a.value&&dep>a.value)d.value=dep;
     if(/^[1-6]$/.test(gu))g.value=gu;
+    const preferred=params.get('apartment');
+    if(houses.some(h=>h.id===preferred)){const option=form.querySelector('input[name=apartment][value="'+preferred+'"]');if(option)option.checked=true;}
   }
   const check=()=>validDate(a.value)&&validDate(d.value)&&a.value>=today&&d.value>a.value;
   const range=(id)=>data.apartments[id];

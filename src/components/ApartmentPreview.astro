@@ -1,0 +1,53 @@
+---
+import copy from '../data/apartment-editorial.json';
+const {lang='it'}=Astro.props;
+const t=copy[lang];
+const href=lang==='it'?'/appartamenti/casa-tiziana/':'/'+lang+'/casa-tiziana/';
+const photo=(id)=>'/photos/Carciato/webp/'+id+'-760.webp';
+---
+<section class="home-chapter apartment-preview" id="casa" aria-labelledby="apartments-heading">
+  <div class="apt-preview-spread">
+    <figure class="apt-preview-photos">
+      <a class="apt-preview-main" href={href+'#tiziana'}><img src={photo('Esterno2')} srcset={photo('Esterno2')+' 760w, /photos/Carciato/webp/Esterno2-1520.webp 1520w'} sizes="(max-width:760px) 65vw, 40vw" alt={t.alt.Esterno2} loading="lazy" decoding="async" /></a>
+      <a class="apt-preview-detail" href={href+'#tiziana'}><img src={photo('CameraMatrim2')} alt={t.alt.CameraMatrim2} loading="lazy" decoding="async" /></a>
+      <figcaption>{t.photoCaption}</figcaption>
+    </figure>
+    <div class="apt-preview-copy">
+      <h2 id="apartments-heading" set:html={t.homeTitle}/>
+      <p>{t.homeText}</p>
+      <div class="apt-preview-options">
+        {['tiziana','marco'].map(id=><a class="apt-preview-option" href={href+'#'+id}><span class="apt-preview-name">{id==='tiziana'?'Tiziana':'Marco'}</span><span class="apt-preview-facts"><span>{t[id].location}</span><small>{t[id].short}</small></span><span class="apt-preview-arrow" aria-hidden="true">↗</span></a>)}
+      </div>
+      <a class="text-link apt-preview-all" href={href}>{t.all} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="apt-preview-common"><span>{t.parking}</span><span>{t.pets}</span><span>{t.storage}</span></div>
+</section>
+<style>
+.apartment-preview{padding-block:42px 33px}
+.apt-preview-spread{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(28px,4vw,65px);align-items:center}
+.apt-preview-photos{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);grid-template-rows:clamp(220px,24vw,342px) auto;gap:12px;margin:0}
+.apt-preview-photos a{display:block;overflow:hidden;min-width:0}
+.apt-preview-photos img{height:100%;width:100%;object-fit:cover;transition:transform .35s ease}
+.apt-preview-main img{object-position:center 55%}
+.apt-preview-detail img{object-position:center 55%}
+.apt-preview-photos a:hover img{transform:scale(1.02)}
+.apt-preview-photos figcaption{grid-column:1/-1;font-size:.7rem;line-height:1.3;color:var(--muted)}
+.apartment-preview .apt-preview-copy h2{font-size:clamp(2rem,3.1vw,3.25rem);max-width:18ch;line-height:1.07;margin:0 0 11px;text-wrap:pretty}
+.apt-preview-copy h2 em{font-weight:400}
+.apartment-preview .apt-preview-copy p{font-size:.92rem;line-height:1.55;max-width:42ch;margin:0 0 18px}
+.apt-preview-options{border-top:1px solid var(--line)}
+.apt-preview-option{display:grid;grid-template-columns:minmax(90px,1fr) minmax(120px,1.15fr) 22px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.apt-preview-name{font-family:Georgia,serif;font-size:clamp(1.45rem,2vw,2rem);line-height:1.1;letter-spacing:-.03em}
+.apt-preview-facts{display:flex;flex-direction:column;gap:3px;font-size:.78rem}
+.apt-preview-facts small{color:var(--muted);font-size:.75rem}
+.apt-preview-arrow{font-size:1.2rem;justify-self:end;transition:transform .2s}
+.apt-preview-option:hover .apt-preview-arrow{transform:translate(2px,-2px)}
+.apt-preview-option:hover{border-bottom-color:#87963e}
+.apartment-preview .apt-preview-all{margin:15px 0 0;font-size:.8rem}
+.apt-preview-common{display:flex;justify-content:center;align-items:center;gap:0;border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+.apt-preview-common span{font-size:.76rem;font-weight:600;letter-spacing:.015em;text-align:center;padding:0 clamp(12px,4vw,48px)}
+.apt-preview-common span+span{border-left:1px solid var(--line)}
+@media(max-width:850px){.apartment-preview{padding-block:32px}.apt-preview-spread{grid-template-columns:1fr;gap:18px}.apt-preview-photos{grid-template-rows:clamp(210px,42vw,310px) auto;grid-template-columns:1.45fr 1fr}.apt-preview-copy{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}.apt-preview-copy h2{grid-column:1;grid-row:1}.apt-preview-copy p{grid-column:1;grid-row:2}.apt-preview-options{grid-column:2;grid-row:1/4}.apt-preview-all{grid-column:1;justify-self:start}}
+@media(max-width:560px){.apartment-preview{padding-block:27px}.apt-preview-spread{gap:16px}.apt-preview-photos{grid-template-rows:185px auto;gap:8px}.apt-preview-copy{display:block}.apartment-preview .apt-preview-copy h2{font-size:2rem;margin-bottom:8px}.apartment-preview .apt-preview-copy p{margin-bottom:13px;font-size:.85rem}.apt-preview-option{padding:10px 0}.apt-preview-common{margin-top:17px;padding-top:11px}.apt-preview-common span{padding:0 9px;font-size:.66rem}.apt-preview-photos figcaption{font-size:.64rem}}
+</style>

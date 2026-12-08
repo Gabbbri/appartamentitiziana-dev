@@ -448,10 +448,10 @@ button, input { font: inherit; }
 
 /* Casa Tiziana / 02 — chapters, not containers. */
 body:has(.home-hero){--home-max:1320px;--home-gutter:clamp(20px,5vw,76px);--home-serif:Georgia,'Times New Roman',serif}
-body:has(:is(.home-hero,.season-cover)) .site-header{height:72px;padding-inline:clamp(16px,3vw,48px);gap:14px;background:var(--paper)}
-body:has(:is(.home-hero,.season-cover)) .desktop-nav{gap:clamp(12px,1.4vw,25px);font-size:.82rem}
-body:has(:is(.home-hero,.season-cover)) .availability-quick{background:var(--forest);color:white;border-color:var(--forest)}
-body:has(:is(.home-hero,.season-cover)) .contact-quick{background:transparent;border-color:var(--line)}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .site-header{height:72px;padding-inline:clamp(16px,3vw,48px);gap:14px;background:var(--paper)}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .desktop-nav{gap:clamp(12px,1.4vw,25px);font-size:.82rem}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .availability-quick{background:var(--forest);color:white;border-color:var(--forest)}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .contact-quick{background:transparent;border-color:var(--line)}
 .home-hero{position:relative;isolation:isolate;min-height:clamp(510px,76svh,810px);display:flex;align-items:flex-end;overflow:hidden;background:var(--forest);color:white}
 .home-hero picture,.home-hero picture img,.home-hero::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .home-hero picture{z-index:-2}.home-hero picture img{object-position:center 55%}
@@ -492,9 +492,9 @@ body:has(.home-hero) main>.section:has(.section-head):not(:has(.cta-panel)) p{fo
 .cta-panel h2{font-size:clamp(2rem,3.1vw,3.25rem);max-width:20ch;line-height:1.08;letter-spacing:-.045em;margin-top:8px;font-weight:650}.cta-panel .kicker{color:var(--forest-2);font-size:.68rem}.cta-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center}.cta-actions p{width:100%;margin:0 0 5px;font-size:.96rem;color:var(--muted)}.cta-actions .pill-button{font-size:.82rem;min-height:44px;padding-inline:16px;font-weight:700}.cta-actions .pill-button.ghost{color:var(--forest)}
 body:has(.home-hero) main #contatto{max-width:var(--home-max);margin:auto;padding:0 var(--home-gutter) 42px}body:has(.home-hero) main #contatto .cta-panel h2{font-family:var(--home-serif);font-weight:400}
 body:has(.home-hero) .site-footer{padding:clamp(36px,4.5vw,64px) var(--home-gutter) 24px;gap:24px 60px}body:has(.home-hero) .site-footer h2{font-family:var(--home-serif);font-weight:400;font-size:clamp(2rem,3vw,3.5rem);line-height:1.05}
-@media (min-width:1121px) and (max-width:1380px){body:has(:is(.home-hero,.season-cover)) .desktop-nav{gap:12px;font-size:.75rem}body:has(:is(.home-hero,.season-cover)) .brand-copy small{display:none}body:has(:is(.home-hero,.season-cover)) .header-quick{padding-inline:10px;font-size:.7rem}}
+@media (min-width:1121px) and (max-width:1380px){body:has(:is(.home-hero,.season-cover,.apartments-page)) .desktop-nav{gap:12px;font-size:.75rem}body:has(:is(.home-hero,.season-cover,.apartments-page)) .brand-copy small{display:none}body:has(:is(.home-hero,.season-cover,.apartments-page)) .header-quick{padding-inline:10px;font-size:.7rem}}
 @media(max-width:850px){.home-house,.home-guide,.home-seasons .season-intro,.home-reviews .section-head{grid-template-columns:1fr;gap:22px}.home-house .house-copy h2,.home-guide h2{max-width:24ch}.home-house .photo-grid{aspect-ratio:1.6}.home-guide-photo img{aspect-ratio:1.9}.home-guide .home-guide-photo{order:2}.home-reviews .reviews-grid{grid-template-columns:1fr}.home-reviews .reviews-grid .review-card:nth-child(n){border-right:0;border-bottom:1px solid var(--line);padding:19px 0}.home-reviews .reviews-grid .review-card:last-child{border-bottom:0}.cta-panel{grid-template-columns:1fr}.home-hero .hero-caption{display:none}}
-@media(max-width:560px){body:has(:is(.home-hero,.season-cover)) .site-header{height:64px;gap:6px;padding-inline:12px}.home-hero{min-height:clamp(500px,78svh,660px)}.home-hero h1{font-size:clamp(3.1rem,12.5vw,4.3rem);max-width:11ch}.home-hero .hero-copy{padding:30px var(--home-gutter) 34px}.home-hero .hero-lede{font-size:.96rem}.home-hero picture img{object-position:58% center}.home-chapter{padding-block:38px}.home-chapter h2{font-size:2.4rem}.home-house .photo-grid{aspect-ratio:1.2;gap:5px}.home-house .feature-strip{grid-template-columns:1fr 1fr}.home-house .feature-strip div:nth-child(2){border-right:0}.home-house .feature-strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}.home-season-grid{grid-template-columns:1fr;gap:25px}.home-season:nth-child(2){margin-top:0}.home-season:nth-child(2) picture,.home-season picture{aspect-ratio:1.65}.home-guide .recommendations-labels{gap:0 10px}.home-guide .recommendation-label span{font-size:.76rem}body:has(.home-hero) main>.section:has(.section-head):not(:has(.cta-panel)) .section-head{grid-template-columns:1fr;gap:10px}.cta-actions .pill-button{flex-grow:1}.home-hero .kicker{font-size:.62rem}}
+@media(max-width:560px){body:has(:is(.home-hero,.season-cover,.apartments-page)) .site-header{height:64px;gap:6px;padding-inline:12px}.home-hero{min-height:clamp(500px,78svh,660px)}.home-hero h1{font-size:clamp(3.1rem,12.5vw,4.3rem);max-width:11ch}.home-hero .hero-copy{padding:30px var(--home-gutter) 34px}.home-hero .hero-lede{font-size:.96rem}.home-hero picture img{object-position:58% center}.home-chapter{padding-block:38px}.home-chapter h2{font-size:2.4rem}.home-house .photo-grid{aspect-ratio:1.2;gap:5px}.home-house .feature-strip{grid-template-columns:1fr 1fr}.home-house .feature-strip div:nth-child(2){border-right:0}.home-house .feature-strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}.home-season-grid{grid-template-columns:1fr;gap:25px}.home-season:nth-child(2){margin-top:0}.home-season:nth-child(2) picture,.home-season picture{aspect-ratio:1.65}.home-guide .recommendations-labels{gap:0 10px}.home-guide .recommendation-label span{font-size:.76rem}body:has(.home-hero) main>.section:has(.section-head):not(:has(.cta-panel)) .section-head{grid-template-columns:1fr;gap:10px}.cta-actions .pill-button{flex-grow:1}.home-hero .kicker{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.home-hero *, .home-chapter *{transition:none!important}}
 
 
@@ -549,7 +549,7 @@ body:has(.home-hero) main #contatto{padding-bottom:38px}
 
 
 /* Casa Tiziana / 04 — photographic cover, integrated masthead, lime accents. */
-body:has(:is(.home-hero,.season-cover)) .site-header.home-header{
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .site-header.home-header{
  position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;
  height:auto;gap:0 clamp(16px,3vw,48px);padding:0 clamp(24px,4vw,70px) 18px;
  color:white;background:transparent;backdrop-filter:none;border:0;box-shadow:none;
@@ -559,11 +559,11 @@ body:has(:is(.home-hero,.season-cover)) .site-header.home-header{
 .home-header .header-topline a+a{position:relative}
 .home-header .header-topline a+a::before{content:'';position:absolute;left:-12px;top:3px;bottom:3px;width:1px;background:currentColor;opacity:.38}
 .home-header .contact-email-short{display:none}
-body:has(:is(.home-hero,.season-cover)) .home-header .brand{gap:9px}
-body:has(:is(.home-hero,.season-cover)) .home-header .brand-mark{background:transparent;color:var(--lime);padding:4px;width:42px;height:42px;border-radius:0}
-body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy strong{font-size:.92rem;font-weight:650;letter-spacing:.01em}
-body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy small{color:inherit;opacity:.8;font-size:.65rem;display:block}
-body:has(:is(.home-hero,.season-cover)) .home-header .desktop-nav{gap:clamp(16px,2.4vw,38px);font-size:.83rem;font-weight:550;white-space:nowrap}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand{gap:9px}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-mark{background:transparent;color:var(--lime);padding:4px;width:42px;height:42px;border-radius:0}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy strong{font-size:.92rem;font-weight:650;letter-spacing:.01em}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy small{color:inherit;opacity:.8;font-size:.65rem;display:block}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .desktop-nav{gap:clamp(16px,2.4vw,38px);font-size:.83rem;font-weight:550;white-space:nowrap}
 .home-header .desktop-nav a::after{background:var(--lime);height:1px}
 .home-header .language a{opacity:.7;color:inherit;font-weight:600}
 .home-header .language a.active{opacity:1;border-bottom:1px solid var(--lime);padding-bottom:3px}
@@ -572,12 +572,12 @@ body:has(:is(.home-hero,.season-cover)) .home-header .desktop-nav{gap:clamp(16px
 .home-header .mobile-menu summary span{background:currentColor}
 .home-header .mobile-menu-panel{color:var(--ink);border-radius:3px}
 .home-header .mobile-menu-actions .mobile-availability{background:var(--lime);color:var(--ink)}
-body:has(:is(.home-hero,.season-cover)) .site-header.home-header.is-scrolled{
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .site-header.home-header.is-scrolled{
  background:rgba(251,250,246,.97);color:var(--ink);backdrop-filter:blur(12px);padding-block:12px;
  border-bottom:1px solid var(--line);grid-template-rows:auto;
 }
 .home-header.is-scrolled .header-topline{display:none}
-body:has(:is(.home-hero,.season-cover)) .home-header.is-scrolled .brand-mark{color:var(--ink)}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header.is-scrolled .brand-mark{color:var(--ink)}
 .home-header.is-scrolled .desktop-nav a::after,.home-header.is-scrolled .language a.active{border-color:#788943}
 .home-hero{min-height:clamp(540px,calc(100svh - 96px),900px);align-items:center;justify-content:center;background:#506070}
 .home-hero picture img{object-position:center 55%;filter:brightness(1.035) contrast(1.015) saturate(.94)}
@@ -602,19 +602,19 @@ body:has(.home-hero) .site-footer .footer-contact a,body:has(.stay-details) .sit
 body:has(.home-hero) .site-footer .footer-contact a:hover,body:has(.stay-details) .site-footer .footer-contact a:hover{text-decoration:underline;text-decoration-color:#788943}
 body:has(.home-hero) .site-footer .footer-bottom,body:has(.stay-details) .site-footer .footer-bottom{color:var(--muted);border-top-color:var(--line)}
 @media(max-width:1120px){
- body:has(:is(.home-hero,.season-cover)) .site-header.home-header{grid-template-columns:1fr auto;gap:0 12px;padding:0 22px 14px}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .site-header.home-header{grid-template-columns:1fr auto;gap:0 12px;padding:0 22px 14px}
  .home-header .header-topline{padding:10px 0 13px}
 }
 @media(max-width:620px){
- body:has(:is(.home-hero,.season-cover)) .site-header.home-header{padding:0 14px 12px;gap:0 7px}
- body:has(:is(.home-hero,.season-cover)) .site-header.home-header.is-scrolled{padding:10px 14px}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .site-header.home-header{padding:0 14px 12px;gap:0 7px}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .site-header.home-header.is-scrolled{padding:10px 14px}
  .home-header .header-topline{gap:19px;font-size:.65rem;padding:10px 0 13px}
  .home-header .header-topline a+a::before{left:-10px}
  .home-header .contact-email-full{display:none}
  .home-header .contact-email-short{display:inline}
- body:has(:is(.home-hero,.season-cover)) .home-header .brand-mark{width:33px;height:33px}
- body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy strong{font-size:.75rem}
- body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy small{display:none}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-mark{width:33px;height:33px}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy strong{font-size:.75rem}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy small{display:none}
  .home-header .header-actions{gap:9px}
  .home-hero{min-height:clamp(440px,calc(100svh - 155px),690px)}
  .home-hero picture img{object-position:58% 50%}
@@ -640,7 +640,7 @@ body:has(.home-hero) .home-opening .home-hero{
 .home-opening .home-hero .hero-copy{padding:110px 24px 24px}
 .home-opening .home-hero h1{font-size:clamp(4.5rem,7.6vw,8.5rem);text-shadow:0 2px 20px #0005}
 .home-opening .stay-bar{grid-row:2}
-body:has(:is(.home-hero,.season-cover)) .home-header .desktop-nav{font-size:clamp(.79rem,1.02vw,.99rem);font-weight:720;letter-spacing:.055em;text-transform:uppercase;gap:clamp(14px,1.8vw,30px)}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .desktop-nav{font-size:clamp(.79rem,1.02vw,.99rem);font-weight:720;letter-spacing:.055em;text-transform:uppercase;gap:clamp(14px,1.8vw,30px)}
 .home-header .header-topline{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(440px,100%);justify-self:center;gap:0;align-items:center;padding:13px 0 17px;font-size:.73rem;line-height:1.2;font-weight:720;letter-spacing:.13em;text-transform:uppercase;text-align:center}
 .home-header .header-topline>a,.home-header .header-enquiry>summary{display:block;color:inherit;padding:5px 8px;cursor:pointer}
 .home-header .header-topline>a{border-left:1px solid #ffffff55}
@@ -657,9 +657,9 @@ body:has(:is(.home-hero,.season-cover)) .home-header .desktop-nav{font-size:clam
 .home-header .header-enquiry-menu a:hover{color:var(--forest)}
 .home-header .mobile-menu-panel>a{text-transform:uppercase;letter-spacing:.06em;font-size:.79rem}
 @media(min-width:1121px) and (max-width:1280px){
- body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy small{display:none}
- body:has(:is(.home-hero,.season-cover)) .home-header .desktop-nav{font-size:.77rem;gap:15px}
- body:has(:is(.home-hero,.season-cover)) .site-header.home-header{padding-inline:24px;gap:0 18px}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy small{display:none}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .desktop-nav{font-size:.77rem;gap:15px}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .site-header.home-header{padding-inline:24px;gap:0 18px}
 }
 @media(max-width:620px){
  .home-header .header-topline{font-size:.66rem;padding:10px 0 12px;width:min(330px,100%);gap:0;letter-spacing:.09em}
@@ -679,29 +679,29 @@ body:has(:is(.home-hero,.season-cover)) .home-header .desktop-nav{font-size:clam
 .home-opening .stay-bar{box-shadow:0 -4px 18px rgba(20,29,25,.07),0 5px 16px rgba(20,29,25,.08)}
 .home-opening .home-hero picture img{object-position:center 50%}
 .home-opening .home-hero::before{background:linear-gradient(180deg,rgba(8,19,30,.43),rgba(8,19,30,.025) 27%,transparent 73%,rgba(8,19,30,.07)),radial-gradient(ellipse at 50% 49%,rgba(8,20,30,.18),transparent 58%)}
-body:has(:is(.home-hero,.season-cover)) .home-header .brand{gap:11px;min-width:0}
-body:has(:is(.home-hero,.season-cover)) .home-header .brand-mark{width:53px;height:53px;padding:2px;filter:drop-shadow(0 1px 5px rgba(0,0,0,.24))}
-body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy strong{font-size:clamp(1rem,1.3vw,1.3rem);font-weight:780;letter-spacing:-.025em;line-height:1.15}
-body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy small{font-size:.72rem;opacity:.95}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand{gap:11px;min-width:0}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-mark{width:53px;height:53px;padding:2px;filter:drop-shadow(0 1px 5px rgba(0,0,0,.24))}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy strong{font-size:clamp(1rem,1.3vw,1.3rem);font-weight:780;letter-spacing:-.025em;line-height:1.15}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy small{font-size:.72rem;opacity:.95}
 .home-header:not(.is-scrolled) .brand-copy{text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .home-opening .home-hero .hero-signature{font-size:.82rem;font-weight:650;letter-spacing:.18em}
 .home-header.is-scrolled .brand-mark{filter:none}
 @media(min-width:1121px) and (max-width:1280px){
- body:has(:is(.home-hero,.season-cover)) .home-header .brand-mark{width:44px;height:44px}
- body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy strong{font-size:1.02rem}
- body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy small{display:none}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-mark{width:44px;height:44px}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy strong{font-size:1.02rem}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy small{display:none}
 }
 @media(max-width:620px){
- body:has(:is(.home-hero,.season-cover)) .home-header .brand{gap:7px}
- body:has(:is(.home-hero,.season-cover)) .home-header .brand-mark{width:40px;height:40px}
- body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy strong{font-size:.88rem;max-width:17ch}
- body:has(:is(.home-hero,.season-cover)) .home-header .brand-copy small{display:none}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand{gap:7px}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-mark{width:40px;height:40px}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy strong{font-size:.88rem;max-width:17ch}
+ body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header .brand-copy small{display:none}
  .home-opening .home-hero .hero-signature{font-size:.68rem}
 }
 
 
 /* 07 — localized contrast, destination marks and compact travel strip. */
-body:has(:is(.home-hero,.season-cover)) .home-header:not(.is-scrolled) .brand{position:relative;isolation:isolate;width:max-content;max-width:100%}
+body:has(:is(.home-hero,.season-cover,.apartments-page)) .home-header:not(.is-scrolled) .brand{position:relative;isolation:isolate;width:max-content;max-width:100%}
 .home-header:not(.is-scrolled) .brand::before{content:'';position:absolute;inset:-5px -9px;z-index:-1;background:rgba(13,23,24,.14);box-shadow:0 0 15px 7px rgba(13,23,24,.10);border-radius:3px;pointer-events:none}
 .home-opening .home-hero::before{background:linear-gradient(180deg,rgba(8,19,30,.43),rgba(8,19,30,.025) 27%,transparent 73%,rgba(8,19,30,.07))}
 .hero-title-lockup{display:inline-block;position:relative;isolation:isolate;max-width:100%}
