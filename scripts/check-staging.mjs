@@ -116,7 +116,8 @@ try{
     assert.equal(await journal.locator('.journal-events').getAttribute('href'),eventUrl);
     assert.equal(await journal.locator('.journal-route > a').getAttribute('href'),'/appartamentitiziana-dev/'+path+'#esperienze');
     assert.equal(await journal.locator('.journal-resources a[href="'+eventUrl+'"]').count(),0);
-    assert.ok(await journal.locator('.journal-resources a').count()>4);
+    assert.equal(await journal.locator('.journal-resources a').count(),summer?7:4);
+    assert.equal(await journal.locator('.journal-resources a[href*="val-di-sole-guest-card"]').count(),summer?1:0);
     if(screenshots&&lang==='it')await journal.locator('.journal-practical').screenshot({path:screenshots+'/'+(summer?'summer':'winter')+'-practical.png'});
     assert.equal(await journal.locator('.journal-photo-button').count(),summer?9:3);
     assert.equal(await journal.locator('.journal-placeholder').count(),summer?1:2);
