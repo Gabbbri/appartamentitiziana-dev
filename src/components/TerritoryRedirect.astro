@@ -1,0 +1,35 @@
+---
+const {lang='it'}=Astro.props;
+const routes={
+ it:{home:'/#esperienze',summer:'/estate-val-di-sole/',winter:'/inverno-val-di-sole/',label:'Scopri la Val di Sole'},
+ en:{home:'/en/#esperienze',summer:'/en/summer-val-di-sole/',winter:'/en/winter-val-di-sole/',label:'Discover Val di Sole'},
+ de:{home:'/de/#esperienze',summer:'/de/sommer-val-di-sole/',winter:'/de/winter-val-di-sole/',label:'Val di Sole entdecken'}
+}[lang];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,follow" />
+<title>{routes.label} | Appartamenti Tiziana</title>
+<link rel="canonical" href={new URL(routes.home.split('#')[0],Astro.site)} />
+<noscript><meta http-equiv="refresh" content={'0;url='+routes.home} /></noscript>
+</head>
+<body>
+<a id="territory-home" href={routes.home}>{routes.label}</a>
+<a id="territory-summer" href={routes.summer+'#attivita'}>Estate · Summer · Sommer</a>
+<a id="territory-winter" href={routes.winter}>Inverno · Winter</a>
+<script is:inline>
+(function(){
+ const hash=location.hash.toLowerCase();
+ const winter=['#winter','#inverno'];
+ const summer=['#escursioni','#hiking','#wandern','#bike','#rafting','#ferrate','#via-ferrata','#klettersteige','#sapori','#food','#genuss'];
+ const id=winter.includes(hash)?'territory-winter':summer.includes(hash)?'territory-summer':'territory-home';
+ const destination=new URL(document.getElementById(id).href);
+ destination.search=location.search;
+ location.replace(destination.href);
+})();
+</script>
+</body>
+</html>

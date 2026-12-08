@@ -12,14 +12,14 @@ const menuRoutes = lang === 'it'
   ? [
       ['/', labels.home],
       ['/appartamenti/casa-tiziana/', labels.apartments],
-      ['/cosa-fare/', labels.live],
+      ['/#esperienze', 'Val di Sole'],
       ['/guida-ospiti/', labels.guide],
       ['/novita/', labels.news],
     ]
   : [
       [`${base}/`, labels.home],
       [`${base}/casa-tiziana/`, labels.apartments],
-      [`${base}/val-di-sole/`, labels.live],
+      [`${base}/#esperienze`, 'Val di Sole'],
       [lang === 'de' ? '/de/gaesteguide/' : '/en/guest-guide/', labels.guide],
       [lang === 'de' ? '/de/neuigkeiten/' : '/en/news/', labels.news],
     ];
@@ -58,7 +58,7 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
   <nav class="desktop-nav" aria-label={lang === 'de' ? 'Hauptnavigation' : lang === 'en' ? 'Main navigation' : 'Navigazione principale'}>
     {homeHero ? <>
       <a href={homePage ? "#casa" : `${base}/#casa`}>{homeLabels.apartments}</a>
-      <a href={menuRoutes[2][0]}>{homeLabels.live}</a>
+      <a href={homePage ? (homeHero ? "#esperienze" : menuRoutes[2][0]) : menuRoutes[2][0]}>{homeLabels.live}</a>
       <a href={menuRoutes[3][0]}>{homeLabels.guide}</a>
       <a href={menuRoutes[4][0]}>{homeLabels.news}</a>
       <a href={contactHref}>{homeLabels.contact}</a>
@@ -87,7 +87,7 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
       <div class="mobile-menu-panel">
         {homeHero ? <>
           <a href={homePage ? "#casa" : `${base}/#casa`}>{homeLabels.apartments}</a>
-          <a href={menuRoutes[2][0]}>{homeLabels.live}</a>
+          <a href={homePage ? (homeHero ? "#esperienze" : menuRoutes[2][0]) : menuRoutes[2][0]}>{homeLabels.live}</a>
           <a href={menuRoutes[3][0]}>{homeLabels.guide}</a>
           <a href={menuRoutes[4][0]}>{homeLabels.news}</a>
         </> : menuRoutes.map(([href,label]) => <a href={href}>{label}</a>)}

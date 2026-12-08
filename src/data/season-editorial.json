@@ -25,12 +25,20 @@
           "https://www.visitvaldisole.it/it/trekking"
         ],
         [
+          "Arrampicata e vie ferrate",
+          "https://www.visitvaldisole.it/it/attivita-outdoor"
+        ],
+        [
           "Bici e MTB",
           "https://www.visitvaldisole.it/it/bike"
         ],
         [
           "Rafting sul Noce",
           "https://www.visitvaldisole.it/it/rafting"
+        ],
+        [
+          "Malghe e sapori locali",
+          "https://www.visitvaldisole.it/it/gusto"
         ],
         [
           "Val di Sole Guest Card",
@@ -69,8 +77,12 @@
           "https://www.visitvaldisole.it/it/ciaspole-e-passeggiate-nella-neve"
         ],
         [
-          "Eventi",
-          "https://www.visitvaldisole.it/it/eventi"
+          "Malghe e sapori locali",
+          "https://www.visitvaldisole.it/it/gusto"
+        ],
+        [
+          "Val di Sole Guest Card",
+          "https://www.visitvaldisole.it/it/val-di-sole-guest-card"
         ]
       ],
       "other": "Estate",
@@ -88,8 +100,11 @@
       "enlarge": "Ingrandisci fotografia",
       "discover": "Scopri",
       "back": "Val di Sole",
-      "backHref": "/cosa-fare/",
-      "placeholder": "Fotografia provvisoria"
+      "backHref": "/#esperienze",
+      "placeholder": "Fotografia provvisoria",
+      "events": "Eventi in programma",
+      "eventText": "Concerti, feste, mercatini e appuntamenti in valle.",
+      "eventUrl": "https://www.visitvaldisole.it/it/eventi"
     }
   },
   "en": {
@@ -118,12 +133,20 @@
           "https://www.visitvaldisole.it/en/trekking"
         ],
         [
+          "Climbing and via ferratas",
+          "https://www.visitvaldisole.it/en/other-activieties"
+        ],
+        [
           "Cycling and MTB",
           "https://www.visitvaldisole.it/en/biking"
         ],
         [
           "Rafting on the Noce",
           "https://www.visitvaldisole.it/en/rafting"
+        ],
+        [
+          "Alpine huts and local flavours",
+          "https://www.visitvaldisole.it/en/taste"
         ],
         [
           "Val di Sole Guest Card",
@@ -162,8 +185,12 @@
           "https://www.visitvaldisole.it/en/snowshoeing-and-walks"
         ],
         [
-          "Events",
-          "https://www.visitvaldisole.it/en/events"
+          "Alpine huts and local flavours",
+          "https://www.visitvaldisole.it/en/taste"
+        ],
+        [
+          "Val di Sole Guest Card",
+          "https://www.visitvaldisole.it/en/val-di-sole-guest-card"
         ]
       ],
       "other": "Summer",
@@ -181,8 +208,11 @@
       "enlarge": "Enlarge photograph",
       "discover": "Discover",
       "back": "Val di Sole",
-      "backHref": "/en/val-di-sole/",
-      "placeholder": "Temporary photograph"
+      "backHref": "/en/#esperienze",
+      "placeholder": "Temporary photograph",
+      "events": "What’s on",
+      "eventText": "Concerts, festivals, markets and events in the valley.",
+      "eventUrl": "https://www.visitvaldisole.it/en/events"
     }
   },
   "de": {
@@ -211,12 +241,20 @@
           "https://www.visitvaldisole.it/de/trekking"
         ],
         [
+          "Klettern und Klettersteige",
+          "https://www.visitvaldisole.it/de/andere-aktivitaten"
+        ],
+        [
           "Radfahren und MTB",
           "https://www.visitvaldisole.it/de/radfahren-und-mountainbiken"
         ],
         [
           "Rafting auf dem Noce",
           "https://www.visitvaldisole.it/de/rafting"
+        ],
+        [
+          "Almen und regionale Küche",
+          "https://www.visitvaldisole.it/de/genuss"
         ],
         [
           "Val di Sole Guest Card",
@@ -255,8 +293,12 @@
           "https://www.visitvaldisole.it/de/schneeschuhwanderungen"
         ],
         [
-          "Veranstaltungen",
-          "https://www.visitvaldisole.it/de/events"
+          "Almen und regionale Küche",
+          "https://www.visitvaldisole.it/de/genuss"
+        ],
+        [
+          "Val di Sole Guest Card",
+          "https://www.visitvaldisole.it/de/val-di-sole-guest-card"
         ]
       ],
       "other": "Sommer",
@@ -274,8 +316,11 @@
       "enlarge": "Foto vergrößern",
       "discover": "Entdecken",
       "back": "Val di Sole",
-      "backHref": "/de/val-di-sole/",
-      "placeholder": "Vorläufiges Foto"
+      "backHref": "/de/#esperienze",
+      "placeholder": "Vorläufiges Foto",
+      "events": "Veranstaltungskalender",
+      "eventText": "Konzerte, Feste, Märkte und Veranstaltungen im Tal.",
+      "eventUrl": "https://www.visitvaldisole.it/de/veranstaltungen"
     }
   }
 }

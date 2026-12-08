@@ -782,3 +782,8 @@ body:has(.home-hero) .seasons-editorial .home-season:hover .season-arrow{transfo
  .seasons-editorial .home-season:nth-child(n) picture{aspect-ratio:1.45;max-height:190px}
  .seasons-editorial .home-season h3{font-size:1.4rem}
 }
+
+/* 20 — direct territory navigation, without a redundant hub page. */
+#esperienze{scroll-margin-top:95px}
+.seasons-editorial .season-events-link{white-space:nowrap}
+@media(max-width:560px){#esperienze{scroll-margin-top:80px}}
