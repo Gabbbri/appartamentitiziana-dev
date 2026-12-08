@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ApartmentPreview from '../../components/ApartmentPreview.astro';
 import AvailabilityRequest from '../../components/AvailabilityRequest.astro';
 import GuestReviews from '../../components/GuestReviews.astro';
+import GuidePreview from '../../components/GuidePreview.astro';
 
 const title = 'Appartamenti Tiziana | Ferienwohnung in Dimaro, Val di Sole';
 const description = "Ferienwohnungen im Val di Sole, Trentino. Tiziana und Marco, Privatparkplatz, Haustiere willkommen und direkter Kontakt.";
@@ -40,33 +41,7 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
     </div>
   </section></div>
 
-  <section class="home-chapter home-guide" id="consigli">
-    <figure class="home-guide-photo"><img src="/photos/Carciato/webp/Paese-760.webp" alt="Carciato, Dimaro Folgarida" loading="lazy" width="760" height="665" /><figcaption>Carciato · Dimaro</figcaption></figure>
-    <div class="guide-copy">
-      
-      <h2>Unser Gästeguide</h2>
-    
-        <p>Verbringe nicht Stunden damit, zwischen Karten, Blogs und unzähligen offenen Tabs zu suchen. Wir haben Aktivitäten, Wanderungen, Seen, Restaurants und Orte gesammelt, die wir kennen und unseren Gästen empfehlen. Entdecke unsere Auswahl und plane deine Tage von dort aus.</p>
-        <a class="text-link" href="/de/gaesteguide/">Unsere Empfehlungen entdecken →</a>
-      <div class="recommendations-labels" aria-label="Was du in unserem Guide findest">
-        <div class="recommendation-label">
-          <img src="/icons/guide/adventure.svg" alt="" width="24" height="24" aria-hidden="true" />
-          <span>Orte, die wir wirklich empfehlen</span>
-        </div>
-        <div class="recommendation-label">
-          <img src="/icons/guide/ski-snowboard.svg" alt="" width="24" height="24" aria-hidden="true" />
-          <span>Aktivitäten für jede Jahreszeit</span>
-        </div>
-        <div class="recommendation-label">
-          <img src="/icons/guide/rain.svg" alt="" width="24" height="24" aria-hidden="true" />
-          <span>Ideen für Regentage</span>
-        </div>
-        <div class="recommendation-label">
-          <img src="/icons/guide/typical-food.svg" alt="" width="24" height="24" aria-hidden="true" />
-          <span>Genuss, den du nicht verpassen solltest</span>
-        </div>
-      </div></div>
-  </section>
+  <GuidePreview lang="de" />
 
   <GuestReviews lang="de" />
 

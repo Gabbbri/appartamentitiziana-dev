@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ApartmentPreview from '../components/ApartmentPreview.astro';
 import AvailabilityRequest from '../components/AvailabilityRequest.astro';
 import GuestReviews from '../components/GuestReviews.astro';
+import GuidePreview from '../components/GuidePreview.astro';
 
 const title = 'Appartamenti Tiziana | Casa vacanze a Dimaro, Val di Sole';
 const description = "Appartamenti vacanze in Val di Sole, Trentino. Tiziana e Marco, parcheggio privato, animali benvenuti e contatto diretto.";
@@ -40,33 +41,7 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
     </div>
   </section></div>
 
-  <section class="home-chapter home-guide" id="consigli">
-    <figure class="home-guide-photo"><img src="/photos/Carciato/webp/Paese-760.webp" alt="Carciato, Dimaro Folgarida" loading="lazy" width="760" height="665" /><figcaption>Carciato · Dimaro</figcaption></figure>
-    <div class="guide-copy">
-      
-      <h2>La nostra guida</h2>
-    
-        <p>Escursioni, attività e indirizzi che conosciamo e consigliamo personalmente ai nostri ospiti.</p>
-        <a class="text-link" href="/guida-ospiti/">Esplora la guida →</a>
-      <div class="recommendations-labels" aria-label="Cosa trovi nella nostra guida">
-        <div class="recommendation-label">
-          <img src="/icons/guide/adventure.svg" alt="" width="24" height="24" aria-hidden="true" />
-          <span>Posti che consigliamo davvero</span>
-        </div>
-        <div class="recommendation-label">
-          <img src="/icons/guide/ski-snowboard.svg" alt="" width="24" height="24" aria-hidden="true" />
-          <span>Attività per ogni stagione</span>
-        </div>
-        <div class="recommendation-label">
-          <img src="/icons/guide/rain.svg" alt="" width="24" height="24" aria-hidden="true" />
-          <span>Idee per il brutto tempo</span>
-        </div>
-        <div class="recommendation-label">
-          <img src="/icons/guide/typical-food.svg" alt="" width="24" height="24" aria-hidden="true" />
-          <span>Sapori da non perdere</span>
-        </div>
-      </div></div>
-  </section>
+  <GuidePreview lang="it" />
 
   <GuestReviews lang="it" />
 

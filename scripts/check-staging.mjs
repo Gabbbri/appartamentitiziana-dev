@@ -58,6 +58,10 @@ try{
   assert.equal(await page.locator('.stay-bar').count(),1);
   assert.equal(await page.locator('.seasons-editorial .home-season').count(),2);
   assert.equal(await page.locator('.home-header a[href$="/novita/"],.home-header a[href$="/news/"],.home-header a[href$="/neuigkeiten/"]').count(),0);
+  assert.equal(await page.locator('.guide-preview-topic').count(),4);
+  assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<320),'Compact guide preview');
+  assert.equal(await page.locator('.guide-preview-link').getAttribute('href'),'/appartamentitiziana-dev/'+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]));
+  if(screenshots&&lang==='it')await page.locator('.guide-preview').screenshot({path:screenshots+'/guide-preview-desktop.png'});
   const guidePage=await browser.newPage({viewport:{width:1440,height:900}});
   await guidePage.goto(base+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]),{waitUntil:'networkidle'});
   const total=await guidePage.locator('[data-guide-card]').count();
@@ -75,7 +79,8 @@ try{
   if(screenshots&&lang==='it')await guidePage.screenshot({path:screenshots+'/guide-mobile.png'});
   await guidePage.goto(base+({it:'contatti/',en:'en/contacts/',de:'de/contacts/'}[lang]),{waitUntil:'networkidle'});
   assert.equal(await guidePage.locator('.contact-method').count(),3);
-  assert.equal(await guidePage.locator('.contact-locations a').count(),2);
+  assert.equal(await guidePage.locator('.contact-locations').count(),0);
+  assert.equal(await guidePage.locator('.contact-book').count(),1);
   assert.equal(await guidePage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
   if(screenshots&&lang==='it')await guidePage.screenshot({path:screenshots+'/contacts-mobile.png',fullPage:true});
   await guidePage.setViewportSize({width:1440,height:900});
