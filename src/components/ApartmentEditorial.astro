@@ -137,7 +137,7 @@ body:has(.apartments-page) .home-header .language a.active{border-bottom-color:#
 <script>
 document.querySelectorAll('[data-apartments-page]').forEach(root=>{
  const photos=JSON.parse(root.dataset.photos),dialog=root.querySelector('[data-apt-lightbox]'),img=dialog.querySelector('img');let index=0,opener;
- const show=i=>{index=(i+photos.length)%photos.length;img.src=photos[index].src;img.alt=photos[index].alt;dialog.querySelector('[data-apt-caption]').textContent=img.alt;dialog.querySelector('[data-apt-counter]').textContent=(index+1)+' / '+photos.length};
+ const show=i=>{index=(i+photos.length)%photos.length;img.src=new URL(photos[index].src.split('/').pop(),root.querySelector('.apt-photo img').src).href;img.alt=photos[index].alt;dialog.querySelector('[data-apt-caption]').textContent=img.alt;dialog.querySelector('[data-apt-counter]').textContent=(index+1)+' / '+photos.length};
  root.querySelectorAll('[data-apt-photo]').forEach(b=>b.addEventListener('click',()=>{opener=b;show(Number(b.dataset.aptPhoto));dialog.showModal()}));
  dialog.querySelector('[data-apt-prev]').addEventListener('click',()=>show(index-1));dialog.querySelector('[data-apt-next]').addEventListener('click',()=>show(index+1));dialog.querySelector('[data-apt-close]').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}else if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}});

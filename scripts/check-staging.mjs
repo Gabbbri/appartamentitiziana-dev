@@ -32,6 +32,7 @@ try{
   assert.ok(await aptPage.locator('[data-apt-lightbox]').isVisible());
   await aptPage.locator('[data-apt-next]').click();
   assert.equal(await aptPage.locator('[data-apt-counter]').textContent(),'2 / 15');
+  assert.ok(await aptPage.locator('[data-apt-lightbox] img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}),'Full-size apartment gallery photo must load');
   await aptPage.keyboard.press('Escape');
   assert.equal(await aptPage.locator('[data-apt-lightbox]').isVisible(),false);
   await aptPage.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
