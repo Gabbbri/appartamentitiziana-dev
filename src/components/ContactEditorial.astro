@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {site,whatsappUrl} from '../data/site.js';
+const {lang='it'}=Astro.props;
+const alternatePaths={it:'/contatti/',en:'/en/contacts/',de:'/de/contacts/'};
+const t={
+it:{title:'Contatti',intro:'Per informazioni e disponibilità, scrivici o chiamaci direttamente.',phone:'Telefono',email:'Email',where:'Come arrivare',map:'Indicazioni stradali',book:'Richiedi disponibilità',message:'Buongiorno, vorrei informazioni sugli appartamenti.',marco:'Arnago · Malé',tiziana:'Carciato · Dimaro Folgarida'},
+en:{title:'Contact',intro:'For information and availability, write to us or call us directly.',phone:'Phone',email:'Email',where:'Getting here',map:'Directions',book:'Ask for availability',message:'Hello, I would like information about your apartments.',marco:'Arnago · Malé',tiziana:'Carciato · Dimaro Folgarida'},
+de:{title:'Kontakt',intro:'Für Informationen und Verfügbarkeit schreib uns oder ruf uns direkt an.',phone:'Telefon',email:'E-Mail',where:'Anreise',map:'Wegbeschreibung',book:'Verfügbarkeit anfragen',message:'Guten Tag, ich möchte Informationen zu Ihren Ferienwohnungen.',marco:'Arnago · Malé',tiziana:'Carciato · Dimaro Folgarida'}
+}[lang];
+const booking=lang==='it'?'/disponibilita/':'/'+lang+'/availability/';
+---
+<BaseLayout {lang} title={t.title+' | Appartamenti Tiziana'} description={t.intro} {alternatePaths} canonicalPath={alternatePaths[lang]} seasonHero>
+<div class="contact-editorial">
+<header class="contact-intro"><h1>{t.title}</h1><p>{t.intro}</p></header>
+<div class="contact-spread">
+<div class="contact-methods">
+<a class="contact-method contact-whatsapp" href={whatsappUrl(t.message)}><span><strong>WhatsApp</strong><small>{site.phoneDisplay}</small></span><span aria-hidden="true">↗</span></a>
+<a class="contact-method" href={'tel:'+site.phoneHref}><span><strong>{t.phone}</strong><small>{site.phoneDisplay}</small></span><span aria-hidden="true">↗</span></a>
+<a class="contact-method" href={'mailto:'+site.email}><span><strong>{t.email}</strong><small>{site.email}</small></span><span aria-hidden="true">↗</span></a>
+<a class="contact-book" href={booking}>{t.book}<span aria-hidden="true">↗</span></a>
+</div>
+<figure class="contact-photo"><img src="/photos/Carciato/webp/Paese-1520.webp" alt="Carciato · Val di Sole" width="1520" height="1330"/><figcaption>Carciato · Val di Sole</figcaption></figure>
+</div>
+<section class="contact-locations"><h2>{t.where}</h2><div><h3>Tiziana</h3><p>{site.addressShort}</p><a href={site.maps} target="_blank" rel="noopener noreferrer">{t.map} ↗</a></div><div><h3>Marco</h3><p>{t.marco}</p><a href="https://www.google.com/maps/search/?api=1&query=Arnago%2C+Mal%C3%A9%2C+Trentino" target="_blank" rel="noopener noreferrer">{t.map} ↗</a></div></section>
+</div>
+</BaseLayout>
+<style>
+.contact-editorial{max-width:1760px;margin:auto;padding:130px clamp(20px,4.2vw,72px) 40px;color:var(--ink)}
+.contact-intro{padding:26px 0 28px;border-bottom:1px solid var(--line)}
+.contact-editorial h1,.contact-editorial h2,.contact-editorial h3{font:400 2rem/1.08 Georgia,serif;letter-spacing:-.04em;margin:0}
+.contact-editorial h1{font-size:clamp(2.7rem,5vw,4.75rem)}
+.contact-intro p{font-size:.96rem;color:var(--muted);margin:12px 0 0}
+.contact-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(30px,5vw,80px);align-items:center;padding:30px 0}
+.contact-method{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}
+.contact-method>span:first-child{min-width:0;display:flex;flex-direction:column;gap:5px}
+.contact-method strong{font:400 1.6rem/1.1 Georgia,serif}
+.contact-method small{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.contact-method>span:last-child{font-size:1.25rem}
+.contact-method:hover{border-color:#87963e}
+.contact-whatsapp{border-top:2px solid #a5ba4a}
+.contact-book{display:inline-flex;align-items:center;gap:24px;justify-content:space-between;background:var(--lime);padding:12px 17px;font-size:.8rem;font-weight:700;margin-top:20px}
+.contact-book:hover{background:var(--ink);color:var(--lime)}
+.contact-photo{margin:0}
+.contact-photo img{width:100%;height:clamp(220px,26vw,350px);object-fit:cover;object-position:center}
+.contact-photo figcaption{font-size:.7rem;color:var(--muted);margin-top:7px}
+.contact-locations{border-top:1px solid var(--line);padding-top:25px;display:grid;grid-template-columns:.75fr 1fr 1fr;gap:24px}
+.contact-locations h2{font-size:2rem}.contact-locations h3{font-size:1.5rem}
+.contact-locations p{font-size:.84rem;color:var(--muted);margin:8px 0}
+.contact-locations a{font-size:.77rem;border-bottom:1px solid #87963e;padding-bottom:3px}
+@media(max-width:760px){.contact-editorial{padding-top:110px}.contact-intro{padding:14px 0 20px}.contact-spread{grid-template-columns:1fr;gap:22px;padding:22px 0}.contact-photo img{height:220px}.contact-locations{grid-template-columns:1fr 1fr;gap:16px}.contact-locations h2{grid-column:1/-1}.contact-method strong{font-size:1.45rem}}
+</style>

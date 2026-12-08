@@ -79,10 +79,6 @@
         [
           "Malghe e sapori locali",
           "https://www.visitvaldisole.it/it/gusto"
-        ],
-        [
-          "Val di Sole Guest Card",
-          "https://www.visitvaldisole.it/it/val-di-sole-guest-card"
         ]
       ],
       "other": "Estate",
@@ -91,7 +87,7 @@
     },
     "common": {
       "guideTitle": "Prima di partire",
-      "guide": "I nostri consigli",
+      "guide": "La nostra guida",
       "guideHref": "/guida-ospiti/",
       "book": "Richiedi disponibilità",
       "bookHref": "/disponibilita/",
@@ -187,10 +183,6 @@
         [
           "Alpine huts and local flavours",
           "https://www.visitvaldisole.it/en/taste"
-        ],
-        [
-          "Val di Sole Guest Card",
-          "https://www.visitvaldisole.it/en/val-di-sole-guest-card"
         ]
       ],
       "other": "Summer",
@@ -199,7 +191,7 @@
     },
     "common": {
       "guideTitle": "Before you go",
-      "guide": "Our recommendations",
+      "guide": "Our local guide",
       "guideHref": "/en/guest-guide/",
       "book": "Ask for availability",
       "bookHref": "/en/availability/",
@@ -295,10 +287,6 @@
         [
           "Almen und regionale Küche",
           "https://www.visitvaldisole.it/de/genuss"
-        ],
-        [
-          "Val di Sole Guest Card",
-          "https://www.visitvaldisole.it/de/val-di-sole-guest-card"
         ]
       ],
       "other": "Sommer",
@@ -307,7 +295,7 @@
     },
     "common": {
       "guideTitle": "Vor der Abreise",
-      "guide": "Unsere Tipps",
+      "guide": "Unser Gästeguide",
       "guideHref": "/de/gaesteguide/",
       "book": "Verfügbarkeit anfragen",
       "bookHref": "/de/availability/",

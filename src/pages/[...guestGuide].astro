@@ -27,7 +27,7 @@ const routeByLang = {
 const copyByLang = {
   it: {
     eyebrow: 'La guida di Appartamenti Tiziana',
-    title: "Trova l'idea giusta per la tua giornata",
+    title: 'La nostra guida',
     intro: 'A corto di idee? Abbiamo raccolto i posti e le attività che consigliamo per vivere al meglio le tue giornate in Val di Sole.',
     seasonTitle: 'Stagione',
     summer: 'Estate',
@@ -63,7 +63,7 @@ const copyByLang = {
   },
   en: {
     eyebrow: 'The Appartamenti Tiziana guide',
-    title: 'Find the right idea for your day',
+    title: 'Our local guide',
     intro: 'Short on ideas? We collected the places and activities we recommend for making the most of your days in Val di Sole.',
     seasonTitle: 'Season',
     summer: 'Summer',
@@ -99,7 +99,7 @@ const copyByLang = {
   },
   de: {
     eyebrow: 'Der Guide von Appartamenti Tiziana',
-    title: 'Finde die passende Idee für deinen Tag',
+    title: 'Unser Gästeguide',
     intro: 'Keine Idee, was du unternehmen möchtest? Wir haben die Orte und Aktivitäten gesammelt, die wir für deine Tage im Val di Sole empfehlen.',
     seasonTitle: 'Jahreszeit',
     summer: 'Sommer',
@@ -137,7 +137,7 @@ const copyByLang = {
 
 const copy = copyByLang[lang];
 const canonicalPath = routeByLang[lang];
-const valDiSoleHref = lang === 'it' ? '/cosa-fare/' : `/${lang}/val-di-sole/`;
+const valDiSoleHref = lang === 'it' ? '/#esperienze' : `/${lang}/#esperienze`;
 
 const filterOrder = [
   'easy_hikes',
@@ -199,6 +199,7 @@ const iconByTag = {
   description={copy.descriptionMeta}
   {alternatePaths}
   canonicalPath={canonicalPath}
+  seasonHero
 >
   <section
     class="guest-guide"
@@ -206,7 +207,6 @@ const iconByTag = {
     data-results-label={copy.results}
   >
     <header class="page-hero guest-guide-hero">
-      <span class="kicker">{copy.eyebrow}</span>
       <h1 class="page-title">{copy.title}</h1>
       <p class="page-lede">{copy.intro}</p>
     </header>
@@ -216,8 +216,7 @@ const iconByTag = {
     <section class="section guide-events-section">
       <div class="guide-events-note">
         <div class="guide-events-copy">
-          <span class="kicker">{eventsCopy.kicker}</span>
-          <p><strong>{eventsCopy.lead}</strong> {eventsCopy.text}</p>
+          <p><strong>{eventsCopy.lead}</strong></p>
         </div>
         <a
           class="guide-events-link"
@@ -314,18 +313,7 @@ const iconByTag = {
       </div>
     </section>
 
-    <section class="section guide-back-section">
-      <div class="guide-back-panel">
-        <div>
-          <span class="kicker">{copy.backKicker}</span>
-          <h2>{copy.backTitle}</h2>
-        </div>
-        <div>
-          <p>{copy.backText}</p>
-          <a class="pill-button dark" href={valDiSoleHref}>{copy.backLink}</a>
-        </div>
-      </div>
-    </section>
+    <section class="section guide-back-section"><a href={valDiSoleHref}>{copy.backTitle}<span aria-hidden="true">↗</span></a></section>
   </section>
 
   <script>
@@ -459,459 +447,57 @@ const iconByTag = {
   </script>
 
   <style>
-    .guest-guide-hero {
-      padding-bottom: 56px;
-      background: transparent;
-    }
-
-    .guide-events-section {
-      padding-top: 0;
-      padding-bottom: 26px;
-      background: white;
-    }
-
-    .guide-events-note {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 28px;
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 20px 22px;
-      border: 1.5px solid rgba(92, 151, 119, .46);
-      border-radius: 18px;
-      background: #fbfcf8;
-      transition: transform .18s ease, background .18s ease, border-color .18s ease;
-    }
-
-    .guide-events-note:hover {
-      transform: translateY(-2px);
-      background: #f2f6eb;
-      border-color: rgba(92, 151, 119, .72);
-    }
-
-    .guide-events-copy {
-      min-width: 0;
-    }
-
-    .guide-events-copy .kicker {
-      display: block;
-      margin-bottom: 7px;
-    }
-
-    .guide-events-copy p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .guide-events-copy strong {
-      color: var(--ink);
-    }
-
-    .guide-events-link {
-      flex: 0 0 auto;
-      white-space: nowrap;
-      color: var(--forest);
-      font-size: .78rem;
-      font-weight: 850;
-      border-bottom: 1px solid currentColor;
-      padding-bottom: 3px;
-    }
-
-    .guide-browser-section {
-      padding-top: 34px;
-      background: var(--cream);
-    }
-
-    .guide-browser {
-      display: grid;
-      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-      gap: clamp(28px, 4vw, 58px);
-      max-width: 1400px;
-      margin: 0 auto;
-      align-items: start;
-    }
-
-    .guide-filters {
-      position: sticky;
-      top: 104px;
-      padding: 22px;
-      border: 1px solid rgba(36, 82, 71, .22);
-      border-radius: 22px;
-      background: rgba(251, 250, 246, .88);
-    }
-
-    .filter-group + .filter-group {
-      margin-top: 26px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-    }
-
-    .filter-heading-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: baseline;
-    }
-
-    .filter-group h2 {
-      margin: 0 0 13px;
-      font-size: .78rem;
-      line-height: 1.2;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      color: var(--forest);
-    }
-
-    .season-buttons {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .season-button,
-    .filter-chip,
-    .clear-filters {
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .season-button {
-      min-height: 40px;
-      padding: 0 12px;
-      border: 1px solid var(--forest);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--forest);
-      font-size: .78rem;
-      font-weight: 800;
-      transition: background .18s ease, color .18s ease, transform .18s ease;
-    }
-
-    .season-button:hover,
-    .filter-chip:hover {
-      transform: translateY(-1px);
-      background: rgba(23, 61, 53, .07);
-    }
-
-    .season-button.active {
-      background: var(--forest);
-      color: white;
-    }
-
-    .season-button:disabled,
-    .filter-chip:disabled {
-      opacity: .28;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .season-button:disabled:hover,
-    .filter-chip:disabled:hover {
-      transform: none;
-      background: transparent;
-    }
-
-    .filter-chip:disabled .filter-icon {
-      opacity: .55;
-    }
-
-    .filter-chips {
-      display: grid;
-      gap: 7px;
-    }
-
-    .filter-chip {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      width: 100%;
-      min-height: 38px;
-      padding: 7px 10px;
-      border: 1px solid rgba(23, 61, 53, .42);
-      border-radius: 12px;
-      background: transparent;
-      color: var(--forest);
-      text-align: left;
-      font-size: .76rem;
-      font-weight: 760;
-      transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease;
-    }
-
-    .filter-icon {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 18px;
-    }
-
-    .filter-chip.active {
-      background: var(--forest);
-      border-color: var(--forest);
-      color: white;
-    }
-
-    .filter-chip.active .filter-icon {
-      filter: brightness(0) invert(1);
-    }
-
-    .clear-filters {
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--forest-2);
-      font-size: .68rem;
-      font-weight: 780;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .clear-filters:disabled {
-      opacity: .32;
-      cursor: default;
-    }
-
-    .results-toolbar {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      min-height: 34px;
-      margin-bottom: 16px;
-    }
-
-    .results-count {
-      color: var(--forest-2);
-      font-size: .72rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .guide-card {
-      min-height: 410px;
-      padding: 26px;
-      border: 2.5px solid rgba(92, 151, 119, .58);
-      border-radius: var(--radius);
-      background: white;
-      box-shadow: 0 12px 30px rgba(17, 34, 30, .055);
-    }
-
-    .guide-card:not([hidden]) {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .guide-card[hidden] {
-      display: none !important;
-    }
-
-    .guide-card-head {
-      display: grid;
-      grid-template-columns: 50px 1fr;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .guide-card-icon {
-      display: grid;
-      place-items: center;
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
-      background: #e9f2df;
-      border: 1px solid rgba(92, 151, 119, .28);
-    }
-
-    .guide-card-icon img {
-      width: 29px;
-      height: 29px;
-    }
-
-    .guide-card-topline {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .guide-location {
-      color: var(--muted);
-      font-size: .71rem;
-      font-weight: 820;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .booking-badge {
-      padding: 6px 8px;
-      border-radius: 999px;
-      background: #e9f2df;
-      color: var(--forest);
-      font-size: .61rem;
-      font-weight: 850;
-    }
-
-    .guide-card h2 {
-      margin: 22px 0 12px;
-      font-size: clamp(1.55rem, 2vw, 2.15rem);
-      line-height: 1.04;
-      letter-spacing: -.045em;
-    }
-
-    .guide-description {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.58;
-    }
-
-    .guide-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 21px;
-    }
-
-    .guide-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 9px;
-      border: 1px solid rgba(92, 151, 119, .25);
-      border-radius: 999px;
-      background: #f2f6eb;
-      color: var(--forest);
-      font-size: .68rem;
-      font-weight: 760;
-    }
-
-    .guide-tag img {
-      width: 14px;
-      height: 14px;
-    }
-
-    .drive-time {
-      margin: 17px 0 0;
-      color: var(--muted);
-      font-size: .8rem;
-    }
-
-    .guide-card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: auto;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-    }
-
-    .guide-card-actions a {
-      padding-bottom: 3px;
-      border-bottom: 1px solid currentColor;
-      font-size: .76rem;
-      font-weight: 850;
-    }
-
-    .no-results {
-      margin: 28px 0 0;
-      padding: 24px;
-      border-radius: 18px;
-      background: var(--paper);
-      color: var(--muted);
-    }
-
-    .guide-back-section {
-      padding-top: 50px;
-    }
-
-    .guide-back-panel {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 7vw;
-      padding: clamp(30px, 5vw, 64px);
-      border-radius: var(--radius);
-      background: var(--lime);
-    }
-
-    .guide-back-panel h2 {
-      margin: 16px 0 0;
-      font-size: clamp(2rem, 4vw, 4rem);
-      line-height: .98;
-      letter-spacing: -.055em;
-    }
-
-    .guide-back-panel p {
-      max-width: 640px;
-      margin: 0 0 24px;
-      font-size: 1.06rem;
-      line-height: 1.6;
-    }
-
-    @media (max-width: 1050px) {
-      .guide-browser {
-        grid-template-columns: 220px minmax(0, 1fr);
-      }
-
-      .guide-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .guide-events-section {
-        padding-bottom: 22px;
-      }
-
-      .guide-events-note {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 14px;
-        padding: 18px;
-      }
-
-      .guide-browser-section {
-        padding-top: 22px;
-      }
-
-      .guide-browser {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .guide-filters {
-        position: static;
-        padding: 18px;
-      }
-
-      .filter-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
-      }
-
-      .filter-chip {
-        width: auto;
-        min-height: 36px;
-        border-radius: 999px;
-      }
-
-      .guide-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .guide-card {
-        min-height: 0;
-        padding: 22px;
-      }
-
-      .guide-back-panel {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+.guest-guide{max-width:1760px;margin:auto;padding:130px clamp(20px,4.2vw,72px) 36px}
+.guest-guide .guest-guide-hero{padding:26px 0 28px;background:none;border-bottom:1px solid var(--line)}
+.guest-guide .page-title{font:400 clamp(2.7rem,5vw,4.75rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0}
+.guest-guide .page-lede{font-size:.96rem;line-height:1.6;margin:12px 0 0;max-width:72ch;color:var(--muted)}
+.guest-guide .section{padding-inline:0;max-width:none}
+.guide-events-section{padding-block:18px 0;background:none}
+.guide-events-note{display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--cream);border-left:2px solid #9eb34e;padding:13px 17px}
+.guide-events-copy p{margin:0;font-size:.86rem}
+.guide-events-link{font-size:.78rem;font-weight:650;white-space:nowrap}
+.guide-browser-section{padding-block:26px 12px;background:none}
+.guide-browser{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.guide-filters{position:sticky;top:110px;padding:17px 18px;background:var(--cream);border-top:2px solid #a5ba4a}
+.filter-group+.filter-group{margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}
+.filter-heading-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.filter-group h2{font-size:.8rem;margin:0 0 12px;font-weight:650}
+.season-buttons{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.season-button,.filter-chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:.77rem;padding:8px 9px;min-height:36px;text-align:left}
+.season-button{text-align:center}
+.filter-chips{display:grid;gap:5px}
+.filter-chip{display:flex;align-items:center;gap:8px}
+.filter-icon{width:18px;height:18px;flex-shrink:0}
+.season-button.active,.filter-chip.active{background:var(--lime);border-color:#a5ba4a;font-weight:700}
+.season-button:disabled,.filter-chip:disabled{opacity:.35;cursor:default}
+.clear-filters{background:none;border:0;text-decoration:underline;color:var(--muted);font-size:.67rem;padding:0;cursor:pointer}
+.clear-filters:disabled{opacity:.35;cursor:default}
+.results-toolbar{display:flex;justify-content:flex-end;align-items:center;margin-bottom:12px;min-height:24px}
+.results-count{font-size:.75rem;color:var(--muted);font-weight:550}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.guide-card{padding:19px 21px;background:var(--paper);border:1px solid var(--line);min-width:0}
+.guide-card:not([hidden]){display:flex;flex-direction:column}
+.guide-card[hidden]{display:none!important}
+.guide-card-head{display:flex;align-items:center;gap:10px}
+.guide-card-icon{width:32px;height:32px;display:grid;place-items:center;background:var(--cream);flex-shrink:0}
+.guide-card-icon img{width:22px;height:22px}
+.guide-card-topline{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.guide-location{font-size:.72rem;color:var(--muted)}
+.booking-badge{font-size:.65rem;color:var(--ink);background:var(--lime);padding:3px 6px}
+.guide-card h2{font:400 clamp(1.35rem,1.8vw,1.85rem)/1.12 Georgia,serif;letter-spacing:-.03em;margin:13px 0 8px}
+.guide-description{font-size:.85rem;line-height:1.58;margin:0;color:var(--muted)}
+.guide-tags{display:flex;flex-wrap:wrap;gap:6px 12px;margin:13px 0 8px}
+.guide-tag{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;color:var(--muted)}
+.guide-tag img{width:14px;height:14px}
+.drive-time{font-size:.75rem;color:var(--muted);margin:4px 0 13px}
+.guide-card-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.guide-card-actions a{font-size:.75rem;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.guide-card-actions a:hover,.guide-events-link:hover{color:#657b28}
+.no-results{padding:20px;background:var(--cream);font-size:.9rem}
+.guide-back-section{padding-block:12px 0}
+.guide-back-section>a{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:17px 0;font:400 1.5rem/1.2 Georgia,serif}
+.guest-guide :is(a,button):focus-visible{outline:2px solid #87963e;outline-offset:3px}
+@media(max-width:1000px){.guide-browser{grid-template-columns:210px minmax(0,1fr);gap:20px}.guide-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.guest-guide{padding-top:110px}.guide-browser{grid-template-columns:1fr;gap:14px}.guide-filters{position:static;padding:13px}.filter-chips{display:flex;flex-wrap:wrap;gap:5px}.filter-chip{font-size:.72rem;min-height:34px}.guest-guide .guest-guide-hero{padding:14px 0 20px}.guest-guide .page-title{font-size:2.75rem}.guide-card{padding:16px}.guide-events-note{align-items:flex-start;flex-direction:column;gap:7px}.guide-browser-section{padding-top:16px}}
+</style>
 </BaseLayout>

@@ -10,14 +10,9 @@ const groups = [
     it: '/appartamenti/casa-tiziana/', en: '/en/casa-tiziana/', de: '/de/casa-tiziana/',
     images: ['/photos/Carciato/webp/Esterno1-1520.webp', '/photos/Carciato/webp/Soggiorno1-1520.webp', '/photos/Carciato/webp/Cucina1-1520.webp', '/photos/Carciato/webp/CameraMatrim1-1520.webp'],
   },
-  {
-    it: '/cosa-fare/', en: '/en/val-di-sole/', de: '/de/val-di-sole/',
-    images: ['/photos/attivita-trekking.webp', '/photos/attivita-bike.webp', '/photos/attivita-rafting.webp', '/photos/inverno-val-di-sole-1600.webp'],
-  },
   { it: '/disponibilita/', en: '/en/availability/', de: '/de/availability/', images: [] },
   { it: '/contatti/', en: '/en/contacts/', de: '/de/contacts/', images: [] },
   { it: '/guida-ospiti/', en: '/en/guest-guide/', de: '/de/gaesteguide/', images: [] },
-  { it: '/novita/', en: '/en/news/', de: '/de/neuigkeiten/', images: [] },
   {
     it: '/inverno-val-di-sole/', en: '/en/winter-val-di-sole/', de: '/de/winter-val-di-sole/',
     images: ['/photos/inverno-val-di-sole-1600.webp', '/photos/Carciato/webp/Soggiorno1-1520.webp'],
