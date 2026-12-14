@@ -11,7 +11,7 @@ const availabilityHref = lang === 'it' ? '/disponibilita/' : home+'availability/
 ---
 <footer class="footer-compact" id="contatto">
   <div class="footer-inner">
-    <a class="footer-identity" href={home} aria-label="Appartamenti Tiziana — Val di Sole — Trentino">
+    <a class="footer-identity" href={home} aria-label={Astro.props.homeHero ? undefined : "Appartamenti Tiziana — Val di Sole — Trentino"}>
       <svg class="footer-symbol" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M7 42 24 20l9 12 8-10 16 20" />
         <path d="M18 43h28v13H18z" />

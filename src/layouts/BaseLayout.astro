@@ -70,7 +70,7 @@ const schemas = schema ? [...commonSchema, ...(Array.isArray(schema) ? schema : 
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:alt" content="Casa Tiziana a Carciato, Dimaro Folgarida, Val di Sole" />
+    <meta property="og:image:alt" content={Astro.props.imageAlt ?? "Casa Tiziana a Carciato, Dimaro Folgarida, Val di Sole"} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -90,6 +90,6 @@ const schemas = schema ? [...commonSchema, ...(Array.isArray(schema) ? schema : 
     <main id="contenuto">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} {homeHero} />
   </body>
 </html>

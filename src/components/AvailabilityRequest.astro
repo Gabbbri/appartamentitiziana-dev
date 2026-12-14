@@ -21,7 +21,7 @@ const suffix = compact ? 'bar' : 'details';
       <div class="stay-field"><label for={suffix+'-arrival'}>{t.arrival}</label><span class="stay-date-control"><input id={suffix+'-arrival'} name="arrival" type="date" required />{compact && <button type="button" class="stay-date-value" data-date-display="arrival" aria-label={t.arrival} aria-haspopup="dialog" aria-expanded="false" aria-controls={suffix+'-picker'}></button>}</span></div>
       <div class="stay-field"><label for={suffix+'-departure'}>{t.departure}</label><span class="stay-date-control"><input id={suffix+'-departure'} name="departure" type="date" required />{compact && <button type="button" class="stay-date-value" data-date-display="departure" aria-label={t.departure} aria-haspopup="dialog" aria-expanded="false" aria-controls={suffix+'-picker'}></button>}</span></div>
       <div class="stay-field stay-guests"><label for={suffix+'-guests'}>{t.guests}</label><select id={suffix+'-guests'} name="guests">{[1,2,3,4,5,6].map(n=><option value={n} selected={n===2}>{n} {n===1?t.guest:t.guestsWord}</option>)}</select></div>
-      {compact && <button class="stay-submit" type="submit">{t.submit}<span aria-hidden="true">↗</span></button>}
+      {compact && <button class="stay-submit" type="submit">{Astro.props.actionLabel ?? t.submit}<span aria-hidden="true">↗</span></button>}
       {compact && <img class="stay-destination-logo stay-destination-right" src="/brand/logo-trentino.webp" alt="Trentino" width="500" height="204" />}
     </div>
     {compact && <div class="stay-picker" id={suffix+'-picker'} role="dialog" aria-label={t.calendar} hidden>

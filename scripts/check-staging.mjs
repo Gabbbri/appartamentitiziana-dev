@@ -62,6 +62,13 @@ try{
   assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<320),'Compact guide preview');
   assert.equal(await page.locator('.guide-preview-link').getAttribute('href'),'/appartamentitiziana-dev/'+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]));
   if(screenshots&&lang==='it')await page.locator('.guide-preview').screenshot({path:screenshots+'/guide-preview-desktop.png'});
+  const tips=page.locator('.guide-preview-topic summary');
+  await tips.nth(2).click();
+  assert.ok(await page.locator('.guide-preview-topic[open] p').filter({hasText:'Ciocomiti'}).isVisible());
+  await tips.first().click();
+  assert.equal(await page.locator('.guide-preview-topic[open]').count(),1);
+  await tips.first().click();
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const guidePage=await browser.newPage({viewport:{width:1440,height:900}});
   await guidePage.goto(base+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]),{waitUntil:'networkidle'});
   const total=await guidePage.locator('[data-guide-card]').count();

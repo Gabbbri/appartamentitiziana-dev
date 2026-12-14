@@ -1,0 +1,227 @@
+/* Only imported by Home.astro. Shared header and footer keep their internal-page styles. */
+@font-face {
+  font-family: Newsreader;
+  src: url('/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url('/fonts/newsreader-latin-wght-italic.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+body:has(#tiziana-home) {
+  --display: Newsreader, Georgia, serif;
+  --gutter: clamp(20px, 6vw, 104px);
+  --space: clamp(56px, 6.8vw, 118px);
+  --measure: min(1392px, 100% - 2 * var(--gutter));
+  --line: #15362c38;
+  font: 400 1rem/1.5 'DM Sans', system-ui, sans-serif;
+  color: var(--ink);
+}
+#tiziana-home .home-width { width:var(--measure); margin-inline:auto }
+#tiziana-home section[id] { scroll-margin-top:106px }
+#tiziana-home h2 {
+  font: 380 clamp(2.6rem,4vw,4.6rem)/1.07 var(--display);
+  text-wrap:balance;
+  letter-spacing:-.043em;
+  color:var(--forest);
+  margin:0;
+}
+#tiziana-home h2 em { font-weight:inherit }
+#tiziana-home .line-link {
+  display:inline-flex; align-items:center; gap:20px; padding:4px 0;
+  border-bottom:1px solid #718436; font-size:.92rem; font-weight:600;
+  color:var(--forest); line-height:1.45; transition:border-color .2s;
+}
+#tiziana-home .line-link span, #tiziana-home .season-label span {
+  font: 400 1.33rem/1 Arial,sans-serif; transition:transform .28s;
+}
+#tiziana-home .line-link:hover {border-color:var(--forest)}
+#tiziana-home .line-link:hover span, #tiziana-home .home-season:hover .season-label span {transform:translate(3px,-2px)}
+body:has(#tiziana-home) :is(a,button,summary,select):focus-visible {
+  outline:2px solid currentColor; outline-offset:3px;
+}
+
+/* Navigation */
+body:has(#tiziana-home) .site-header.home-header {
+  padding-inline:clamp(20px,4.6vw,90px);
+  grid-template-columns:minmax(max-content,1fr) auto minmax(114px,1fr);
+}
+body:has(#tiziana-home) .site-header.home-header:not(.is-scrolled) {
+  background:linear-gradient(180deg,#071d304d,transparent);
+}
+body:has(#tiziana-home) .home-header .header-topline {
+  width:min(360px,100%); font-size:.68rem; font-weight:550; letter-spacing:.14em;
+  padding:12px 0 10px;
+}
+body:has(#tiziana-home) .home-header .brand::before {display:none}
+body:has(#tiziana-home) .home-header .brand {gap:9px}
+body:has(#tiziana-home) .home-header .brand-mark {width:48px;height:48px;transform:translateY(-3px)}
+body:has(#tiziana-home) .home-header .brand-copy strong {font-weight:650;font-size:1.18rem;letter-spacing:-.035em}
+body:has(#tiziana-home) .home-header .brand-copy small {font-size:.68rem;letter-spacing:.025em}
+body:has(#tiziana-home) .home-header .desktop-nav {
+  font-size:clamp(.76rem,.91vw,.9rem); font-weight:600; letter-spacing:.095em;
+  gap:clamp(19px,2.25vw,40px);
+}
+body:has(#tiziana-home) .home-header .language a {font-size:.82rem;font-weight:600;opacity:1;letter-spacing:.045em}
+body:has(#tiziana-home) .home-header .language a.active {border-width:2px}
+body:has(#tiziana-home) .home-header.is-scrolled {transition:background .22s,padding .22s}
+body:has(#tiziana-home) footer.footer-compact .footer-meta {font-size:.74rem;letter-spacing:.02em}
+body:has(#tiziana-home) .footer-compact .footer-wordmark {font-weight:650}
+body:has(#tiziana-home) .footer-compact .footer-links :is(a,summary) {font-weight:600}
+@media(max-width:1120px) {
+  body:has(#tiziana-home) .site-header.home-header {grid-template-columns:1fr auto;height:auto;gap:0 12px}
+  body:has(#tiziana-home) .home-header .desktop-nav {display:none}
+  body:has(#tiziana-home) .home-header .mobile-menu {display:block}
+  body:has(#tiziana-home) .home-header .mobile-menu summary {width:40px;height:40px;border:none}
+  body:has(#tiziana-home) .home-header .mobile-menu-panel {top:calc(100% + 10px);max-height:calc(100svh - 120px);overflow:auto}
+  body:has(#tiziana-home) .home-header .mobile-menu-panel {border:0;border-radius:0;padding:14px 20px;box-shadow:0 12px 34px #0f292433}
+  body:has(#tiziana-home) .mobile-menu-panel > a {font-weight:600;letter-spacing:.1em;padding-inline:0}
+  body:has(#tiziana-home) .mobile-menu-actions {grid-template-columns:1fr;gap:0}
+  body:has(#tiziana-home) .mobile-menu-actions a {border-radius:0;font-size:.88rem;font-weight:600}
+  body:has(#tiziana-home) .mobile-menu-actions .mobile-contact {background:none;padding-bottom:5px}
+
+}
+@media(max-width:620px) {
+  body:has(#tiziana-home) .site-header.home-header {padding:0 14px 10px}
+  body:has(#tiziana-home) .site-header.home-header.is-scrolled {padding-block:8px}
+  body:has(#tiziana-home) .home-header .brand {gap:5px}
+  body:has(#tiziana-home) .home-header .brand-mark {width:36px;height:36px}
+  body:has(#tiziana-home) .home-header .brand-copy strong {font-size:.93rem;max-width:14ch;line-height:1.05}
+  body:has(#tiziana-home) .home-header .header-topline {font-size:.64rem;letter-spacing:.09em;padding:8px 0;width:100%;max-width:338px}
+  body:has(#tiziana-home) .home-header .header-actions {gap:7px}
+  body:has(#tiziana-home) .home-header .language a {font-size:.76rem}
+  body:has(#tiziana-home) .header-enquiry-menu {left:0;transform:none}
+  body:has(#tiziana-home) footer.footer-compact .footer-meta {font-size:.64rem}
+  #tiziana-home h2 {font-size:clamp(2rem,9.2vw,3rem)}
+  #tiziana-home section[id] {scroll-margin-top:80px}
+}
+
+/* Opening */
+#tiziana-home .home-opening {height:100svh;min-height:475px}
+#tiziana-home .home-hero {display:grid;place-items:center}
+#tiziana-home .home-hero::before {
+  background:linear-gradient(180deg,#061f328a,#071f341c 30%,#061d260a 68%,#061e2461),
+    radial-gradient(ellipse 52% 43% at 50% 50%, #0c262f69,transparent);
+}
+.welcome-copy {text-align:center; color:white; padding:72px 15px 0;animation:welcome-in .8s ease-out both}
+@keyframes welcome-in { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:none} }
+.welcome-copy p {
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:0 0 clamp(25px,3.8vh,52px);
+  font-size:clamp(.68rem,.83vw,.92rem);font-weight:600;letter-spacing:.21em;
+  text-shadow:0 1px 5px #06282b88;text-transform:uppercase;
+}
+.welcome-copy p::before,.welcome-copy p::after {content:"";width:38px;height:1px;background:var(--lime)}
+#tiziana-home #welcome {
+  font: 330 clamp(3.2rem,min(8.9vw,14svh),10rem)/.97 var(--display);
+  margin:0;max-width:none;letter-spacing:-.052em;
+  text-shadow:0 2px 14px #06141c4d;
+}
+#tiziana-home #welcome em {font-weight:330;letter-spacing:-.047em}
+.scroll-to-house {
+  position:absolute;bottom:clamp(18px,3.6svh,48px);left:50%;transform:translateX(-50%);
+  color:white;display:grid;place-items:center;width:44px;height:44px;
+  border-radius:50%;border:1px solid #ffffffac;background:#16271f26;
+  transition:background .25s, color .25s;
+}
+.scroll-to-house:hover {background:var(--paper);color:var(--ink)}
+@media(max-width:760px) {
+  #tiziana-home #welcome {font-size:clamp(3.35rem,15.4vw,6.6rem)}
+  html[lang=de] #tiziana-home #welcome {font-size:12vw}
+  .welcome-copy p {gap:7px;font-size:clamp(.56rem,2.38vw,.68rem);letter-spacing:.16em}
+  .welcome-copy p::before,.welcome-copy p::after {width:19px}
+  #tiziana-home .home-hero::before {background:linear-gradient(#041e35ae,#0b243333 30%,#1027224d 62%,#091d2559)}
+}
+@media(max-height:600px) {
+  #tiziana-home #welcome {font-size:min(11.5vw,11.4svh)}
+  .welcome-copy p {margin-bottom:18px}
+  .scroll-to-house {display:none}
+}
+
+/* A single group for the travel fields, with the local marks on either side. */
+#tiziana-home .stay-bar {box-shadow:0 5px 15px #1a2e2407;padding-inline:4.6vw}
+#tiziana-home .stay-form {max-width:1500px}
+#tiziana-home .stay-fields {
+  grid-template-columns:minmax(105px,1fr) minmax(0,195px) minmax(0,195px) minmax(0,150px) minmax(0,246px) minmax(105px,1fr);
+  min-height:98px;gap:0;
+}
+#tiziana-home .stay-destination-logo {max-width:112px;max-height:37px;margin:0}
+#tiziana-home .stay-destination-right {max-width:100px}
+#tiziana-home .stay-field {background:none;padding:0 8px;gap:0;min-height:49px;border-left:1px solid var(--line)}
+#tiziana-home .stay-field:nth-child(2) {border:0}
+#tiziana-home .stay-field label {font-size:.68rem;font-weight:600;letter-spacing:.15em;color:#43554e}
+#tiziana-home .stay-date-value,#tiziana-home .stay-field select {font-size:1.02rem;letter-spacing:.01em;font-weight:500;max-width:100%}
+#tiziana-home .stay-field select {width:106px}
+#tiziana-home .stay-date-value::after {width:13px;height:13px;opacity:.85}
+#tiziana-home .stay-submit {margin:0 0 0 12px;padding:12px 14px;min-height:56px;font-size:.94rem;font-weight:650;text-transform:none;letter-spacing:0;gap:14px;line-height:1.2}
+#tiziana-home .stay-submit:hover {background:var(--forest);color:white}
+#tiziana-home .stay-picker {left:max(0px,50% - 382px);transform:none}
+#tiziana-home :where(.stay-form:has([data-date-display=departure][aria-expanded=true])) .stay-picker {left:max(0px,50% - 180px)}
+@media(max-width:1100px){
+  #tiziana-home .stay-form {max-width:720px}
+  #tiziana-home .stay-fields {grid-template-columns:repeat(12,minmax(0,1fr));min-height:0;padding:13px 0;gap:10px 0}
+  #tiziana-home .stay-submit {margin:0;min-height:46px}
+  #tiziana-home .stay-destination-logo{max-width:98px;max-height:32px}
+  #tiziana-home .stay-form .stay-picker {left:50%;transform:translateX(-50%);max-height:calc(100svh - 216px)}
+}
+@media(max-width:620px){
+  #tiziana-home .stay-bar{padding-inline:10px}
+  #tiziana-home .stay-field{padding:0 3px}
+  #tiziana-home .stay-date-value,#tiziana-home .stay-field select {font-size:clamp(.78rem,3.55vw,.95rem);gap:5px}
+  #tiziana-home .stay-field label {font-size:.62rem}
+  #tiziana-home .stay-field select{width:91px}
+  #tiziana-home .stay-date-value::after{width:10px;height:10px}
+  #tiziana-home .stay-submit {grid-column:4/10;font-size:clamp(.77rem,3.28vw,.93rem);padding:8px 2px;gap:5px}
+  #tiziana-home .stay-destination-logo{max-width:90%;max-height:27px}
+}
+@media(max-width:360px) {
+  #tiziana-home .stay-date-value::after,#tiziana-home .stay-submit span{display:none}
+  #tiziana-home .stay-field select{width:78px}
+}
+
+/* Chapters */
+#tiziana-home .apartment-preview, #tiziana-home .seasons-editorial {margin-block:var(--space)}
+#tiziana-home .seasons-editorial {padding:0}
+.seasons-heading {display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:26px}
+.season-pair {display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,36px)}
+#tiziana-home .home-season picture {display:block;overflow:hidden;height:clamp(190px,21vw,340px)}
+#tiziana-home .home-season picture img {height:100%;width:100%;transition:transform .7s ease}
+#tiziana-home .home-season:hover img {transform:scale(1.04)}
+#tiziana-home .home-season .season-label {padding:18px 0 11px}
+#tiziana-home .home-season h3 {margin:0;font:400 clamp(1.8rem,2.5vw,3rem)/1 var(--display);letter-spacing:-.035em}
+#tiziana-home .season-label span {font-size:1.6rem}
+@media(max-width:760px) {
+  .seasons-heading {display:block;margin-bottom:20px}
+  #tiziana-home .season-events-link {margin-top:10px}
+  .season-pair {gap:12px}
+  #tiziana-home .home-season picture {height:clamp(176px,50vw,260px)}
+  #tiziana-home .home-season .season-label {padding:14px 0 6px}
+  #tiziana-home .home-season h3 {font-size:clamp(1.45rem,6.8vw,2rem)}
+  #tiziana-home .season-label span {font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  html:has(#tiziana-home) {scroll-behavior:auto}
+  body:has(#tiziana-home) * {transition:none!important;animation:none!important}
+  #tiziana-home img {transform:none!important}
+}
+
+/* Draw diagonal arrows consistently on platforms that substitute emoji. */
+body:has(#tiziana-home) :is(.stay-submit, .footer-links a, .header-enquiry-menu a, .mobile-availability, .season-events-link, .season-label, .guest-voices-all) > span[aria-hidden],
+#tiziana-home .apt-preview-option .arrow {
+  display:inline-block;flex:none;width:1em;height:1em;color:inherit;
+  text-indent:-9999px;overflow:hidden;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65'%3E%3Cpath d='M4 20 20 4M5 4h15v15'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media(max-width:360px) {
+  #tiziana-home .stay-bar .stay-submit > span[aria-hidden] {display:none}
+}

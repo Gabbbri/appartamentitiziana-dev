@@ -42,7 +42,7 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
     <a class="header-call" href={`tel:${site.phoneHref}`} aria-label={actions.call+' Appartamenti Tiziana'}>{actions.call}</a>
     <a class="header-book" href={availabilityHref}>{actions.book}</a>
   </div>}
-  <a class="brand" href={`${base}/`} aria-label="Appartamenti Tiziana, home">
+  <a class="brand" href={`${base}/`} aria-label={homeHero && homePage ? undefined : "Appartamenti Tiziana, home"}>
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 64 64" role="img">
         <path d="M7 42 24 20l9 12 8-10 16 20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>

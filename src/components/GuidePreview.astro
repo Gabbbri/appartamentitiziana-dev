@@ -1,38 +1,88 @@
 ---
-const {lang='it'}=Astro.props;
-const t={
- it:{title:'La nostra guida',intro:'I posti che conosciamo e consigliamo personalmente ai nostri ospiti.',cta:'Esplora la guida',href:'/guida-ospiti/',labels:['Escursioni e natura','Attività sulla neve','Idee per la pioggia','Malghe e sapori']},
- en:{title:'Our local guide',intro:'The places we know and personally recommend to our guests.',cta:'Explore the guide',href:'/en/guest-guide/',labels:['Hiking and nature','Snow activities','Rainy-day ideas','Alpine huts and food']},
- de:{title:'Unser Gästeguide',intro:'Orte, die wir kennen und unseren Gästen persönlich empfehlen.',cta:'Guide entdecken',href:'/de/gaesteguide/',labels:['Wandern und Natur','Aktivitäten im Schnee','Ideen für Regentage','Almen und Genuss']}
+import { guestGuideActivities } from '../data/guestGuideActivities.js';
+interface Props { lang: 'it' | 'en' | 'de' }
+const { lang } = Astro.props;
+const count = guestGuideActivities.length;
+const t = {
+  it: {
+    title: 'La nostra', accent: 'guida', href: '/guida-ospiti/', cta: `Scopri tutte le ${count} idee`,
+    intro: 'Dove andiamo domani? Abbiamo raccolto qui i consigli che diamo agli ospiti quando arrivano.',
+    tips: [
+      ['Una passeggiata breve?', 'In Val di Rabbi, prendi il sentiero per il ponte sospeso. Sotto i piedi avrai la cascata del Ragaiolo.'],
+      ['Dove ci fermiamo a pranzo?', 'Se vai alle cascate di Saènt, fermati a Malga Stablasolo per un piatto di cucina di montagna.'],
+      ['E se piove?', 'A Dimaro c’è il Ciocomiti Café. Entra per un caffè e assaggia il cioccolato che producono qui in valle.'],
+      ['Sulla neve senza sci?', 'Prova le ciaspole. Nella guida trovi il link agli itinerari tra boschi, masi e malghe.'],
+    ],
+  },
+  en: {
+    title: 'Our local', accent: 'guide', href: '/en/guest-guide/', cta: `Explore all ${count} ideas`,
+    intro: 'Where should we go first? Here are a few of the tips we share with guests when they arrive.',
+    tips: [
+      ['A short walk?', 'In Val di Rabbi, follow the path to the suspension bridge. You’ll cross right above the Ragaiolo waterfall.'],
+      ['Where should we stop for lunch?', 'After a walk to the Saènt waterfalls, stop at Malga Stablasolo for some local mountain cooking.'],
+      ['What if it rains?', 'Head to Ciocomiti Café in Dimaro for coffee and a taste of chocolate made here in the valley.'],
+      ['Snow without skis?', 'Try snowshoeing. Our guide links to trails through the woods and past mountain farms and huts.'],
+    ],
+  },
+  de: {
+    title: 'Unser', accent: 'Gästeguide', href: '/de/gaesteguide/', cta: `Alle ${count} Tipps entdecken`,
+    intro: 'Was können wir im Tal unternehmen? Hier findest du die Tipps, die wir unseren Gästen bei der Ankunft geben.',
+    tips: [
+      ['Eine kurze Wanderung?', 'Folge im Val di Rabbi dem Weg zur Hängebrücke. Direkt unter deinen Füßen rauscht der Ragaiolo-Wasserfall.'],
+      ['Wo essen wir zu Mittag?', 'Nach der Wanderung zu den Saènt-Wasserfällen lohnt sich eine Einkehr in der Malga Stablasolo.'],
+      ['Und wenn es regnet?', 'Im Ciocomiti Café in Dimaro kannst du zum Kaffee Schokolade probieren, die hier im Tal hergestellt wird.'],
+      ['Schnee ganz ohne Ski?', 'Probier eine Schneeschuhwanderung aus. Im Guide findest du den Link zu Touren durch Wälder und zu Almen und Höfen.'],
+    ],
+  },
 }[lang];
-const icons=['easy-hikes','ski-snowboard','rain','typical-food'];
 ---
-<section class="home-chapter guide-preview" id="consigli" aria-labelledby="guide-preview-title">
- <div class="guide-preview-band">
-  <div class="guide-preview-copy">
-   <h2 id="guide-preview-title">{t.title}</h2>
-   <p>{t.intro}</p>
-   <a class="guide-preview-link" href={t.href}>{t.cta}<span aria-hidden="true">↗</span></a>
+<section class="guide-preview" id="consigli" aria-labelledby="guide-preview-title">
+  <img src="/photos/seasons/summer-walk.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+  <div class="guide-copy">
+    <h2 id="guide-preview-title">{t.title} <em>{t.accent}</em></h2>
+    <p>{t.intro}</p>
+    <a class="guide-preview-link line-link" href={t.href}>{t.cta}<span aria-hidden="true">→</span></a>
   </div>
-  <div class="guide-preview-topics">
-   {t.labels.map((label,i)=><div class="guide-preview-topic"><img src={'/icons/guide/'+icons[i]+'.svg'} alt="" width="32" height="32" loading="lazy"/><span>{label}</span></div>)}
+  <div class="guide-tips">
+    {t.tips.map(([question, answer]) => (
+      <details class="guide-preview-topic" name="tips">
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
   </div>
- </div>
 </section>
 <style>
-.home-chapter.guide-preview{padding-block:26px 36px}
-.guide-preview-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);align-items:center;gap:clamp(22px,3vw,48px);background:color-mix(in srgb,var(--lime) 32%,var(--paper));border-top:3px solid var(--lime);padding:clamp(22px,2.4vw,36px)}
-.guide-preview .guide-preview-copy h2{font-size:clamp(1.9rem,2.65vw,2.65rem);margin:0 0 9px;line-height:1.12;max-width:none;text-wrap:pretty}
-.guide-preview .guide-preview-copy p{font-size:.87rem;line-height:1.55;max-width:39ch;margin:0 0 14px}
-.guide-preview-link{display:inline-flex;gap:22px;align-items:center;font-size:.81rem;font-weight:700;color:var(--ink);border-bottom:1px solid #87963e;padding-bottom:4px}
-.guide-preview-link span{font-size:1.04rem;transition:transform .2s}
-.guide-preview-link:hover span{transform:translate(2px,-2px)}
-.guide-preview-topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
-.guide-preview-topic{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:12px 10px;min-height:103px;border-left:1px solid rgba(17,34,30,.19)}
-.guide-preview-topic img{width:32px;height:32px;object-fit:contain}
-.guide-preview-topic span{font-size:.79rem;line-height:1.4;font-weight:600;max-width:16ch}
-.guide-preview-link:focus-visible{outline:2px solid #657b28;outline-offset:4px}
-@media(max-width:850px){.guide-preview-band{grid-template-columns:1fr;gap:19px;padding:22px}.guide-preview-topics{border-top:1px solid rgba(17,34,30,.19);padding-top:12px}.guide-preview-topic:first-child{border-left:0}.guide-preview-topic{min-height:80px}}
-@media(max-width:560px){.home-chapter.guide-preview{padding-block:18px 26px}.guide-preview-band{padding:18px 16px;gap:17px}.guide-preview .guide-preview-copy h2{font-size:1.95rem}.guide-preview .guide-preview-copy p{font-size:.85rem;margin-bottom:12px}.guide-preview-topics{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0}.guide-preview-topic{flex-direction:row;text-align:left;justify-content:flex-start;gap:8px;min-height:58px;padding:9px 8px}.guide-preview-topic:nth-child(odd){border-left:0;padding-left:0}.guide-preview-topic:nth-child(-n+2){border-bottom:1px solid rgba(17,34,30,.19)}.guide-preview-topic img{width:23px;height:23px;flex-shrink:0}.guide-preview-topic span{font-size:.72rem}}
-@media(prefers-reduced-motion:reduce){.guide-preview-link span{transition:none}}
+  .guide-preview {
+    display:grid;grid-template-columns:1fr .95fr 1fr;align-items:center;
+    padding-right:max(var(--gutter), (100% - 1392px)/2);
+    gap:clamp(34px,4.2vw,86px);background:var(--forest);color:var(--paper);
+  }
+  img {width:100%;height:100%;min-height:290px;max-height:100%;object-fit:cover;object-position:56% 65%;align-self:stretch}
+  .guide-copy,.guide-tips {padding-block:36px}
+  :global(#tiziana-home) #guide-preview-title {color:inherit;font-size:clamp(2.2rem,3.55vw,4rem)}
+  em {color:var(--lime)}
+  p {font-size:clamp(.95rem,1.08vw,1.1rem);line-height:1.55;color:#f4f4e9;margin:12px 0 18px;max-width:42ch}
+  :global(#tiziana-home) .guide-preview-link {color:var(--lime);border-color:#d9f06e80}
+  :global(#tiziana-home) .guide-preview-link:hover {border-color:var(--lime)}
+  details {border-block-end:1px solid #ffffff47}
+  details:first-child {border-block-start:1px solid #ffffff47}
+  summary {cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding-block:9px;font-weight:500}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:'+';color:var(--lime);font:300 1.5rem/1 'DM Sans'}
+  details[open] summary::after {content:'−'}
+  details[open] summary,summary:hover {color:var(--lime)}
+  details p {margin:0 12px 16px 0;font-size:.93rem}
+  @media(max-width:1020px) {
+    .guide-preview {grid-template-columns:.75fr 1fr;gap:0 5%}
+    img {grid-row:span 2}
+    .guide-copy {padding-bottom:0}
+    .guide-tips {padding-top:22px}
+  }
+  @media(max-width:660px) {
+    .guide-preview {display:block;padding:0}
+    img {height:58vw;min-height:0;object-position:center 55%}
+    .guide-copy,.guide-tips {padding-inline:var(--gutter)}
+    summary {font-size:.94rem}
+  }
 </style>

@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AvailabilityRequest from './AvailabilityRequest.astro';
+import ApartmentPreview from './ApartmentPreview.astro';
+import GuidePreview from './GuidePreview.astro';
+import GuestReviews from './GuestReviews.astro';
+import './home.css';
+
+interface Props { lang: 'it' | 'en' | 'de' }
+const { lang } = Astro.props;
+const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
+const t = {
+  it: {
+    title: 'Appartamenti Tiziana | Vacanze a Dimaro e Malé, Val di Sole',
+    description: 'Appartamenti vacanze in Val di Sole, Trentino. Tiziana e Marco, parcheggio privato, animali benvenuti e contatto diretto.',
+    welcome: 'Benvenuti in', view: 'I tetti di Carciato e la Val di Sole in autunno',
+    dates: 'Richiedi disponibilità', explore: 'Scopri gli appartamenti',
+    valley: 'La Val di Sole,', seasons: 'in ogni stagione', events: 'Eventi in programma',
+    calendar: 'it/eventi', summer: 'Estate', winter: 'Inverno',
+    paths: ['/estate-val-di-sole/', '/inverno-val-di-sole/'],
+  },
+  en: {
+    title: 'Appartamenti Tiziana | Holiday apartments in Dimaro and Malé',
+    description: 'Holiday apartments in Val di Sole, Trentino. Tiziana and Marco, private parking, pets welcome and direct contact.',
+    welcome: 'Welcome to', view: 'The rooftops of Carciato and Val di Sole in autumn',
+    dates: 'Enquire about dates', explore: 'Explore the apartments',
+    valley: 'Val di Sole,', seasons: 'in every season', events: 'What’s on',
+    calendar: 'en/events', summer: 'Summer', winter: 'Winter',
+    paths: ['/en/summer-val-di-sole/', '/en/winter-val-di-sole/'],
+  },
+  de: {
+    title: 'Appartamenti Tiziana | Ferienwohnungen in Dimaro und Malé',
+    description: 'Ferienwohnungen im Val di Sole, Trentino. Tiziana und Marco, Privatparkplatz, Haustiere willkommen und direkter Kontakt.',
+    welcome: 'Willkommen im', view: 'Blick über die Dächer von Carciato ins herbstliche Val di Sole',
+    dates: 'Zeitraum anfragen', explore: 'Ferienwohnungen entdecken',
+    valley: 'Val di Sole,', seasons: 'zu jeder Jahreszeit', events: 'Veranstaltungskalender',
+    calendar: 'de/veranstaltungen', summer: 'Sommer', winter: 'Winter',
+    paths: ['/de/sommer-val-di-sole/', '/de/winter-val-di-sole/'],
+  },
+}[lang];
+const cover = '/photos/hero-approved-clouds.webp';
+---
+<BaseLayout {lang} title={t.title} description={t.description} {alternatePaths}
+  homeHero image={cover} imageAlt={t.view} canonicalPath={alternatePaths[lang]}>
+  <div id="tiziana-home">
+    <div class="home-opening">
+      <section class="home-hero" aria-labelledby="welcome">
+        <picture>
+          <source srcset={`/photos/hero-approved-clouds-960.webp 960w, ${cover} 1672w`} sizes="(max-aspect-ratio: 1/1) 145svh, 100vw" type="image/webp" />
+          <img src={cover} alt={t.view} fetchpriority="high" width="1672" height="941" />
+        </picture>
+        <div class="welcome-copy">
+          <p>Appartamenti Tiziana <span>·</span> Trentino</p>
+          <h1 id="welcome">{t.welcome}<br /><em>Val di Sole</em></h1>
+        </div>
+        <a class="scroll-to-house" href="#casa" aria-label={t.explore}>
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+            <path d="M13 3v19m-7-7 7 7 7-7" />
+          </svg>
+        </a>
+      </section>
+      <AvailabilityRequest compact {lang} actionLabel={t.dates} />
+    </div>
+
+    <ApartmentPreview {lang} />
+
+    <section class="home-width seasons-editorial" id="esperienze" aria-labelledby="seasons-title">
+      <div class="seasons-heading">
+        <h2 id="seasons-title">{t.valley} <em>{t.seasons}</em></h2>
+        <a class="line-link season-events-link" href={'https://www.visitvaldisole.it/'+t.calendar} target="_blank" rel="noopener noreferrer">
+          {t.events} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="season-pair">
+        {['summer', 'winter'].map((season, i) => (
+          <a class="home-season" href={t.paths[i]}>
+            <picture><img src={`/photos/seasons/${season}-home-approved.webp`} alt="" loading="lazy" decoding="async" width="1400" height="788" /></picture>
+            <div class="season-label"><h3>{i ? t.winter : t.summer}</h3><span aria-hidden="true">↗</span></div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <GuidePreview {lang} />
+    <GuestReviews {lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.home-header .mobile-menu');
+  if (menu) {
+    const closeOutside = (event: Event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    };
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.contains(document.activeElement)) menu.querySelector('summary')?.focus();
+    });
+  }
+</script>
