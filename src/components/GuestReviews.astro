@@ -17,13 +17,13 @@ const reviews = reviewsByLanguage[lang].map(review => ({
 }));
 // Keep excerpts and ratings tied to the full, translated reviews.
 const selection = [
-  { name: 'Elisa', sentence: 1, length: lang === 'de' ? 2 : 1 },
+  { name: 'Daniela', sentence: 1, length: 1 },
   { name: 'Giovanni', sentence: 2, length: 1 },
   { name: 'Cristina', sentence: 1, length: 1 },
   { name: 'Giada', sentence: lang === 'de' ? 3 : 2, length: 1 },
   { name: 'Mihaela', sentence: 0, length: 1 },
   { name: 'Daniele', sentence: 0, length: 1 },
-  { name: 'Daniela', sentence: 1, length: 1 },
+  { name: 'Elisa', sentence: 1, length: lang === 'de' ? 2 : 1 },
   { name: 'Utku', sentence: 0, length: 1 },
 ];
 const featured = selection.flatMap(({name, sentence, length}) => {

@@ -1,23 +1,4 @@
-/* Only imported by Home.astro. Shared header and footer keep their internal-page styles. */
-@font-face {
-  font-family: Newsreader;
-  src: url('/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: Newsreader;
-  src: url('/fonts/newsreader-latin-wght-italic.woff2') format('woff2');
-  font-weight: 200 800;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'DM Sans';
-  src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 1000;
-  font-display: swap;
-}
+/* Home typography and layout. */
 body:has(#tiziana-home) {
   --display: Newsreader, Georgia, serif;
   --gutter: clamp(20px, 6vw, 104px);

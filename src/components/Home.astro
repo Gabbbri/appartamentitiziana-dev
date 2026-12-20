@@ -4,7 +4,6 @@ import AvailabilityRequest from './AvailabilityRequest.astro';
 import ApartmentPreview from './ApartmentPreview.astro';
 import GuidePreview from './GuidePreview.astro';
 import GuestReviews from './GuestReviews.astro';
-import HomeFooter from './HomeFooter.astro';
 import './home.css';
 
 interface Props { lang: 'it' | 'en' | 'de' }
@@ -89,7 +88,6 @@ const cover = '/photos/hero-approved-clouds.webp';
     <GuidePreview {lang} />
     <GuestReviews {lang} />
   </div>
-  <HomeFooter slot="footer" {lang} action={t.dates} />
 </BaseLayout>
 
 <script>

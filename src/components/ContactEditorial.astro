@@ -43,5 +43,10 @@ const booking=lang==='it'?'/disponibilita/':'/'+lang+'/availability/';
 .contact-photo{margin:0}
 .contact-photo img{width:100%;height:clamp(220px,26vw,350px);object-fit:cover;object-position:center}
 .contact-photo figcaption{font-size:.7rem;color:var(--muted);margin-top:7px}
+@media(min-width:1000px) and (min-height:960px){
+ .contact-photo img{height:clamp(350px,100dvh - 562px,540px)}
+ .contact-method{padding-block:clamp(13px,3vh - 14px,24px)}
+ .contact-spread{padding-block:42px}
+}
 @media(max-width:760px){.contact-editorial{padding-top:110px}.contact-intro{padding:14px 0 20px}.contact-spread{grid-template-columns:1fr;gap:22px;padding:22px 0}.contact-photo img{height:220px}.contact-method strong{font-size:1.45rem}}
 </style>

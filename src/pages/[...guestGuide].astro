@@ -28,8 +28,10 @@ const routeByLang = {
 const copyByLang = {
   it: {
     eyebrow: 'La guida di Appartamenti Tiziana',
-    title: 'La nostra guida',
-    intro: 'Qui trovi i posti che consigliamo ai nostri ospiti. Raccontaci cosa ti piacerebbe fare e quanto tempo hai. Ti aiutiamo a scegliere il giro e a capire cosa prenotare prima di partire.',
+    title: 'La nostra',
+    accent: 'guida',
+    suggestions: 'I nostri consigli',
+    intro: 'Un sentiero nel bosco, un pranzo in malga o un pomeriggio sulla neve. Scegli la stagione e quello che ti va di fare. Se sei indeciso tra due gite, scrivici e ti diamo una mano.',
     contact: 'Scrivici su WhatsApp',
     seasonTitle: 'Stagione',
     summer: 'Estate',
@@ -65,8 +67,10 @@ const copyByLang = {
   },
   en: {
     eyebrow: 'The Appartamenti Tiziana guide',
-    title: 'Our local guide',
-    intro: 'These are the places we recommend to our guests. Tell us what you enjoy and how much time you have. We’ll help you plan a route and work out what to book ahead.',
+    title: 'Our local',
+    accent: 'guide',
+    suggestions: 'Our recommendations',
+    intro: 'A forest walk, lunch at a mountain hut or an afternoon in the snow. Choose a season and what you feel like doing. If you’re torn between two outings, send us a message.',
     contact: 'Message us on WhatsApp',
     seasonTitle: 'Season',
     summer: 'Summer',
@@ -102,8 +106,10 @@ const copyByLang = {
   },
   de: {
     eyebrow: 'Der Guide von Appartamenti Tiziana',
-    title: 'Unser Gästeguide',
-    intro: 'Hier findest du die Orte, die wir unseren Gästen empfehlen. Erzähl uns, worauf du Lust hast und wie viel Zeit du hast. Wir helfen dir bei der Tourenwahl und sagen dir, was du vorab buchen solltest.',
+    title: 'Unser',
+    accent: 'Gästeguide',
+    suggestions: 'Unsere Tipps',
+    intro: 'Ein Waldspaziergang, eine Einkehr auf der Alm oder ein Nachmittag im Schnee. Wähle die Jahreszeit und das, worauf du Lust hast. Wenn du zwischen zwei Ausflügen schwankst, helfen wir dir gerne weiter.',
     contact: 'Schreib uns auf WhatsApp',
     seasonTitle: 'Jahreszeit',
     summer: 'Sommer',
@@ -183,6 +189,16 @@ const eventsByLang = {
 
 const eventsCopy = eventsByLang[lang];
 
+// Scenery between rows of results, independent of each individual recommendation.
+const views = [
+  ['summer', 'seasons/summer-hero', 1800, 1013],
+  ['winter', 'seasons/winter-hero', 1800, 1013],
+  ['summer', 'attivita-trekking', 1280, 719],
+  ['winter', 'inverno-val-di-sole-1600', 1600, 900],
+  ['summer', 'estate-val-di-sole-1600', 1600, 900],
+  ['winter', 'attivita-inverno', 1800, 1200],
+] as const;
+
 const iconByTag = {
   easy_hikes: '/icons/guide/easy-hikes.svg',
   challenging_hikes: '/icons/guide/challenging-hikes.svg',
@@ -212,13 +228,12 @@ const iconByTag = {
   >
     <header class="page-hero guest-guide-hero">
       <div>
-        <h1 class="page-title">{copy.title}</h1>
+        <h1 class="page-title">{copy.title} <em>{copy.accent}</em></h1>
         <p class="page-lede">{copy.intro}</p>
+        <a class="guide-contact" href={guideWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{copy.contact}</a>
       </div>
-      <a class="guide-contact" href={guideWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{copy.contact}</a>
+      <img class="guide-lead-photo" src="/photos/seasons/rock-panorama.webp" alt="" width="1440" height="1260" fetchpriority="high" />
     </header>
-
-
 
     <section class="section guide-events-section">
       <div class="guide-events-note">
@@ -262,7 +277,13 @@ const iconByTag = {
         </aside>
 
         <div class="guide-results">
+          <template data-views>
+            {views.map(([season, src, width, height]) => (
+              <img class="guide-view" data-view={season} src={'/photos/'+src+'.webp'} {width} {height} alt="" loading="lazy" decoding="async" />
+            ))}
+          </template>
           <div class="results-toolbar" aria-live="polite">
+            <h2>{copy.suggestions}</h2>
             <strong class="results-count" data-results-count>{guestGuideActivities.length} {copy.results}</strong>
           </div>
 
@@ -346,6 +367,8 @@ const iconByTag = {
         cards.forEach((card) => grid.appendChild(card));
       }
 
+      const template = root.querySelector('[data-views]');
+      const views = template instanceof HTMLTemplateElement ? [...template.content.querySelectorAll('img')] : [];
       const clearButton = root.querySelector('[data-clear-filters]');
       const count = root.querySelector('[data-results-count]');
       const noResults = root.querySelector('[data-no-results]');
@@ -398,7 +421,7 @@ const iconByTag = {
       };
 
       const update = () => {
-        let visible = 0;
+        const shown: HTMLElement[] = [];
 
         cards.forEach((card) => {
           if (!(card instanceof HTMLElement)) return;
@@ -408,8 +431,18 @@ const iconByTag = {
             cardHasTag(card, activeTag);
 
           card.hidden = !show;
-          if (show) visible += 1;
+          if (show) shown.push(card);
         });
+
+        const visible = shown.length;
+        // Never split a two-column row or put a panorama after the last result.
+        views.forEach(view => view.remove());
+        if (!activeTag) {
+          views.filter(view => !season || view.dataset.view === season).forEach((view, index) => {
+            const after = 4 + index * 10;
+            if (visible >= after + 2) shown[after - 1].after(view);
+          });
+        }
 
         if (count instanceof HTMLElement) {
           count.textContent = `${visible} ${resultLabel}`.trim();
@@ -457,21 +490,22 @@ const iconByTag = {
   </script>
 
   <style>
-.guest-guide{max-width:1760px;margin:auto;padding:130px clamp(20px,4.2vw,72px) 36px}
-.guest-guide .guest-guide-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 34px;flex-wrap:wrap;padding:26px 0 28px;background:none;border-bottom:1px solid var(--line)}
-.guest-guide .guide-contact{font-size:.87rem;font-weight:600;line-height:1.55;border-bottom:2px solid #a2b841;padding:4px 0}
+.guest-guide{--rule:#173d3542;max-width:1760px;margin:auto;padding:130px clamp(20px,4.2vw,72px) 36px}
+.guest-guide .guest-guide-hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%;padding:30px 0;background:none}
+.guide-lead-photo{width:100%;height:clamp(224px,18vw,315px);object-fit:cover;object-position:center 31%}
+.guest-guide .guide-contact{display:inline-block;margin-top:12px;font-size:.9rem;font-weight:600;line-height:1.55;border-bottom:2px solid #a2b841;padding:4px 0}
 .guest-guide .guide-contact:hover{border-color:var(--ink)}
-.guest-guide .page-title{font:400 clamp(2.7rem,5vw,4.75rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0}
-.guest-guide .page-lede{font-size:.96rem;line-height:1.6;margin:12px 0 0;max-width:72ch;color:var(--muted)}
+.guest-guide .page-title{font:400 clamp(2.7rem,4.7vw,4.75rem)/1.06 Newsreader,Georgia,serif;letter-spacing:-.04em;margin:0;color:var(--forest)}
+.guest-guide .page-lede{font-size:.98rem;line-height:1.6;margin:12px 0 0;max-width:58ch;color:#42564f;text-wrap:pretty}
 .guest-guide .section{padding-inline:0;max-width:none}
-.guide-events-section{padding-block:18px 0;background:none}
-.guide-events-note{display:flex;align-items:center;justify-content:space-between;gap:15px;background:color-mix(in srgb,var(--lime) 36%,var(--paper));border-left:4px solid var(--lime);padding:13px 17px}
+.guide-events-section{padding-block:0;background:none}
+.guide-events-note{display:flex;align-items:center;justify-content:space-between;gap:15px;background:color-mix(in srgb,var(--lime) 36%,var(--paper));border-block:1px solid #173d352b;padding:15px 20px}
 .guide-events-copy p{margin:0;font-size:.86rem}
 .guide-events-link{font-size:.78rem;font-weight:650;white-space:nowrap}
-.guide-browser-section{padding-block:26px 12px;background:none}
+.guide-browser-section{padding-block:32px 12px;background:none}
 .guide-browser{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
-.guide-filters{position:sticky;top:110px;padding:17px 18px;background:var(--cream);border-top:4px solid var(--lime)}
-.filter-group+.filter-group{margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}
+.guide-filters{position:sticky;top:110px;padding:17px 18px;background:var(--cream);border:1px solid var(--rule);border-top:4px solid var(--lime)}
+.filter-group+.filter-group{margin-top:19px;padding-top:17px;border-top:1px solid var(--rule)}
 .filter-heading-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .filter-group h2{font-size:.8rem;margin:0 0 12px;font-weight:650}
 .season-buttons{display:grid;grid-template-columns:1fr 1fr;gap:5px}
@@ -486,10 +520,13 @@ const iconByTag = {
 .season-button:disabled,.filter-chip:disabled{opacity:.35;cursor:default}
 .clear-filters{background:none;border:0;text-decoration:underline;color:var(--muted);font-size:.67rem;padding:0;cursor:pointer}
 .clear-filters:disabled{opacity:.35;cursor:default}
-.results-toolbar{display:flex;justify-content:flex-end;align-items:center;margin-bottom:12px;min-height:24px}
+.results-toolbar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:18px;padding:4px 0 10px;border-bottom:1px solid var(--rule)}
+.results-toolbar h2{margin:0;color:var(--forest);font:440 clamp(1.5rem,2.1vw,2.3rem)/1.1 Newsreader,Georgia,serif;letter-spacing:-.03em}
+.guide-view{grid-column:1/-1;width:100%;height:clamp(165px,17vw,265px);object-fit:cover;object-position:center 48%;margin-block:6px}
+.results-count{flex-shrink:0}
 .results-count{font-size:.75rem;color:var(--muted);font-weight:550}
 .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.guide-card{scroll-margin-top:114px;padding:19px 21px;background:var(--paper);border:1px solid var(--line);min-width:0}
+.guide-card{scroll-margin-top:114px;padding:19px 21px;background:var(--paper);border:1px solid var(--rule);min-width:0}
 .guide-card:not([hidden]){display:flex;flex-direction:column}
 .guide-card[hidden]{display:none!important}
 .guide-card-head{display:flex;align-items:center;gap:10px}
@@ -498,13 +535,13 @@ const iconByTag = {
 .guide-card-topline{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
 .guide-location{font-size:.72rem;color:var(--muted)}
 .booking-badge{font-size:.65rem;color:var(--ink);background:var(--lime);padding:3px 6px}
-.guide-card h2{font:400 clamp(1.35rem,1.8vw,1.85rem)/1.12 Georgia,serif;letter-spacing:-.03em;margin:13px 0 8px}
-.guide-description{font-size:.85rem;line-height:1.58;margin:0;color:var(--muted)}
+.guide-card h2{font:400 clamp(1.35rem,1.8vw,1.85rem)/1.12 Newsreader,Georgia,serif;letter-spacing:-.03em;margin:13px 0 8px}
+.guide-description{font-size:.875rem;line-height:1.58;margin:0;color:#45574f;text-wrap:pretty}
 .guide-tags{display:flex;flex-wrap:wrap;gap:6px 12px;margin:13px 0 8px}
 .guide-tag{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;color:var(--muted)}
 .guide-tag img{width:14px;height:14px}
 .drive-time{font-size:.75rem;color:var(--muted);margin:4px 0 13px}
-.guide-card-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.guide-card-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--rule)}
 .guide-phone{white-space:nowrap}
 .guide-card-actions a{font-size:.75rem;font-weight:650;text-decoration:underline;text-decoration-color:#9caf42;text-decoration-thickness:2px;text-underline-offset:4px}
 .guide-card-actions a:hover,.guide-events-link:hover{color:#657b28}
@@ -513,6 +550,10 @@ const iconByTag = {
 .guide-back-section>a{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:17px 0;font:400 1.5rem/1.2 Georgia,serif}
 .guest-guide :is(a,button):focus-visible{outline:2px solid #87963e;outline-offset:3px}
 @media(max-width:1000px){.guide-browser{grid-template-columns:210px minmax(0,1fr);gap:20px}.guide-grid{grid-template-columns:1fr}}
-@media(max-width:760px){.guest-guide{padding-top:110px}.guide-browser{grid-template-columns:1fr;gap:14px}.guide-filters{position:static;padding:13px}.filter-chips{display:flex;flex-wrap:wrap;gap:5px}.filter-chip{font-size:.72rem;min-height:34px}.guest-guide .guest-guide-hero{padding:14px 0 20px}.guest-guide .page-title{font-size:2.75rem}.guide-card{padding:16px}.guide-events-note{align-items:flex-start;flex-direction:column;gap:7px}.guide-browser-section{padding-top:16px}}
+@media(max-width:760px){.guest-guide{padding-top:110px}.guide-browser{grid-template-columns:1fr;gap:14px}.guide-filters{position:static;padding:13px}.filter-chips{display:flex;flex-wrap:wrap;gap:5px}.filter-chip{font-size:.72rem;min-height:34px}.guest-guide .guest-guide-hero{grid-template-columns:1fr;gap:20px;padding:14px 0 16px}
+.guide-lead-photo{height:clamp(150px,40vw,235px)}
+.guide-view{height:clamp(130px,35vw,230px)}
+.results-toolbar{margin-block:12px 16px;flex-wrap:wrap}
+.results-toolbar h2{font-size:clamp(1.2rem,5vw,1.55rem)}.guest-guide .page-title{font-size:2.75rem}.guide-card{padding:16px}.guide-events-note{align-items:flex-start;flex-direction:column;gap:7px}.guide-browser-section{padding-top:16px}}
 </style>
 </BaseLayout>

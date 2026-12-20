@@ -59,19 +59,26 @@ try{
   assert.equal(await page.locator('.seasons-editorial .home-season').count(),2);
   assert.equal(await page.locator('.home-header a[href$="/novita/"],.home-header a[href$="/news/"],.home-header a[href$="/neuigkeiten/"]').count(),0);
   assert.equal(await page.locator('.guide-preview details').count(),0);
-  assert.equal(await page.locator('.guide-photos img').count(),2);
+  assert.deepEqual(await page.locator('.guide-photos img').evaluateAll(imgs=>imgs.map(img=>img.src.split('/').pop())),
+    ['in-vetta.webp','in-ferrata.webp','cucciolo.webp','al-lago.webp']);
   const askHosts=page.locator('.guide-copy a[href^="https://wa.me/"]');
   assert.ok(await askHosts.isVisible());
   assert.ok(new URL(await askHosts.getAttribute('href')).searchParams.get('text').includes('Val di Sole'));
-  assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<320),'Compact guide preview');
+  assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<460),'Four-photo guide preview');
   assert.equal(await page.locator('.guide-preview-link').getAttribute('href'),'/appartamentitiziana-dev/'+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]));
   if(screenshots&&lang==='it')await page.locator('.guide-preview').screenshot({path:screenshots+'/guide-preview-desktop.png'});
   const guidePage=await browser.newPage({viewport:{width:1440,height:900}});
   await guidePage.goto(base+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]),{waitUntil:'networkidle'});
+  const footer=await page.locator('.tiziana-footer').innerText();
+  assert.equal(await guidePage.locator('.tiziana-footer').innerText(),footer);
+  assert.ok(await guidePage.locator('.guide-lead-photo').evaluate(img=>img.naturalWidth>0));
+  assert.equal(await guidePage.locator('[data-view]').count(),6);
   const total=await guidePage.locator('[data-guide-card]').count();
   assert.ok(total>=57);
   assert.equal(await guidePage.locator('.guide-contact').getAttribute('href'),await askHosts.getAttribute('href'));
   await guidePage.locator('[data-season-button="winter"]').click();
+  assert.equal(await guidePage.locator('[data-view="summer"]').count(),0);
+  assert.equal(await guidePage.locator('[data-view="winter"]').count(),3);
   for(const id of ['huskyland-tonale','fede-ranch','equitazione-pellizzano','malga-stablasolo','malga-monte-sole','malga-fratte','malga-panciana']){
     const card=guidePage.locator('#'+id);
     assert.ok(await card.isVisible(),id);
@@ -99,6 +106,9 @@ try{
   if(screenshots&&lang==='it')await guidePage.screenshot({path:screenshots+'/contacts-mobile.png',fullPage:true});
   await guidePage.setViewportSize({width:1440,height:900});
   if(screenshots&&lang==='it')await guidePage.screenshot({path:screenshots+'/contacts-desktop.png',fullPage:true});
+  assert.equal(await guidePage.locator('.tiziana-footer').innerText(),footer);
+  await guidePage.setViewportSize({width:1440,height:1200});
+  assert.ok(await guidePage.locator('.tiziana-footer').evaluate(el=>Math.abs(el.getBoundingClientRect().bottom + scrollY - document.documentElement.scrollHeight)<2),'Footer must reach the bottom of Contacts');
   await guidePage.close();
   const eventUrl='https://www.visitvaldisole.it/'+({it:'it/eventi',en:'en/events',de:'de/veranstaltungen'}[lang]);
   assert.equal(await page.locator('.season-events-link').getAttribute('href'),eventUrl);
@@ -183,6 +193,7 @@ try{
   const authors=page.locator('.guest-authors button');
   assert.equal(await authors.count(),8);
   const active=page.locator('.guest-review[aria-hidden=false]');
+  assert.equal(await active.locator('figcaption').textContent(),'Daniela');
   const checkQuote = async () => {
     const name=await page.locator('.guest-authors [aria-pressed=true]').textContent();
     assert.equal(await active.locator('figcaption').textContent(),name);
@@ -211,9 +222,13 @@ try{
   assert.equal(await page.locator('.footer-territory img').count(),2);
   assert.ok((await page.locator('.footer-meta').textContent()).includes('Copyright ©'));
   assert.ok(await page.locator('.footer-territory img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth>0)}));
-  const footerMetrics=await page.locator('.home-footer').evaluate(el=>({height:el.getBoundingClientRect().height,display:getComputedStyle(el).display,padding:getComputedStyle(el).padding,background:getComputedStyle(el).backgroundColor}));
+  const footerMetrics=await page.locator('.tiziana-footer').evaluate(el=>({height:el.getBoundingClientRect().height,display:getComputedStyle(el).display,padding:getComputedStyle(el).padding,background:getComputedStyle(el).backgroundColor}));
   console.log('Footer '+lang+': '+JSON.stringify(footerMetrics));
-  const addresses=page.locator('.home-footer .addresses a');
+  assert.ok(await page.locator('.tiziana-footer').evaluate(el=>{
+    const size = selector => parseFloat(getComputedStyle(el.querySelector(selector)).fontSize);
+    return [...el.querySelectorAll('address a')].every(a=>parseFloat(getComputedStyle(a).fontSize)>size('.addresses strong'));
+  }));
+  const addresses=page.locator('.tiziana-footer .addresses a');
   assert.equal(await addresses.count(),2);
   for(const [index,street] of ['Via Blanchette 3','Arnago 11/A'].entries()){
     const link=addresses.nth(index);
@@ -221,18 +236,18 @@ try{
     assert.ok(new URL(await link.getAttribute('href')).searchParams.get('query').includes(street));
   }
   assert.ok(footerMetrics.height<190,'Compact footer desktop: '+JSON.stringify(footerMetrics));
-  assert.equal(await page.locator('.home-footer').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(217, 240, 110)');
+  assert.equal(await page.locator('.tiziana-footer').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(217, 240, 110)');
   assert.ok((await page.locator('.footer-call').getAttribute('href')).startsWith('tel:'));
   assert.ok((await page.locator('.footer-book').getAttribute('href')).endsWith(lang==='it'?'/disponibilita/':'/'+lang+'/availability/'));
   for(const prefix of ['mailto:', 'https://wa.me/', 'tel:']){
-    const contact=page.locator('.home-footer a[href^="'+prefix+'"]');
+    const contact=page.locator('.tiziana-footer a[href^="'+prefix+'"]');
     assert.ok(await contact.isVisible());
     assert.ok((await contact.innerText()).trim().length>0);
   }
   if(screenshots&&lang==='it'){
     await page.locator('.seasons-editorial').screenshot({path:screenshots+'/seasons-desktop.png'});
     await page.locator('.guest-voices').screenshot({path:screenshots+'/reviews-desktop.png'});
-    await page.locator('.home-footer').screenshot({path:screenshots+'/footer-desktop.png'});
+    await page.locator('.tiziana-footer').screenshot({path:screenshots+'/footer-desktop.png'});
   }
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   assert.equal(await page.locator('.home-header .header-topline > *').count(),3);
@@ -312,9 +327,8 @@ try{
    await page.goto(target,{waitUntil:'networkidle'});
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert.equal(overflow,false,'Horizontal overflow: '+target);
-   const isHome=!target.includes('?');
-   const footerHeight=await page.locator(isHome?'.home-footer':'.footer-compact').evaluate(el=>el.getBoundingClientRect().height);
-   assert.ok(footerHeight<(isHome?365:190),'Compact footer mobile: '+footerHeight);
+   const footerHeight=await page.locator('.tiziana-footer').evaluate(el=>el.getBoundingClientRect().height);
+   assert.ok(footerHeight<380,'Compact footer mobile: '+footerHeight);
    if(!target.includes('?')){
      assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<430),'Compact mobile seasons');
      await checkSeasonTitles();
