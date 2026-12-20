@@ -4,6 +4,7 @@ import AvailabilityRequest from './AvailabilityRequest.astro';
 import ApartmentPreview from './ApartmentPreview.astro';
 import GuidePreview from './GuidePreview.astro';
 import GuestReviews from './GuestReviews.astro';
+import HomeFooter from './HomeFooter.astro';
 import './home.css';
 
 interface Props { lang: 'it' | 'en' | 'de' }
@@ -16,6 +17,7 @@ const t = {
     welcome: 'Benvenuti in', view: 'I tetti di Carciato e la Val di Sole in autunno',
     dates: 'Richiedi disponibilità', explore: 'Scopri gli appartamenti',
     valley: 'La Val di Sole,', seasons: 'in ogni stagione', events: 'Eventi in programma',
+    captions: ['A piedi tra laghi alpini e rifugi', 'Sugli sci da Folgarida a Campiglio'],
     calendar: 'it/eventi', summer: 'Estate', winter: 'Inverno',
     paths: ['/estate-val-di-sole/', '/inverno-val-di-sole/'],
   },
@@ -25,6 +27,7 @@ const t = {
     welcome: 'Welcome to', view: 'The rooftops of Carciato and Val di Sole in autumn',
     dates: 'Enquire about dates', explore: 'Explore the apartments',
     valley: 'Val di Sole,', seasons: 'in every season', events: 'What’s on',
+    captions: ['Hikes to alpine lakes and huts', 'Ski from Folgarida to Campiglio'],
     calendar: 'en/events', summer: 'Summer', winter: 'Winter',
     paths: ['/en/summer-val-di-sole/', '/en/winter-val-di-sole/'],
   },
@@ -34,6 +37,7 @@ const t = {
     welcome: 'Willkommen im', view: 'Blick über die Dächer von Carciato ins herbstliche Val di Sole',
     dates: 'Zeitraum anfragen', explore: 'Ferienwohnungen entdecken',
     valley: 'Val di Sole,', seasons: 'zu jeder Jahreszeit', events: 'Veranstaltungskalender',
+    captions: ['Zu Fuß zu Bergseen und Hütten', 'Auf Skiern bis Campiglio'],
     calendar: 'de/veranstaltungen', summer: 'Sommer', winter: 'Winter',
     paths: ['/de/sommer-val-di-sole/', '/de/winter-val-di-sole/'],
   },
@@ -76,6 +80,7 @@ const cover = '/photos/hero-approved-clouds.webp';
           <a class="home-season" href={t.paths[i]}>
             <picture><img src={`/photos/seasons/${season}-home-approved.webp`} alt="" loading="lazy" decoding="async" width="1400" height="788" /></picture>
             <h3>{i ? t.winter : t.summer}</h3>
+            <span class="season-caption">{t.captions[i]}</span>
           </a>
         ))}
       </div>
@@ -84,6 +89,7 @@ const cover = '/photos/hero-approved-clouds.webp';
     <GuidePreview {lang} />
     <GuestReviews {lang} />
   </div>
+  <HomeFooter slot="footer" {lang} action={t.dates} />
 </BaseLayout>
 
 <script>

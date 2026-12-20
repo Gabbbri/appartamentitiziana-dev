@@ -75,9 +75,6 @@ body:has(#tiziana-home) .home-header .desktop-nav {
 body:has(#tiziana-home) .home-header .language a {font-size:.82rem;font-weight:600;opacity:1;letter-spacing:.045em}
 body:has(#tiziana-home) .home-header .language a.active {border-width:2px}
 body:has(#tiziana-home) .home-header.is-scrolled {transition:background .22s,padding .22s}
-body:has(#tiziana-home) footer.footer-compact .footer-meta {font-size:.74rem;letter-spacing:.02em}
-body:has(#tiziana-home) .footer-compact .footer-wordmark {font-weight:650}
-body:has(#tiziana-home) .footer-compact .footer-links :is(a,summary) {font-weight:600}
 @media(max-width:1120px) {
   body:has(#tiziana-home) .site-header.home-header {grid-template-columns:1fr auto;height:auto;gap:0 12px}
   body:has(#tiziana-home) .home-header .desktop-nav {display:none}
@@ -101,7 +98,6 @@ body:has(#tiziana-home) .footer-compact .footer-links :is(a,summary) {font-weigh
   body:has(#tiziana-home) .home-header .header-actions {gap:7px}
   body:has(#tiziana-home) .home-header .language a {font-size:.76rem}
   body:has(#tiziana-home) .header-enquiry-menu {left:0;transform:none}
-  body:has(#tiziana-home) footer.footer-compact .footer-meta {font-size:.64rem}
   #tiziana-home h2 {font-size:clamp(2rem,9.2vw,3rem)}
   #tiziana-home section[id] {scroll-margin-top:80px}
 }
@@ -204,12 +200,19 @@ body:has(#tiziana-home) .footer-compact .footer-links :is(a,summary) {font-weigh
 }
 #tiziana-home .home-season picture {
   position:absolute;inset:0;height:100%;width:100%;z-index:-1;
-  background:#145186;
+  max-height:none;aspect-ratio:auto;background:#145186;
 }
 #tiziana-home .home-season picture img {height:100%;width:100%;object-fit:cover;object-position:center 40%;transition:transform 1s ease}
 #tiziana-home .home-season picture::after {
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,#061e3659,transparent 52%);
+  background:linear-gradient(180deg,#061e3659,transparent 52%,transparent 62%,#091d2bd4);
+}
+#tiziana-home .season-caption {
+  position:absolute;bottom:7%;padding-inline:10px;
+  color:white;text-align:center;text-wrap:balance;
+  font-size:clamp(.94rem,1.14vw,1.18rem);line-height:1.35;
+  letter-spacing:.01em;font-weight:500;
+  text-shadow:0 1px 5px #11253880;
 }
 #tiziana-home .home-season h3 {
   color:white;margin:0;padding:0;
@@ -229,6 +232,8 @@ body:has(#tiziana-home) .footer-compact .footer-links :is(a,summary) {font-weigh
   .seasons-heading {display:block;margin-bottom:20px}
   #tiziana-home .season-events-link {margin-top:10px}
   #tiziana-home .home-season {height:clamp(184px,54vw,300px)}
+  #tiziana-home .season-caption {font-size:clamp(.78rem,3.35vw,.96rem)}
+  #tiziana-home .home-season picture::after {background:linear-gradient(#061e3659,transparent 46%,#091d2bb8 82%,#091d2bde)}
   #tiziana-home .home-season h3 {top:13%;font-size:clamp(2rem,8.8vw,3rem)}
   #tiziana-home .home-season h3::after {width:30px;margin-top:3px}
 }
@@ -239,7 +244,7 @@ body:has(#tiziana-home) .footer-compact .footer-links :is(a,summary) {font-weigh
 }
 
 /* Draw diagonal arrows consistently on platforms that substitute emoji. */
-body:has(#tiziana-home) :is(.stay-submit, .footer-links a, .header-enquiry-menu a, .mobile-availability) > span[aria-hidden],
+body:has(#tiziana-home) :is(.stay-submit, .header-enquiry-menu a, .mobile-availability) > span[aria-hidden],
 #tiziana-home .apt-preview-option .arrow {
   display:inline-block;flex:none;width:1em;height:1em;color:inherit;
   text-indent:-9999px;overflow:hidden;background:currentColor;

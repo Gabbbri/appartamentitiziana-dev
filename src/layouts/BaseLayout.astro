@@ -90,6 +90,6 @@ const schemas = schema ? [...commonSchema, ...(Array.isArray(schema) ? schema : 
     <main id="contenuto">
       <slot />
     </main>
-    <Footer lang={lang} {homeHero} />
+    <slot name="footer"><Footer lang={lang} {homeHero} /></slot>
   </body>
 </html>

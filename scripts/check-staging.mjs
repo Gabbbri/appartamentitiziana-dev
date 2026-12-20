@@ -108,12 +108,16 @@ try{
   const checkSeasonTitles = async () => {
     const labels = page.locator('.seasons-editorial .home-season h3');
     assert.equal(await labels.count(),2);
+    assert.equal(await page.locator('.home-season .season-caption').count(),2);
     assert.ok(await labels.evaluateAll(nodes => nodes.every(node => {
       const title=node.getBoundingClientRect();
       const image=node.closest('a').querySelector('img').getBoundingClientRect();
-      return title.top>=image.top && title.bottom<=image.top+image.height*.4
+      const caption=node.closest('a').querySelector('.season-caption').getBoundingClientRect();
+      return caption.top>title.bottom && caption.bottom<=image.bottom-6 && caption.height>0
+        && caption.left>=image.left-1 && caption.right<=image.right+1
+        && title.top>=image.top && title.bottom<=image.top+image.height*.4
         && title.left>=image.left && title.right<=image.right;
-    })), 'Season titles must fit inside the sky');
+    })), 'Season titles and captions must fit inside each photo');
   };
   await checkSeasonTitles();
   const seasonHeight=await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height);
@@ -161,17 +165,19 @@ try{
   }
   assert.equal(await page.locator('main .kicker').count(),0,'No numbered homepage labels');
   assert.equal(await page.locator('main #contatto').count(),0,'Remove redundant concluding CTA');
-  assert.equal(await page.locator('.guest-review').count(),3);
+  assert.equal(await page.locator('.guest-review').count(),8);
+  assert.equal(await page.locator('.guest-signature').textContent(),'Appartamenti Tiziana');
   assert.equal(await page.locator('.guest-voices a[href^="http"], [data-review-next], [data-review-prev]').count(),0);
   assert.ok(await page.locator('.guest-voices').evaluate(el=>el.getBoundingClientRect().height<350),'Compact review section');
   const authors=page.locator('.guest-authors button');
+  assert.equal(await authors.count(),8);
   const active=page.locator('.guest-review[aria-hidden=false]');
   const checkQuote = async () => {
     const name=await page.locator('.guest-authors [aria-pressed=true]').textContent();
     assert.equal(await active.locator('figcaption').textContent(),name);
     const original=fullReviews.filter({hasText:name});
     assert.ok((await original.locator('p').textContent()).includes(await active.locator('q').textContent()));
-    assert.equal(await active.locator('.guest-review-stars').textContent(),await original.locator('.guest-review-stars').textContent());
+    assert.deepEqual(await active.locator('.guest-review-stars').allTextContents(),await original.locator('.guest-review-stars').allTextContents());
   };
   await checkQuote();
   for(const author of await authors.all()){
@@ -181,28 +187,34 @@ try{
   }
   await authors.last().press('ArrowRight');
   assert.equal(await authors.first().getAttribute('aria-pressed'),'true');
+  await authors.nth(2).click();
   await page.locator('.guest-voices-all').click();
   assert.ok(await page.locator('[data-reviews-dialog]').isVisible());
-  assert.equal(await page.locator('[data-full-review]').count(),8);
+  assert.equal(await fullReviews.count(),8);
+  assert.equal(await fullReviews.first().locator('strong').textContent(),'Cristina');
+  assert.equal(await page.locator('.guest-dialog-head p').count(),0);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('[data-reviews-dialog]').isVisible(),false);
+  assert.ok(await page.locator('.guest-voices-all').evaluate(el=>el===document.activeElement));
+  await authors.first().click();
   assert.equal(await page.locator('.footer-territory img').count(),2);
   assert.ok((await page.locator('.footer-meta').textContent()).includes('Copyright ©'));
   assert.ok(await page.locator('.footer-territory img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth>0)}));
-  const footerMetrics=await page.locator('.footer-compact').evaluate(el=>({height:el.getBoundingClientRect().height,display:getComputedStyle(el).display,padding:getComputedStyle(el).padding,background:getComputedStyle(el).backgroundColor}));
+  const footerMetrics=await page.locator('.home-footer').evaluate(el=>({height:el.getBoundingClientRect().height,display:getComputedStyle(el).display,padding:getComputedStyle(el).padding,background:getComputedStyle(el).backgroundColor}));
   console.log('Footer '+lang+': '+JSON.stringify(footerMetrics));
   assert.ok(footerMetrics.height<150,'Compact footer desktop: '+JSON.stringify(footerMetrics));
-  assert.equal(await page.locator('.footer-compact').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(217, 240, 110)');
+  assert.equal(await page.locator('.home-footer').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(217, 240, 110)');
   assert.ok((await page.locator('.footer-call').getAttribute('href')).startsWith('tel:'));
   assert.ok((await page.locator('.footer-book').getAttribute('href')).endsWith(lang==='it'?'/disponibilita/':'/'+lang+'/availability/'));
-  await page.locator('.footer-enquiry summary').click();
-  assert.ok(await page.locator('.footer-enquiry-menu a').first().isVisible());
-  await page.keyboard.press('Escape');
-  assert.equal(await page.locator('.footer-enquiry').getAttribute('open'),null);
+  for(const prefix of ['mailto:', 'https://wa.me/', 'tel:']){
+    const contact=page.locator('.home-footer a[href^="'+prefix+'"]');
+    assert.ok(await contact.isVisible());
+    assert.ok((await contact.innerText()).trim().length>0);
+  }
   if(screenshots&&lang==='it'){
     await page.locator('.seasons-editorial').screenshot({path:screenshots+'/seasons-desktop.png'});
     await page.locator('.guest-voices').screenshot({path:screenshots+'/reviews-desktop.png'});
-    await page.locator('.footer-compact').screenshot({path:screenshots+'/footer-desktop.png'});
+    await page.locator('.home-footer').screenshot({path:screenshots+'/footer-desktop.png'});
   }
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   assert.equal(await page.locator('.home-header .header-topline > *').count(),3);
@@ -282,7 +294,9 @@ try{
    await page.goto(target,{waitUntil:'networkidle'});
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert.equal(overflow,false,'Horizontal overflow: '+target);
-   assert.ok(await page.locator('.footer-compact').evaluate(el=>el.getBoundingClientRect().height<190),'Compact footer mobile');
+   const isHome=!target.includes('?');
+   const footerHeight=await page.locator(isHome?'.home-footer':'.footer-compact').evaluate(el=>el.getBoundingClientRect().height);
+   assert.ok(footerHeight<(isHome?270:190),'Compact footer mobile: '+footerHeight);
    if(!target.includes('?')){
      assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<430),'Compact mobile seasons');
      await checkSeasonTitles();
