@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AvailabilityRequest from './AvailabilityRequest.astro';
 import ApartmentPreview from './ApartmentPreview.astro';
+import SeasonLogos from './SeasonLogos.astro';
 import GuidePreview from './GuidePreview.astro';
 import GuestReviews from './GuestReviews.astro';
 import './home.css';
@@ -16,8 +17,7 @@ const t = {
     welcome: 'Benvenuti in', view: 'I tetti di Carciato e la Val di Sole in autunno',
     dates: 'Richiedi disponibilità', explore: 'Scopri gli appartamenti',
     valley: 'La Val di Sole,', seasons: 'in ogni stagione', events: 'Eventi in programma',
-    captions: ['A piedi tra laghi alpini e rifugi', 'Sugli sci da Folgarida a Campiglio'],
-    calendar: 'it/eventi', experiences: [['Esperienza', 'estiva'], ['Esperienza', 'invernale']],
+    calendar: 'it/eventi', experiences: ['Esperienza estiva', 'Esperienza invernale'],
     paths: ['/estate-val-di-sole/', '/inverno-val-di-sole/'],
   },
   en: {
@@ -26,8 +26,7 @@ const t = {
     welcome: 'Welcome to', view: 'The rooftops of Carciato and Val di Sole in autumn',
     dates: 'Enquire about dates', explore: 'Explore the apartments',
     valley: 'Val di Sole,', seasons: 'in every season', events: 'What’s on',
-    captions: ['Hikes to alpine lakes and huts', 'Ski from Folgarida to Campiglio'],
-    calendar: 'en/events', experiences: [['Experience', 'summer'], ['Experience', 'winter']],
+    calendar: 'en/events', experiences: ['Experience summer', 'Experience winter'],
     paths: ['/en/summer-val-di-sole/', '/en/winter-val-di-sole/'],
   },
   de: {
@@ -36,8 +35,7 @@ const t = {
     welcome: 'Willkommen im', view: 'Blick über die Dächer von Carciato ins herbstliche Val di Sole',
     dates: 'Zeitraum anfragen', explore: 'Ferienwohnungen entdecken',
     valley: 'Val di Sole,', seasons: 'zu jeder Jahreszeit', events: 'Veranstaltungskalender',
-    captions: ['Zu Fuß zu Bergseen und Hütten', 'Auf Skiern bis Campiglio'],
-    calendar: 'de/veranstaltungen', experiences: [['Erlebe den', 'Sommer'], ['Erlebe den', 'Winter']],
+    calendar: 'de/veranstaltungen', experiences: ['Erlebe den Sommer', 'Erlebe den Winter'],
     paths: ['/de/sommer-val-di-sole/', '/de/winter-val-di-sole/'],
   },
 }[lang];
@@ -75,12 +73,14 @@ const cover = '/photos/hero-approved-clouds.webp';
         </a>
       </div>
       <div class="season-pair">
-        {['summer', 'winter'].map((season, i) => (
-          <a class="home-season" href={t.paths[i]}>
-            <picture><img src={`/photos/seasons/${season}-home-approved.webp`} alt="" loading="lazy" decoding="async" width="1400" height="788" /></picture>
-            <h3><span>{t.experiences[i][0]}</span> {t.experiences[i][1]}</h3>
-            <span class="season-caption">{t.captions[i]}</span>
-          </a>
+        {(['summer', 'winter'] as const).map((season, i) => (
+          <div class="season-column">
+            <a class="home-season" href={t.paths[i]}>
+              <picture><img src={`/photos/seasons/${season}-home-approved.webp`} alt="" loading="lazy" decoding="async" width="1400" height="788" /></picture>
+              <h3>{t.experiences[i]}</h3>
+            </a>
+            <SeasonLogos {season} />
+          </div>
         ))}
       </div>
     </section>

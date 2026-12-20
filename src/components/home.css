@@ -186,26 +186,14 @@ body:has(#tiziana-home) .home-header.is-scrolled {transition:background .22s,pad
 #tiziana-home .home-season picture img {height:100%;width:100%;object-fit:cover;object-position:center 40%;transition:transform 1s ease}
 #tiziana-home .home-season picture::after {
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,#061e3659,transparent 52%,transparent 62%,#091d2bd4);
-}
-#tiziana-home .season-caption {
-  position:absolute;bottom:7%;padding-inline:10px;
-  color:white;text-align:center;text-wrap:balance;
-  font-size:clamp(.94rem,1.14vw,1.18rem);line-height:1.35;
-  letter-spacing:.01em;font-weight:500;
-  text-shadow:0 1px 5px #11253880;
+  background:linear-gradient(180deg,#061e3675,transparent 49%);
 }
 #tiziana-home .home-season h3 {
   color:white;margin:0;padding:0;
-  font:italic 350 clamp(3rem,4.7vw,5.25rem)/1 var(--display);
+  font:italic 380 clamp(1.8rem,3.55vw,3.65rem)/1.08 var(--display);
   letter-spacing:-.04em;
-  position:relative;top:9%;text-align:center;
-  text-shadow:0 2px 12px #11253840;
-}
-#tiziana-home .home-season h3 span {
-  display:block;margin-bottom:.6em;
-  font:600 clamp(.66rem,.84vw,.85rem)/1.2 'DM Sans',sans-serif;
-  text-transform:uppercase;letter-spacing:.2em;
+  position:relative;top:11%;text-align:center;
+  text-shadow:0 2px 12px #11253855;
 }
 #tiziana-home .home-season h3::after {
   content:"";display:block;width:45px;height:1px;
@@ -217,12 +205,14 @@ body:has(#tiziana-home) .home-header.is-scrolled {transition:background .22s,pad
 @media(max-width:760px) {
   .seasons-heading {display:block;margin-bottom:20px}
   #tiziana-home .season-events-link {margin-top:10px}
-  #tiziana-home .home-season {height:clamp(184px,54vw,300px)}
-  #tiziana-home .season-caption {font-size:clamp(.78rem,3.35vw,.96rem)}
-  #tiziana-home .home-season picture::after {background:linear-gradient(#061e3659,transparent 46%,#091d2bb8 82%,#091d2bde)}
-  #tiziana-home .home-season h3 {top:9%;font-size:clamp(1.86rem,8.55vw,3rem)}
-  #tiziana-home .home-season h3 span {font-size:clamp(.54rem,2.4vw,.68rem);margin-bottom:.55em}
+  #tiziana-home .home-season {height:clamp(178px,29vw,220px)}
+  #tiziana-home .home-season h3 {font-size:4vw}
   #tiziana-home .home-season h3::after {width:30px;margin-top:3px}
+}
+@media(max-width:680px) {
+  .season-pair {grid-template-columns:1fr;gap:26px}
+  #tiziana-home .home-season {height:auto;aspect-ratio:16/9}
+  #tiziana-home .home-season h3 {font-size:clamp(1.65rem,8vw,3rem)}
 }
 @media(prefers-reduced-motion:reduce) {
   html:has(#tiziana-home) {scroll-behavior:auto}

@@ -6,6 +6,7 @@ const t = {
     title: 'Chiedi', accent: 'a noi', href: '/guida-ospiti/', cta: 'La nostra guida',
     intro: 'Nella nostra guida trovi i sentieri che conosciamo meglio e le malghe dove torniamo volentieri.',
     tip: 'Prima di arrivare o mentre sei qui, raccontaci che giornata hai in mente. Scegliamo insieme il percorso e ti diciamo dove lasciare l’auto e dove fermarti per pranzo.',
+    summit: 'In due sulla cresta, sopra le nuvole', climb: 'In ferrata tra le pareti di roccia', pup: 'Una carezza al cucciolo',
     signs: 'Segnavia al Rifugio Tuckett, nelle Dolomiti di Brenta',
     church: 'Il campanile tra i tetti della città, con le montagne sullo sfondo',
   },
@@ -13,6 +14,7 @@ const t = {
     title: 'Ask', accent: 'a local', href: '/en/guest-guide/', cta: 'Our guide',
     intro: 'In our guide you’ll find the trails we know best and the mountain huts we keep going back to.',
     tip: 'Before you arrive or while you’re here, tell us how you’d like to spend the day. We’ll help you choose a route and suggest where to park and where to stop for lunch.',
+    summit: 'Two hikers on a ridge above the clouds', climb: 'On a via ferrata along a rock face', pup: 'A puppy enjoying a scratch',
     signs: 'Trail signs at Rifugio Tuckett in the Brenta Dolomites',
     church: 'A church tower above the rooftops against a mountain backdrop',
   },
@@ -20,6 +22,7 @@ const t = {
     title: 'Frag', accent: 'uns', href: '/de/gaesteguide/', cta: 'Unser Guide',
     intro: 'In unserem Guide findest du die Wege, die wir am besten kennen, und die Almen, auf denen wir immer wieder einkehren.',
     tip: 'Erzähl uns vor der Anreise oder vor Ort, worauf du Lust hast. Wir helfen dir bei der Tourenwahl und verraten dir, wo du parken und zum Mittagessen einkehren kannst.',
+    summit: 'Zu zweit auf dem Grat über den Wolken', climb: 'Am Klettersteig entlang der Felswand', pup: 'Ein Welpe wird gestreichelt',
     signs: 'Wegweiser an der Tucketthütte in den Brenta-Dolomiten',
     church: 'Ein Kirchturm über den Dächern der Stadt vor den Bergen',
   },
@@ -34,14 +37,17 @@ const t = {
   </div>
   <div class="guide-photos">
     <img class="signs" src="/photos/guide/segnavia.webp" alt={t.signs} width="608" height="729" loading="lazy" decoding="async" />
+    <img class="summit" src="/photos/guide/in-vetta.webp" alt={t.summit} width="960" height="840" loading="lazy" decoding="async" />
+    <img class="climb" src="/photos/guide/in-ferrata.webp" alt={t.climb} width="600" height="800" loading="lazy" decoding="async" />
+    <img class="pup" src="/photos/guide/cucciolo.webp" alt={t.pup} width="384" height="510" loading="lazy" decoding="async" />
     <img class="church" src="/photos/guide/campanile.webp" alt={t.church} width="800" height="600" loading="lazy" decoding="async" />
   </div>
 </section>
 <style>
   .guide-preview {
     display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
-    gap:7%;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.48fr);
+    gap:5%;
     align-items:center;
     margin-block:var(--space);
   }
@@ -50,22 +56,24 @@ const t = {
   :global(#tiziana-home) .guide-preview-link {margin-top:6px;border-bottom:2px solid #a2b841}
   .guide-photos {
     display:grid;
-    grid-template-columns:55fr 45fr;
-    grid-template-rows:minmax(0,1fr);
-    align-items:center;
-    gap:clamp(8px,1vw,18px);
-    aspect-ratio:1.55;
+    grid-template-columns:29fr 40fr 31fr;
+    grid-template-rows:6fr 10fr 32fr 8fr 28fr 9fr 7fr;
+    gap:clamp(6px,.78vw,13px);
+    aspect-ratio:1.62;
   }
   img {display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
-  .signs {object-position:52% 38%}
-  .church {height:69%;object-position:63% 50%}
+  .signs {grid-area:2/2/7/3;object-position:52% 55%}
+  .summit {grid-area:1/1/5/2;object-position:51% 40%}
+  .pup {grid-area:5/1/7/2;width:72%;justify-self:end;object-position:50% 43%}
+  .climb {grid-area:2/3/4/4;width:74%;object-position:50% 56%}
+  .church {grid-area:4/3/8/4;object-position:63% 50%}
   @media(max-width:1000px){
     .guide-preview {grid-template-columns:1fr 1.05fr;gap:4%}
-    .guide-photos {aspect-ratio:1.22}
+    .guide-photos {aspect-ratio:1.32}
   }
   @media(max-width:760px){
     .guide-preview {grid-template-columns:1fr;gap:24px}
-    .guide-photos {aspect-ratio:1.32}
+    .guide-photos {aspect-ratio:1.4}
     .guide-copy {max-width:60ch}
     p {margin:12px 0}
     :global(#tiziana-home) .guide-preview-link {font-size:.85rem}

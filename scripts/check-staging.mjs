@@ -60,7 +60,7 @@ try{
   assert.equal(await page.locator('.home-header a[href$="/novita/"],.home-header a[href$="/news/"],.home-header a[href$="/neuigkeiten/"]').count(),0);
   assert.equal(await page.locator('.guide-preview details').count(),0);
   assert.deepEqual(await page.locator('.guide-photos img').evaluateAll(imgs=>imgs.map(img=>img.src.split('/').pop())),
-    ['segnavia.webp','campanile.webp']);
+    ['segnavia.webp','in-vetta.webp','in-ferrata.webp','cucciolo.webp','campanile.webp']);
   assert.equal(await page.locator('.guide-preview a').count(),1);
   assert.equal(await page.locator('.guide-preview-link').textContent(),{it:'La nostra guida',en:'Our guide',de:'Unser Guide'}[lang]);
   assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<460),'Compact guide preview');
@@ -101,6 +101,8 @@ try{
   await guidePage.goto(base+({it:'contatti/',en:'en/contacts/',de:'de/contacts/'}[lang]),{waitUntil:'networkidle'});
   assert.deepEqual(await guidePage.locator('.contact-photos img').evaluateAll(imgs=>imgs.filter(img=>img.naturalWidth).map(img=>img.src.split('/').pop())),
     ['Paese-1520.webp','valle-inverno.webp']);
+  assert.deepEqual(await guidePage.locator('.contact-photos figcaption').allTextContents(),
+    {it:['Estate · Dimaro','Inverno · Malé'],en:['Summer · Dimaro','Winter · Malé'],de:['Sommer · Dimaro','Winter · Malé']}[lang]);
   assert.equal(await guidePage.locator('.contact-method').count(),3);
   assert.equal(await guidePage.locator('.contact-locations').count(),0);
   assert.equal(await guidePage.locator('.contact-book').count(),1);
@@ -131,22 +133,34 @@ try{
   const checkSeasonTitles = async () => {
     const labels = page.locator('.seasons-editorial .home-season h3');
     assert.equal(await labels.count(),2);
-    assert.equal(await page.locator('.home-season .season-caption').count(),2);
+    assert.equal(await page.locator('.home-season .season-caption').count(),0);
     assert.ok(await labels.evaluateAll(nodes => nodes.every(node => {
       const title=node.getBoundingClientRect();
       const image=node.closest('a').querySelector('img').getBoundingClientRect();
-      const caption=node.closest('a').querySelector('.season-caption').getBoundingClientRect();
-      return caption.top>title.bottom && caption.bottom<=image.bottom-6 && caption.height>0
-        && caption.left>=image.left-1 && caption.right<=image.right+1
+      return !node.children.length && getComputedStyle(node).textTransform==='none'
         && title.top>=image.top && title.bottom<=image.top+image.height*.4
         && title.left>=image.left && title.right<=image.right;
-    })), 'Season titles and captions must fit inside each photo');
+    })), 'Season titles must sit against the sky');
+    const rows=page.locator('.season-logos');
+    assert.equal(await rows.count(),2);
+    assert.ok(await rows.evaluateAll(lists=>lists.every(list=>{
+      const logos=[...list.querySelectorAll('img')];
+      const box=list.getBoundingClientRect();
+      const photo=list.closest('.season-column').querySelector('.home-season').getBoundingClientRect();
+      const first=logos[0].getBoundingClientRect();
+      return logos.length===3 && !list.closest('a') && !list.querySelector('a,button')
+        && box.top>=photo.bottom-1 && list.scrollWidth<=list.clientWidth+1
+        && logos.every(logo=>{
+          const rect=logo.getBoundingClientRect();
+          return rect.width>0 && Math.abs(rect.y+rect.height/2-(first.y+first.height/2))<2;
+        });
+    })), 'Three non-interactive logos aligned below each photo');
   };
   await checkSeasonTitles();
   const seasonHeight=await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height);
   console.log('Season diptych '+lang+': '+seasonHeight+'px');
   if(screenshots&&lang==='it')await page.locator('.seasons-editorial').screenshot({path:screenshots+'/seasons-desktop.png'});
-  assert.ok(seasonHeight<465,'Compact desktop seasons: '+seasonHeight);
+  assert.ok(seasonHeight<565,'Compact desktop seasons: '+seasonHeight);
   const fullReviews=page.locator('[data-full-review]');
   assert.equal(await fullReviews.filter({hasText:'Cristina'}).count(),1);
   const giada=fullReviews.filter({hasText:'Giada'});
@@ -332,7 +346,7 @@ try{
    const footerHeight=await page.locator('.tiziana-footer').evaluate(el=>el.getBoundingClientRect().height);
    assert.ok(footerHeight<380,'Compact footer mobile: '+footerHeight);
    if(!target.includes('?')){
-     assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<430),'Compact mobile seasons');
+     assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<700),'Mobile photos and logo rows');
      await checkSeasonTitles();
      await authors.nth(1).click();
      await checkQuote();
