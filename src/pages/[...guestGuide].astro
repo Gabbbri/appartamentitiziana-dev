@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { guideWhatsApp } from '../data/site.js';
 import { guestGuideActivities } from '../data/guestGuideActivities.js';
 
 export function getStaticPaths() {
@@ -28,7 +29,8 @@ const copyByLang = {
   it: {
     eyebrow: 'La guida di Appartamenti Tiziana',
     title: 'La nostra guida',
-    intro: 'A corto di idee? Abbiamo raccolto i posti e le attività che consigliamo per vivere al meglio le tue giornate in Val di Sole.',
+    intro: 'Qui trovi i posti che consigliamo ai nostri ospiti. Raccontaci cosa ti piacerebbe fare e quanto tempo hai. Ti aiutiamo a scegliere il giro e a capire cosa prenotare prima di partire.',
+    contact: 'Scrivici su WhatsApp',
     seasonTitle: 'Stagione',
     summer: 'Estate',
     winter: 'Inverno',
@@ -64,7 +66,8 @@ const copyByLang = {
   en: {
     eyebrow: 'The Appartamenti Tiziana guide',
     title: 'Our local guide',
-    intro: 'Short on ideas? We collected the places and activities we recommend for making the most of your days in Val di Sole.',
+    intro: 'These are the places we recommend to our guests. Tell us what you enjoy and how much time you have. We’ll help you plan a route and work out what to book ahead.',
+    contact: 'Message us on WhatsApp',
     seasonTitle: 'Season',
     summer: 'Summer',
     winter: 'Winter',
@@ -100,7 +103,8 @@ const copyByLang = {
   de: {
     eyebrow: 'Der Guide von Appartamenti Tiziana',
     title: 'Unser Gästeguide',
-    intro: 'Keine Idee, was du unternehmen möchtest? Wir haben die Orte und Aktivitäten gesammelt, die wir für deine Tage im Val di Sole empfehlen.',
+    intro: 'Hier findest du die Orte, die wir unseren Gästen empfehlen. Erzähl uns, worauf du Lust hast und wie viel Zeit du hast. Wir helfen dir bei der Tourenwahl und sagen dir, was du vorab buchen solltest.',
+    contact: 'Schreib uns auf WhatsApp',
     seasonTitle: 'Jahreszeit',
     summer: 'Sommer',
     winter: 'Winter',
@@ -207,8 +211,11 @@ const iconByTag = {
     data-results-label={copy.results}
   >
     <header class="page-hero guest-guide-hero">
-      <h1 class="page-title">{copy.title}</h1>
-      <p class="page-lede">{copy.intro}</p>
+      <div>
+        <h1 class="page-title">{copy.title}</h1>
+        <p class="page-lede">{copy.intro}</p>
+      </div>
+      <a class="guide-contact" href={guideWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{copy.contact}</a>
     </header>
 
 
@@ -269,6 +276,7 @@ const iconByTag = {
               return (
                 <article
                   class="guide-card"
+                  id={activity.id}
                   data-guide-card
                   data-season={activity.season}
                   data-tags={activity.tags.join(' ')}
@@ -302,6 +310,7 @@ const iconByTag = {
                   <div class="guide-card-actions">
                     <a href={activity.mapsUrl} target="_blank" rel="noopener noreferrer">{copy.maps} ↗</a>
                     {websiteHref && <a href={websiteHref} target="_blank" rel="noopener noreferrer">{copy.site} ↗</a>}
+                    {activity.phone && <a class="guide-phone" href={'tel:'+activity.phone.replaceAll(' ','')}>{activity.phone}</a>}
                   </div>
                 </article>
               );
@@ -327,7 +336,8 @@ const iconByTag = {
       const cards = [...root.querySelectorAll('[data-guide-card]')];
       const grid = root.querySelector('[data-guide-grid]');
 
-      if (grid instanceof HTMLElement) {
+      // Keep direct links to individual tips stable when the page loads.
+      if (grid instanceof HTMLElement && !cards.some(card => '#'+card.id === location.hash)) {
         for (let i = cards.length - 1; i > 0; i -= 1) {
           const j = Math.floor(Math.random() * (i + 1));
           [cards[i], cards[j]] = [cards[j], cards[i]];
@@ -448,7 +458,9 @@ const iconByTag = {
 
   <style>
 .guest-guide{max-width:1760px;margin:auto;padding:130px clamp(20px,4.2vw,72px) 36px}
-.guest-guide .guest-guide-hero{padding:26px 0 28px;background:none;border-bottom:1px solid var(--line)}
+.guest-guide .guest-guide-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 34px;flex-wrap:wrap;padding:26px 0 28px;background:none;border-bottom:1px solid var(--line)}
+.guest-guide .guide-contact{font-size:.87rem;font-weight:600;line-height:1.55;border-bottom:2px solid #a2b841;padding:4px 0}
+.guest-guide .guide-contact:hover{border-color:var(--ink)}
 .guest-guide .page-title{font:400 clamp(2.7rem,5vw,4.75rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0}
 .guest-guide .page-lede{font-size:.96rem;line-height:1.6;margin:12px 0 0;max-width:72ch;color:var(--muted)}
 .guest-guide .section{padding-inline:0;max-width:none}
@@ -477,7 +489,7 @@ const iconByTag = {
 .results-toolbar{display:flex;justify-content:flex-end;align-items:center;margin-bottom:12px;min-height:24px}
 .results-count{font-size:.75rem;color:var(--muted);font-weight:550}
 .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.guide-card{padding:19px 21px;background:var(--paper);border:1px solid var(--line);min-width:0}
+.guide-card{scroll-margin-top:114px;padding:19px 21px;background:var(--paper);border:1px solid var(--line);min-width:0}
 .guide-card:not([hidden]){display:flex;flex-direction:column}
 .guide-card[hidden]{display:none!important}
 .guide-card-head{display:flex;align-items:center;gap:10px}
@@ -493,6 +505,7 @@ const iconByTag = {
 .guide-tag img{width:14px;height:14px}
 .drive-time{font-size:.75rem;color:var(--muted);margin:4px 0 13px}
 .guide-card-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.guide-phone{white-space:nowrap}
 .guide-card-actions a{font-size:.75rem;font-weight:650;text-decoration:underline;text-decoration-color:#9caf42;text-decoration-thickness:2px;text-underline-offset:4px}
 .guide-card-actions a:hover,.guide-events-link:hover{color:#657b28}
 .no-results{padding:20px;background:var(--cream);font-size:.9rem}

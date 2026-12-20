@@ -19,7 +19,12 @@
 //   typical_food
 //
 // Notes:
-// - Coordinates come from the original Appartamenti Tiziana KMZ.
+// - Coordinates come from the original Appartamenti Tiziana KMZ or the
+//   destination pages linked below (Huskyland, both riding schools and Panciana).
+// - Winter services checked 2026-12-20. Confirm daily conditions with the huts.
+//   https://www.valdirabbi.com/it/blog-della-val-di-rabbi/aperture-malghe-ristoranti-e-rifugi
+//   https://www.iltrentinodeibambini.it/slittare-dalle-malghe-trentino-alto-adige/
+//   https://www.valdirabbi.com/it/malga-monte-sole-4
 // - "website" points to an official operator/destination page where available.
 // - "mapsUrl" opens the exact saved point in Google Maps.
 // - driveMinutes is intentionally left null for now: we should add real road
@@ -71,6 +76,94 @@ export const guestGuideActivities = [
     }
   },
   {
+    id: 'huskyland-tonale',
+    name: 'Huskyland · Sleddog',
+    location: 'Passo del Tonale',
+    coordinates: { lat: 46.2574195, lng: 10.5757838 },
+    season: 'winter',
+    tags: ['adventure'],
+    bookingRecommended: true,
+    phone: '+39 0364 92231',
+    driveMinutes: null,
+    website: {
+      it: 'https://www.visitvaldisole.it/it/esperienze/sleddog-passo-tonale',
+      en: 'https://www.visitvaldisole.it/en/experiences/dog-sledding',
+      de: 'https://www.visitvaldisole.it/de/experiences/sleddog-passo-tonale',
+    },
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2574195,10.5757838',
+    description: {
+      it: 'Qui la slitta la guidi tu. Prima di partire, l’istruttore ti mostra come frenare e dare i comandi agli husky. La lezione dura circa due ore ed è aperta dai 7 anni. Prenota in anticipo e porta scarponcini da trekking. Quelli da sci non sono ammessi.',
+      en: 'You drive your own dog sled. An instructor shows you how to brake and give the huskies commands before you set off. The session lasts about two hours and is open to ages seven and up. Book ahead and wear hiking boots. Ski boots are not allowed.',
+      de: 'Du lenkst deinen Hundeschlitten selbst. Vor der Fahrt lernst du, wie du bremst und den Huskys Kommandos gibst. Die Einführung mit Fahrt dauert etwa zwei Stunden und ist ab sieben Jahren möglich. Reserviere vorab und bring Wanderschuhe mit. Skischuhe sind nicht erlaubt.',
+    },
+  },
+  {
+    id: 'fede-ranch',
+    name: 'Fede Ranch',
+    location: 'Val di Pejo',
+    coordinates: { lat: 46.3150429, lng: 10.7325053 },
+    season: 'both',
+    tags: ['adventure'],
+    bookingRecommended: true,
+    phone: '+39 339 7911521',
+    driveMinutes: null,
+    website: {
+      it: 'https://www.visitvaldipejo.it/it/info/fede-ranch-peio',
+      en: 'https://www.visitvaldipejo.it/en/info/fede-ranch-peio',
+      de: 'https://www.visitvaldipejo.it/de/infos/fede-ranch-peio',
+    },
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3150429,10.7325053',
+    description: {
+      it: 'All’ingresso della Val di Pejo puoi prendere una lezione in maneggio o uscire a cavallo nel bosco, anche d’inverno. Se vieni con bambini, chiedi a Federica delle attività in fattoria e dei primi giri nel recinto.',
+      en: 'At the entrance to Val di Pejo you can take a riding lesson or follow a guide through the woods, even in winter. Ask Federica about meeting the farm animals and first rides in the paddock for children.',
+      de: 'Am Eingang des Val di Pejo kannst du auch im Winter Reitstunden nehmen oder bei einem geführten Ausritt den Wald erkunden. Frag Federica, wann Kinder die Hoftiere kennenlernen und erste Runden auf dem Reitplatz drehen können.',
+    },
+  },
+  {
+    id: 'equitazione-pellizzano',
+    name: 'Centro Equitazione Alpina Val di Sole',
+    location: 'Pellizzano · Pressenago',
+    coordinates: { lat: 46.3131421, lng: 10.7846314 },
+    season: 'both',
+    tags: ['adventure', 'evening'],
+    bookingRecommended: true,
+    phone: '+39 348 4876411',
+    driveMinutes: null,
+    website: {
+      it: 'https://www.visitvaldisole.it/it/info/centro-equitazione-alpina-val-di-sole',
+      en: 'https://www.visitvaldisole.it/en/info/alpine-equestrian-centre-val-di-sole',
+      de: 'https://www.visitvaldisole.it/de/infos/alpines-reitzentrum-val-di-sole',
+    },
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3131421,10.7846314',
+    description: {
+      it: 'Da Pressenago partono passeggiate a cavallo con guida. Con la neve, chiedi quando organizzano i giri in slitta trainata dai cavalli. In alcune serate si parte alla luce delle fiaccole.',
+      en: 'Join a guided ride from Pressenago. When there’s snow, you can also ask about horse-drawn sleigh rides. On selected evenings the sleigh sets off by torchlight.',
+      de: 'In Pressenago starten geführte Ausritte. Bei Schnee kannst du auch nach einer Pferdeschlittenfahrt fragen. An manchen Abenden geht es im Fackelschein los.',
+    },
+  },
+  {
+    id: 'malga-panciana',
+    name: 'Malga Panciana',
+    location: 'Marilleva',
+    coordinates: { lat: 46.2856684, lng: 10.8211109 },
+    season: 'both',
+    tags: ['restaurants', 'high_altitude'],
+    bookingRecommended: false,
+    phone: '+39 340 162 0779',
+    driveMinutes: null,
+    website: {
+      it: 'https://www.ski.it/it/rifugi-e-gusto/folgarida/malga-panciana',
+      en: 'https://www.ski.it/en/mountain-huts-and-italian-taste/folgarida/malga-panciana',
+      de: 'https://www.ski.it/de/berghutten-mit-italienischem-geschmack/folgarida/malga-panciana',
+    },
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2856684,10.8211109',
+    description: {
+      it: 'Da Marilleva 1400 sali con la cabinovia Copai–Panciana. La malga è proprio all’arrivo, comoda per ritrovarsi a pranzo tra una pista e l’altra. In estate da qui parte il Sentiero dei Pastori. Prima di salire controlla l’orario dell’ultima corsa di rientro.',
+      en: 'Take the Copai–Panciana gondola from Marilleva 1400. The hut is by the top station, an easy place to meet for lunch between runs. In summer the Sentiero dei Pastori trail starts here. Check the last gondola down before heading up.',
+      de: 'Die Gondelbahn Copai–Panciana bringt dich von Marilleva 1400 direkt zur Alm. Hier könnt ihr euch zwischen zwei Abfahrten zum Mittagessen treffen. Im Sommer beginnt hier der Sentiero dei Pastori. Prüfe vorab die letzte Talfahrt.',
+    },
+  },
+  {
     id: 'ristorante-al-cervo',
     name: 'Ristorante Al Cervo',
     location: 'Val di Rabbi',
@@ -98,7 +191,8 @@ export const guestGuideActivities = [
     coordinates: { lat: 46.4299888, lng: 10.7689657 },
     season: 'both',
     tags: ['easy_hikes', 'typical_food'],
-    bookingRecommended: false,
+    bookingRecommended: true,
+    phone: '+39 388 8639582',
     driveMinutes: null,
     website: {
       it: 'https://www.visitvaldisole.it/it/activity/malgastablasolo-15289',
@@ -107,9 +201,9 @@ export const guestGuideActivities = [
     },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.4299888,10.7689657',
     description: {
-      it: 'Malga nel Parco Nazionale dello Stelvio, facilmente abbinabile alle Cascate di Saènt. È una meta semplice per unire passeggiata, paesaggio e cucina di montagna nella stessa giornata. In inverno puoi anche salire in motoslitta: chiedi alla malga per il transfer!',
-      en: 'An alpine dairy hut in Stelvio National Park that pairs naturally with a visit to the Saènt waterfalls. An easy way to combine a walk, mountain scenery and traditional food in one outing. In winter, you can also ride up by snowmobile: ask the hut about the transfer!',
-      de: 'Almhütte im Nationalpark Stilfserjoch, die sich sehr gut mit den Saènt-Wasserfällen verbinden lässt. Ideal, um Spaziergang, Berglandschaft und traditionelle Küche an einem Tag zu kombinieren. Im Winter kannst du auch mit dem Motorschlitten hinauffahren: Frag bei der Alm nach dem Transfer!'
+      it: 'D’estate ci fermiamo qui a pranzo dopo le cascate di Saènt. D’inverno chiama la malga per concordare la salita in motoslitta e il punto di ritrovo. Se la neve lo permette, chiedi di noleggiare uno slittino per scendere a valle.',
+      en: 'In summer we stop here for lunch after visiting the Saènt waterfalls. In winter call the hut to arrange a snowmobile ride up and agree on a meeting point. If snow conditions allow, ask to rent a sled for the way down.',
+      de: 'Im Sommer kehren wir nach der Wanderung zu den Saènt-Wasserfällen hier ein. Im Winter kannst du mit der Alm die Auffahrt per Motorschlitten und den Treffpunkt vereinbaren. Frag auch, ob du bei der aktuellen Schneelage eine Rodel für die Abfahrt ausleihen kannst.',
     }
   },
   {
@@ -455,7 +549,8 @@ export const guestGuideActivities = [
     coordinates: { lat: 46.3908914, lng: 10.7712158 },
     season: 'both',
     tags: ['easy_hikes', 'high_altitude', 'typical_food'],
-    bookingRecommended: false,
+    bookingRecommended: true,
+    phone: '+39 340 335 4361',
     driveMinutes: null,
     website: {
       it: 'https://www.malgamontesole.it/',
@@ -464,9 +559,9 @@ export const guestGuideActivities = [
     },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3908914,10.7712158',
     description: {
-      it: 'Malga panoramica sopra la Val di Rabbi, raggiungibile attraverso la rete di strade e sentieri della valle. Una meta adatta quando vuoi salire di quota ma mantenere la giornata centrata su paesaggio e cucina di montagna. In inverno puoi anche salire in motoslitta: chiedi alla malga per il transfer!',
-      en: 'A panoramic alpine hut above Val di Rabbi, reached through the valley’s network of mountain roads and trails. Good when you want some altitude while keeping the day focused on scenery and mountain food. In winter, you can also ride up by snowmobile: ask the hut about the transfer!',
-      de: 'Panoramische Alm oberhalb des Val di Rabbi, erreichbar über das Netz aus Bergwegen und Forststraßen. Gut, wenn du in die Höhe möchtest, aber Landschaft und Almküche im Mittelpunkt stehen sollen. Im Winter kannst du auch mit dem Motorschlitten hinauffahren: Frag bei der Alm nach dem Transfer!'
+      it: 'La malga si affaccia sulla Val di Rabbi dai pascoli della Val Cércen. In inverno la malga organizza la salita in motoslitta su prenotazione, in date prestabilite. Per scendere in slittino verifica prima le condizioni della strada forestale e organizzati per portare il tuo.',
+      en: 'The hut looks out over Val di Rabbi from the pastures of Val Cércen. In winter you can book a snowmobile ride up on selected days. If you plan to sled down, check the forest road conditions with the hut and arrange to bring your own sled.',
+      de: 'Von den Weiden im Val Cércen blickst du ins Val di Rabbi. Im Winter kannst du an ausgewählten Tagen die Auffahrt mit dem Motorschlitten buchen. Für die Abfahrt mit der Rodel frag vorab auf der Alm nach dem Zustand des Forstwegs und bring deine eigene Rodel mit.',
     }
   },
   {
@@ -476,7 +571,8 @@ export const guestGuideActivities = [
   coordinates: { lat: 46.4139, lng: 10.8487 },
   season: 'both',
   tags: ['easy_hikes', 'typical_food'],
-  bookingRecommended: false,
+  bookingRecommended: true,
+  phone: '+39 331 4633633',
   driveMinutes: 30,
   website: {
       it: 'https://www.malgafratte.com/',
@@ -485,9 +581,9 @@ export const guestGuideActivities = [
     },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Malga+Fratte+Val+di+Rabbi',
   description: {
-    it: 'Una malga tradizionale immersa nei boschi della Val di Rabbi, raggiungibile con una passeggiata semplice. Perfetta se vuoi unire una camminata tranquilla a un pranzo con piatti e prodotti tipici del territorio. In inverno puoi anche salire in motoslitta: chiedi alla malga per il transfer!',
-    en: 'A traditional alpine hut surrounded by the woods of Val di Rabbi, reached by an easy walk. A great choice if you want to combine a relaxed hike with a lunch of local dishes and products. In winter, you can also ride up by snowmobile: ask the hut about the transfer!',
-    de: 'Eine traditionelle Alm inmitten der Wälder des Val di Rabbi, die du über einen einfachen Spaziergang erreichst. Ideal, wenn du eine gemütliche Wanderung mit einem Mittagessen aus regionalen Gerichten und Produkten verbinden möchtest. Im Winter kannst du auch mit dem Motorschlitten hinauffahren: Frag bei der Alm nach dem Transfer!',
+    it: 'La passeggiata da Plan passa vicino al ponte sospeso sul torrente Ragaiolo. Per un pranzo sulla neve, chiedi alla malga se puoi salire in motoslitta e scendere con uno slittino a noleggio. Fatti indicare dove riconsegnarlo a valle.',
+    en: 'The walk from Plan takes you past the suspension bridge over the Ragaiolo. For a winter lunch, ask the hut whether you can go up by snowmobile and come down on a rental sled. Check where to leave it in the valley.',
+    de: 'Der Weg ab Plan führt an der Hängebrücke über den Ragaiolo vorbei. Frag im Winter vor dem Mittagessen auf der Alm nach der Auffahrt per Motorschlitten und der Abfahrt mit einer Leihrodel. Kläre auch, wo du sie im Tal zurückgibst.',
   },
 },
   {

@@ -1,25 +1,26 @@
 ---
+import { guideWhatsApp } from '../data/site.js';
 import { guestGuideActivities } from '../data/guestGuideActivities.js';
 interface Props { lang: 'it' | 'en' | 'de' }
 const { lang } = Astro.props;
 const count = guestGuideActivities.length;
 const t = {
   it: {
-    title: 'La nostra', accent: 'guida', href: '/guida-ospiti/', cta: `Scopri tutti i ${count} consigli`,
-    tip: 'In Val di Rabbi, sali alle cascate di Saènt al mattino. Sulla via del ritorno fermati a pranzo a Malga Stablasolo.',
-    intro: 'Nella guida abbiamo raccolto le passeggiate che facciamo in famiglia, i posti dove mangiare e qualche idea per quando piove.',
+    title: 'Chiedi', accent: 'a noi', href: '/guida-ospiti/', cta: `La nostra guida · ${count} idee`, contact: 'Scrivici su WhatsApp',
+    intro: 'La Val di Sole è casa nostra. Prima di partire e durante il soggiorno, puoi scriverci anche solo per decidere cosa fare domani.',
+    tip: 'Dicci con chi sei e quanta voglia hai di camminare. Ti suggeriamo un giro, una malga dove fermarti e chi chiamare per prenotare.',
     walk: 'In passeggiata con il cane tra i prati di montagna', lunch: 'Una merenda in riva al lago',
   },
   en: {
-    title: 'Our local', accent: 'guide', href: '/en/guest-guide/', cta: `Browse all ${count} tips`,
-    tip: 'For a day in Val di Rabbi, we recommend walking up to the Saènt waterfalls and stopping for lunch at Malga Stablasolo on the way back.',
-    intro: 'Our guide brings together walks we take as a family, places to eat and a few ideas for rainy days.',
+    title: 'Ask', accent: 'a local', href: '/en/guest-guide/', cta: `Our guide · ${count} ideas`, contact: 'Message us on WhatsApp',
+    intro: 'Val di Sole is our home. Get in touch before you arrive or during your stay, even if you’re just wondering what to do tomorrow.',
+    tip: 'Tell us who’s coming and how far you’d like to walk. We can suggest a trail, a mountain hut for lunch and who to call to book a table.',
     walk: 'Walking the dog in an alpine meadow', lunch: 'A picnic by the lake',
   },
   de: {
-    title: 'Unser', accent: 'Gästeguide', href: '/de/gaesteguide/', cta: `Alle ${count} Tipps ansehen`,
-    tip: 'Für einen Tag im Val di Rabbi empfehlen wir dir die Wanderung zu den Saènt-Wasserfällen. Auf dem Rückweg kannst du in der Malga Stablasolo zu Mittag essen.',
-    intro: 'In unserem Guide findest du Wanderungen, die wir als Familie machen, Tipps zum Einkehren und Ideen für Regentage.',
+    title: 'Frag', accent: 'uns', href: '/de/gaesteguide/', cta: `Unser Guide · ${count} Ideen`, contact: 'Schreib uns auf WhatsApp',
+    intro: 'Das Val di Sole ist unser Zuhause. Schreib uns vor der Anreise oder während deines Urlaubs, auch wenn du einfach eine Idee für morgen suchst.',
+    tip: 'Sag uns, mit wem du unterwegs bist und wie weit du wandern möchtest. Wir empfehlen dir eine Tour und eine Alm und sagen dir, wo du reservieren kannst.',
     walk: 'Mit dem Hund auf einer Bergwiese unterwegs', lunch: 'Eine Jause am See',
   },
 }[lang];
@@ -27,9 +28,12 @@ const t = {
 <section class="home-width guide-preview" id="consigli" aria-labelledby="guide-preview-title">
   <div class="guide-copy">
     <h2 id="guide-preview-title">{t.title} <em>{t.accent}</em></h2>
-    <p>{t.tip}</p>
     <p>{t.intro}</p>
-    <a class="guide-preview-link line-link" href={t.href}>{t.cta}</a>
+    <p>{t.tip}</p>
+    <div class="guide-links">
+      <a class="guide-preview-link line-link" href={t.href}>{t.cta}</a>
+      <a class="line-link" href={guideWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{t.contact}</a>
+    </div>
   </div>
   <div class="guide-photos">
     <img src="/photos/seasons/summer-walk.webp" alt={t.walk} width="1200" height="675" loading="lazy" decoding="async" />
@@ -44,9 +48,10 @@ const t = {
     align-items:center;
     margin-block:var(--space);
   }
-  .guide-copy {max-width:48ch}
+  .guide-copy {max-width:54ch}
   p {font-size:clamp(.95rem,1.12vw,1.12rem);line-height:1.62;color:#42564f;margin:14px 0}
-  .guide-preview-link {margin-top:8px}
+  .guide-links {display:flex;flex-wrap:wrap;gap:12px 26px;padding-top:6px}
+  :global(#tiziana-home) .guide-preview-link {border-bottom:2px solid #a2b841}
   .guide-photos {display:grid;grid-template-columns:65% 11% 24%;grid-template-rows:23% 64% 13%;height:clamp(300px,22vw,400px)}
   img {width:100%;height:100%;object-fit:cover}
   img:first-child {grid-area:1/1/3/3;object-position:55% 65%}
@@ -59,5 +64,7 @@ const t = {
     .guide-photos {height:clamp(185px,54vw,360px)}
     .guide-copy {max-width:60ch}
     p {margin:12px 0}
+    .guide-links {gap:8px 18px}
+    :global(#tiziana-home) .guide-links a {font-size:.85rem}
   }
 </style>

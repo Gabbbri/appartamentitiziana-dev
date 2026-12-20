@@ -107,7 +107,7 @@ const featured = selection.flatMap(({name, sentence, length}) => {
   :global(html:has(.guest-reviews-dialog[open])) {overflow:hidden;scrollbar-gutter:stable}
   .guest-reviews-dialog {
     --edge:clamp(22px,4vw,48px);
-    border:0;padding:0;width:min(720px,100% - 28px);max-width:none;
+    border:0;border-radius:clamp(16px,2vw,24px);padding:0;width:min(720px,100% - 28px);max-width:none;
     max-height:min(86dvh,920px);margin:auto;
     background:var(--paper);color:var(--ink);box-shadow:0 12px 52px #0e241b29;
     overscroll-behavior:contain;scrollbar-color:#b4bbaa var(--paper);scrollbar-width:thin;
@@ -116,12 +116,13 @@ const featured = selection.flatMap(({name, sentence, length}) => {
   .guest-dialog-head {
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding:32px var(--edge) 24px;
-    background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;
+    background:color-mix(in srgb,var(--lime) 23%,var(--paper));
+    border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1;
   }
   .guest-imprint {font-size:.64rem;letter-spacing:.18em;margin-bottom:12px}
   :global(#tiziana-home) #guest-reviews-dialog-title {font-size:clamp(1.95rem,3.8vw,2.82rem)}
-  .guest-dialog-close {display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;color:var(--forest)}
-  .guest-dialog-close:hover {background:var(--cream)}
+  .guest-dialog-close {display:grid;place-items:center;width:44px;height:44px;margin-right:-6px;color:var(--forest);border-radius:50%;background:var(--lime);transition:background .2s}
+  .guest-dialog-close:hover {background:#cae255}
   .guest-dialog-list {padding-inline:var(--edge)}
   .guest-dialog-list article {padding:28px 0 30px}
   .guest-dialog-list article + article {border-top:1px solid var(--line)}
@@ -138,7 +139,7 @@ const featured = selection.flatMap(({name, sentence, length}) => {
     blockquote {font-size:clamp(1.42rem,6.1vw,1.8rem)}
     .guest-dialog-head {padding-block:22px 18px;align-items:flex-start}
     .guest-imprint {font-size:.56rem;margin-bottom:8px}
-    .guest-dialog-close {margin-top:-8px}
+    .guest-dialog-close {margin-top:-4px}
     .guest-dialog-list article {padding-block:22px}
     .guest-dialog-list p {font-size:.94rem;line-height:1.6}
     .guest-review-top strong {font-size:1.4rem}

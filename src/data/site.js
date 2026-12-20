@@ -1,13 +1,18 @@
+export const homes = [
+  { name: 'Casa Tiziana', street: 'Via Blanchette 3', locality: 'Carciato', town: 'Dimaro Folgarida' },
+  { name: 'Casa Marco', street: 'Arnago 11/A', locality: 'Arnago', town: 'Malé' },
+];
+
 export const site = {
   name: 'Appartamenti Tiziana',
-  property: 'Casa Tiziana',
+  property: homes[0].name,
   phoneDisplay: '+39 342 074 6693',
   phoneHref: '+393420746693',
   whatsapp: '393420746693',
   email: 'info.appartamentitiziana@gmail.com',
   maps: 'https://maps.app.goo.gl/wory6CLtPR8x2Ac19',
   location: 'Carciato, Dimaro Folgarida · Val di Sole · Trentino',
-  addressShort: 'Via Blanchette, Carciato · Dimaro Folgarida (TN)',
+  addressShort: `${homes[0].street}, ${homes[0].locality} · ${homes[0].town} (TN)`,
   coordinates: { lat: 46.324029, lng: 10.8827959 },
 };
 
@@ -43,8 +48,8 @@ export function vacationRentalSchema(url, description) {
     longitude: site.coordinates.lng,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Via Blanchette',
-      addressLocality: 'Dimaro Folgarida',
+      streetAddress: homes[0].street,
+      addressLocality: homes[0].town,
       addressRegion: 'Trentino-Alto Adige',
       postalCode: '38025',
       addressCountry: 'IT',
@@ -70,4 +75,12 @@ export function vacationRentalSchema(url, description) {
       ],
     },
   };
+}
+
+export function guideWhatsApp(lang) {
+  return whatsappUrl({
+    it: 'Ciao! Ci dai un consiglio per organizzare una giornata in Val di Sole?',
+    en: 'Hi! Could you help us plan a day in Val di Sole?',
+    de: 'Hallo! Habt ihr einen Tipp für einen Tagesausflug im Val di Sole?',
+  }[lang]);
 }

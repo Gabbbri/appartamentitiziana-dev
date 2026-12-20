@@ -18,7 +18,7 @@ const t = {
     dates: 'Richiedi disponibilità', explore: 'Scopri gli appartamenti',
     valley: 'La Val di Sole,', seasons: 'in ogni stagione', events: 'Eventi in programma',
     captions: ['A piedi tra laghi alpini e rifugi', 'Sugli sci da Folgarida a Campiglio'],
-    calendar: 'it/eventi', summer: 'Estate', winter: 'Inverno',
+    calendar: 'it/eventi', experiences: [['Esperienza', 'estiva'], ['Esperienza', 'invernale']],
     paths: ['/estate-val-di-sole/', '/inverno-val-di-sole/'],
   },
   en: {
@@ -28,7 +28,7 @@ const t = {
     dates: 'Enquire about dates', explore: 'Explore the apartments',
     valley: 'Val di Sole,', seasons: 'in every season', events: 'What’s on',
     captions: ['Hikes to alpine lakes and huts', 'Ski from Folgarida to Campiglio'],
-    calendar: 'en/events', summer: 'Summer', winter: 'Winter',
+    calendar: 'en/events', experiences: [['Experience', 'summer'], ['Experience', 'winter']],
     paths: ['/en/summer-val-di-sole/', '/en/winter-val-di-sole/'],
   },
   de: {
@@ -38,7 +38,7 @@ const t = {
     dates: 'Zeitraum anfragen', explore: 'Ferienwohnungen entdecken',
     valley: 'Val di Sole,', seasons: 'zu jeder Jahreszeit', events: 'Veranstaltungskalender',
     captions: ['Zu Fuß zu Bergseen und Hütten', 'Auf Skiern bis Campiglio'],
-    calendar: 'de/veranstaltungen', summer: 'Sommer', winter: 'Winter',
+    calendar: 'de/veranstaltungen', experiences: [['Erlebe den', 'Sommer'], ['Erlebe den', 'Winter']],
     paths: ['/de/sommer-val-di-sole/', '/de/winter-val-di-sole/'],
   },
 }[lang];
@@ -79,7 +79,7 @@ const cover = '/photos/hero-approved-clouds.webp';
         {['summer', 'winter'].map((season, i) => (
           <a class="home-season" href={t.paths[i]}>
             <picture><img src={`/photos/seasons/${season}-home-approved.webp`} alt="" loading="lazy" decoding="async" width="1400" height="788" /></picture>
-            <h3>{i ? t.winter : t.summer}</h3>
+            <h3><span>{t.experiences[i][0]}</span> {t.experiences[i][1]}</h3>
             <span class="season-caption">{t.captions[i]}</span>
           </a>
         ))}

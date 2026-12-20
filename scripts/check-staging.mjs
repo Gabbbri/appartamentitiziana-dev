@@ -60,17 +60,28 @@ try{
   assert.equal(await page.locator('.home-header a[href$="/novita/"],.home-header a[href$="/news/"],.home-header a[href$="/neuigkeiten/"]').count(),0);
   assert.equal(await page.locator('.guide-preview details').count(),0);
   assert.equal(await page.locator('.guide-photos img').count(),2);
-  assert.ok(await page.locator('.guide-copy').filter({hasText:'Malga Stablasolo'}).isVisible());
+  const askHosts=page.locator('.guide-copy a[href^="https://wa.me/"]');
+  assert.ok(await askHosts.isVisible());
+  assert.ok(new URL(await askHosts.getAttribute('href')).searchParams.get('text').includes('Val di Sole'));
   assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<320),'Compact guide preview');
   assert.equal(await page.locator('.guide-preview-link').getAttribute('href'),'/appartamentitiziana-dev/'+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]));
   if(screenshots&&lang==='it')await page.locator('.guide-preview').screenshot({path:screenshots+'/guide-preview-desktop.png'});
   const guidePage=await browser.newPage({viewport:{width:1440,height:900}});
   await guidePage.goto(base+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]),{waitUntil:'networkidle'});
   const total=await guidePage.locator('[data-guide-card]').count();
-  assert.ok(total>0);
+  assert.ok(total>=57);
+  assert.equal(await guidePage.locator('.guide-contact').getAttribute('href'),await askHosts.getAttribute('href'));
+  await guidePage.locator('[data-season-button="winter"]').click();
+  for(const id of ['huskyland-tonale','fede-ranch','equitazione-pellizzano','malga-stablasolo','malga-monte-sole','malga-fratte','malga-panciana']){
+    const card=guidePage.locator('#'+id);
+    assert.ok(await card.isVisible(),id);
+    assert.ok(await card.locator('a[href^="tel:+39"]').isVisible());
+    assert.equal(await card.locator('a[href^="https://"]').count(),2);
+  }
   assert.ok((await page.locator('.guide-preview-link').innerText()).includes(String(total)));
   await guidePage.locator('[data-season-button="summer"]').click();
   assert.equal(await guidePage.locator('[data-guide-card]:not([hidden])[data-season="winter"]').count(),0);
+  assert.ok(await guidePage.locator('#huskyland-tonale').isHidden());
   const filter=guidePage.locator('[data-filter]:enabled').first();
   const tag=await filter.getAttribute('data-filter');await filter.click();
   assert.ok(await guidePage.locator('[data-guide-card]:not([hidden])').evaluateAll((els,tag)=>els.every(el=>el.dataset.tags.split(' ').includes(tag)),tag));
@@ -202,7 +213,14 @@ try{
   assert.ok(await page.locator('.footer-territory img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth>0)}));
   const footerMetrics=await page.locator('.home-footer').evaluate(el=>({height:el.getBoundingClientRect().height,display:getComputedStyle(el).display,padding:getComputedStyle(el).padding,background:getComputedStyle(el).backgroundColor}));
   console.log('Footer '+lang+': '+JSON.stringify(footerMetrics));
-  assert.ok(footerMetrics.height<150,'Compact footer desktop: '+JSON.stringify(footerMetrics));
+  const addresses=page.locator('.home-footer .addresses a');
+  assert.equal(await addresses.count(),2);
+  for(const [index,street] of ['Via Blanchette 3','Arnago 11/A'].entries()){
+    const link=addresses.nth(index);
+    assert.ok((await link.innerText()).includes(street));
+    assert.ok(new URL(await link.getAttribute('href')).searchParams.get('query').includes(street));
+  }
+  assert.ok(footerMetrics.height<190,'Compact footer desktop: '+JSON.stringify(footerMetrics));
   assert.equal(await page.locator('.home-footer').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(217, 240, 110)');
   assert.ok((await page.locator('.footer-call').getAttribute('href')).startsWith('tel:'));
   assert.ok((await page.locator('.footer-book').getAttribute('href')).endsWith(lang==='it'?'/disponibilita/':'/'+lang+'/availability/'));
@@ -296,7 +314,7 @@ try{
    assert.equal(overflow,false,'Horizontal overflow: '+target);
    const isHome=!target.includes('?');
    const footerHeight=await page.locator(isHome?'.home-footer':'.footer-compact').evaluate(el=>el.getBoundingClientRect().height);
-   assert.ok(footerHeight<(isHome?270:190),'Compact footer mobile: '+footerHeight);
+   assert.ok(footerHeight<(isHome?365:190),'Compact footer mobile: '+footerHeight);
    if(!target.includes('?')){
      assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<430),'Compact mobile seasons');
      await checkSeasonTitles();
