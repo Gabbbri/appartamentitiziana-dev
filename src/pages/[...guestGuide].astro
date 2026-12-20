@@ -31,7 +31,7 @@ const copyByLang = {
     title: 'La nostra',
     accent: 'guida',
     suggestions: 'I nostri consigli',
-    intro: 'Un sentiero nel bosco, un pranzo in malga o un pomeriggio sulla neve. Scegli la stagione e quello che ti va di fare. Se sei indeciso tra due gite, scrivici e ti diamo una mano.',
+    intro: 'Un sentiero nel bosco, un pranzo in malga o un pomeriggio sulla neve. Scegli la stagione e quello che ti va di fare.',
     contact: 'Scrivici su WhatsApp',
     seasonTitle: 'Stagione',
     summer: 'Estate',
@@ -70,7 +70,7 @@ const copyByLang = {
     title: 'Our local',
     accent: 'guide',
     suggestions: 'Our recommendations',
-    intro: 'A forest walk, lunch at a mountain hut or an afternoon in the snow. Choose a season and what you feel like doing. If you’re torn between two outings, send us a message.',
+    intro: 'A forest walk, lunch at a mountain hut or an afternoon in the snow. Choose a season and what you feel like doing.',
     contact: 'Message us on WhatsApp',
     seasonTitle: 'Season',
     summer: 'Summer',
@@ -109,7 +109,7 @@ const copyByLang = {
     title: 'Unser',
     accent: 'Gästeguide',
     suggestions: 'Unsere Tipps',
-    intro: 'Ein Waldspaziergang, eine Einkehr auf der Alm oder ein Nachmittag im Schnee. Wähle die Jahreszeit und das, worauf du Lust hast. Wenn du zwischen zwei Ausflügen schwankst, helfen wir dir gerne weiter.',
+    intro: 'Ein Waldspaziergang, eine Einkehr auf der Alm oder ein Nachmittag im Schnee. Wähle die Jahreszeit und das, worauf du Lust hast.',
     contact: 'Schreib uns auf WhatsApp',
     seasonTitle: 'Jahreszeit',
     summer: 'Sommer',
@@ -476,10 +476,10 @@ const iconByTag = {
 .guest-guide .guest-guide-hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%;padding:30px 0;background:none}
 .guide-landscape{
   display:grid;
-  grid-template-columns:2.2fr 1fr;
+  grid-template-columns:2.35fr 1fr;
   grid-template-rows:minmax(0,1fr);
   gap:12px;
-  aspect-ratio:2.36;min-width:0;
+  aspect-ratio:2.94;min-width:0;
 }
 .guide-landscape img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
 .guide-landscape img:first-child{object-position:right 52%}
@@ -516,6 +516,7 @@ const iconByTag = {
 .results-count{flex-shrink:0}
 .results-count{font-size:.75rem;color:var(--muted);font-weight:550}
 .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.guide-card:target{border-color:#8ba143;box-shadow:inset 4px 0 var(--lime)}
 .guide-card{scroll-margin-top:114px;padding:19px 21px;background:var(--paper);border:1px solid var(--rule);min-width:0}
 .guide-card:not([hidden]){display:flex;flex-direction:column}
 .guide-card[hidden]{display:none!important}
@@ -541,7 +542,7 @@ const iconByTag = {
 .guest-guide :is(a,button):focus-visible{outline:2px solid #87963e;outline-offset:3px}
 @media(max-width:1000px){.guide-browser{grid-template-columns:210px minmax(0,1fr);gap:20px}.guide-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.guest-guide{padding-top:110px}.guide-browser{grid-template-columns:1fr;gap:14px}.guide-filters{position:static;padding:13px}.filter-chips{display:flex;flex-wrap:wrap;gap:5px}.filter-chip{font-size:.72rem;min-height:34px}.guest-guide .guest-guide-hero{grid-template-columns:1fr;gap:20px;padding:14px 0 16px}
-.guide-landscape{aspect-ratio:2.12;gap:8px}
+.guide-landscape{aspect-ratio:2.45;gap:8px}
 .results-toolbar{margin-block:12px 16px;flex-wrap:wrap}
 .results-toolbar h2{font-size:clamp(1.2rem,5vw,1.55rem)}.guest-guide .page-title{font-size:2.75rem}.guide-card{padding:16px}.guide-events-note{align-items:flex-start;flex-direction:column;gap:7px}.guide-browser-section{padding-top:16px}}
 </style>

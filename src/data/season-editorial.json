@@ -51,20 +51,25 @@
     "winter": {
       "title": "Inverno",
       "subtitle": "in Val di Sole",
-      "description": "Montagne innevate, passeggiate e sci: scopri l’inverno in Val di Sole.",
-      "intro": "Il silenzio della neve.",
+      "description": "Inverno in Val di Sole da Dimaro e Malé. Dove prendere la cabinovia per sciare, come arrivare a Malga Fratte e dove pattinare in paese.",
       "chapters": [
         [
-          "La montagna d’inverno",
-          "Aria limpida, cime innevate e la quiete dell’alta quota."
+          "Sugli sci",
+          "da Daolasa",
+          "Prendi il treno a Dimaro e scendi a Daolasa, accanto alla cabinovia. Una volta in quota puoi sciare tra Folgarida e Marilleva o proseguire verso Madonna di Campiglio e Pinzolo.",
+          "Il comprensorio di Campiglio"
         ],
         [
-          "Piccole grandi giornate",
-          "Il piacere di giocare sulla neve, passeggiare e stare insieme."
+          "A pranzo",
+          "in Val di Rabbi",
+          "Da Rabbi Fonti si sale a piedi a Malga Fratte. Ti consigliamo gli strangolapreti con il burro fatto in malga. Per il ritorno, chiedi se la neve permette di scendere in slittino.",
+          "Come arrivare a Malga Fratte"
         ],
         [
-          "Sulla neve, con gli sci",
-          "Da Folgarida-Marilleva al comprensorio di Madonna di Campiglio e Pinzolo."
+          "Sui pattini",
+          "a Malé",
+          "Se hai un paio d’ore prima di cena, a Malé c’è lo Stadio del Ghiaccio. Puoi noleggiare i pattini sul posto. Prima di uscire, controlla i turni di pattinaggio libero.",
+          "Contatti dello Stadio del Ghiaccio"
         ]
       ],
       "links": [
@@ -82,8 +87,13 @@
         ]
       ],
       "other": "Estate",
-      "missing": "Impianti di risalita · fotografia da inserire",
-      "mountainMissing": "Panorama invernale · fotografia da inserire"
+      "photos": [
+        "Escursionisti tra le rocce e i nevai in alta quota",
+        "Un sasso dipinto davanti alle cime innevate",
+        "Una sosta nella neve fra gli abeti",
+        "Quattro amici con un cane sulla neve",
+        "I tetti innevati e la valle sopra Malé"
+      ]
     },
     "common": {
       "guideTitle": "Prima di partire",
@@ -155,20 +165,25 @@
     "winter": {
       "title": "Winter",
       "subtitle": "in Val di Sole",
-      "description": "Snow-covered mountains, winter walks and skiing: discover winter in Val di Sole.",
-      "intro": "The silence of snow.",
+      "description": "Winter in Val di Sole from Dimaro and Malé. Where to catch the gondola, how to walk to Malga Fratte for lunch and where to go ice skating.",
       "chapters": [
         [
-          "The mountains in winter",
-          "Clear air, snowy peaks and the quiet of the high mountains."
+          "Skiing",
+          "from Daolasa",
+          "Take the train from Dimaro to Daolasa. The gondola is right next to the station and takes you up to the slopes of Folgarida and Marilleva. From there you can ski all the way to Madonna di Campiglio and Pinzolo.",
+          "The Campiglio ski area"
         ],
         [
-          "Little moments, big memories",
-          "Play in the snow, take a walk and enjoy time together."
+          "Lunch",
+          "in Val di Rabbi",
+          "For lunch at Malga Fratte, walk up from Rabbi Fonti. Try the strangolapreti, spinach dumplings served with the hut’s own butter. If you fancy sledding back down, ask the staff about conditions on the track.",
+          "How to get to Malga Fratte"
         ],
         [
-          "A day on skis",
-          "From Folgarida-Marilleva to the ski area of Madonna di Campiglio and Pinzolo."
+          "Ice skating",
+          "in Malé",
+          "Got a couple of hours before dinner? You can hire skates at the ice rink in Malé. Check the public skating times before you head out.",
+          "Ice rink contact details"
         ]
       ],
       "links": [
@@ -186,8 +201,13 @@
         ]
       ],
       "other": "Summer",
-      "missing": "Ski lifts · photo to be added",
-      "mountainMissing": "Winter panorama · photo to be added"
+      "photos": [
+        "Hikers crossing rock and snow high in the mountains",
+        "A painted stone against snow-covered peaks",
+        "A break in the snow among the fir trees",
+        "Four friends with a dog in the snow",
+        "Snow-covered rooftops and the valley above Malé"
+      ]
     },
     "common": {
       "guideTitle": "Before you go",
@@ -259,20 +279,25 @@
     "winter": {
       "title": "Winter",
       "subtitle": "im Val di Sole",
-      "description": "Verschneite Berge, Winterwanderungen und Skifahren: entdecke den Winter im Val di Sole.",
-      "intro": "Die Stille des Schnees.",
+      "description": "Winter im Val di Sole ab Dimaro und Malé. Mit der Gondel ins Skigebiet, zu Fuß zur Malga Fratte oder zum Eislaufen nach Malé.",
       "chapters": [
         [
-          "Die Berge im Winter",
-          "Klare Luft, verschneite Gipfel und die Ruhe der Berge."
+          "Auf die Piste",
+          "ab Daolasa",
+          "Von Dimaro fährst du mit dem Zug bis Daolasa. Gleich neben dem Bahnhof bringt dich die Gondel zu den Pisten von Folgarida und Marilleva. Von dort kommst du auf Skiern bis nach Madonna di Campiglio und Pinzolo.",
+          "Das Skigebiet Campiglio"
         ],
         [
-          "Kleine große Momente",
-          "Im Schnee spielen, spazieren gehen und Zeit miteinander verbringen."
+          "Mittagessen",
+          "im Val di Rabbi",
+          "Zum Mittagessen auf der Malga Fratte wanderst du von Rabbi Fonti aus hinauf. Probier die Strangolapreti, Spinatknödel mit Butter von der Alm. Wenn du hinunterrodeln möchtest, frag auf der Alm nach dem Wegzustand.",
+          "Der Weg zur Malga Fratte"
         ],
         [
-          "Ein Tag auf Skiern",
-          "Von Folgarida-Marilleva bis zum Skigebiet Madonna di Campiglio und Pinzolo."
+          "Eislaufen",
+          "in Malé",
+          "Noch ein paar Stunden Zeit vor dem Abendessen? Im Eisstadion in Malé kannst du Schlittschuhe ausleihen. Schau vorher nach, wann die Eisfläche für alle geöffnet ist.",
+          "Kontakt zum Eisstadion"
         ]
       ],
       "links": [
@@ -290,8 +315,13 @@
         ]
       ],
       "other": "Sommer",
-      "missing": "Skilifte · Foto folgt",
-      "mountainMissing": "Winterpanorama · Foto folgt"
+      "photos": [
+        "Wanderer zwischen Felsen und Schneefeldern im Hochgebirge",
+        "Ein bemalter Stein vor verschneiten Gipfeln",
+        "Eine Pause im Schnee zwischen Tannen",
+        "Vier Freunde mit einem Hund im Schnee",
+        "Verschneite Dächer und das Tal oberhalb von Malé"
+      ]
     },
     "common": {
       "guideTitle": "Vor der Abreise",

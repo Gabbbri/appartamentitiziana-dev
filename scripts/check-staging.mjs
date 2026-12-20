@@ -209,8 +209,15 @@ try{
     assert.equal(await journal.locator('.journal-resources a').count(),summer?7:4);
     assert.equal(await journal.locator('.journal-resources a[href*="val-di-sole-guest-card"]').count(),summer?1:0);
     if(screenshots&&lang==='it')await journal.locator('.journal-practical').screenshot({path:screenshots+'/'+(summer?'summer':'winter')+'-practical.png'});
-    assert.equal(await journal.locator('.journal-photo-button').count(),summer?9:3);
-    assert.equal(await journal.locator('.journal-placeholder').count(),summer?1:2);
+    assert.equal(await journal.locator('.journal-photo-button').count(),summer?9:5);
+    assert.equal(await journal.locator('.journal-placeholder').count(),summer?1:0);
+    if(!summer){
+      assert.equal(await journal.locator('.outing-copy a[href*="#"]').count(),3);
+      for(const img of await journal.locator('.outing-photos img').all()){
+        assert.ok(await img.getAttribute('alt'));
+        assert.ok(await img.evaluate(node=>node.width>0 && node.height>0));
+      }
+    }
     assert.equal(await journal.locator('.home-header').count(),1);
     assert.equal(await journal.locator('.home-header a[href$="#casa"]').count(),2);
     await journal.locator('.journal-photo-button').first().click();

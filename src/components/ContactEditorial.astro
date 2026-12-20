@@ -59,35 +59,34 @@ const booking=lang==='it'?'/disponibilita/':'/'+lang+'/availability/';
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
-  aspect-ratio:1.68;
+  aspect-ratio:2.55;
   width:100%;
 }
 .contact-photos figure{margin:0;min-height:0;min-width:0;position:relative;overflow:hidden}
-.contact-photos img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:57% 77%}
+.contact-photos img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:57% 55%}
 .contact-photos figure:last-child img{object-position:27% 46%}
 .contact-photos figcaption{
   position:absolute;inset:auto 0 0;color:white;
-  padding:28% 8% 7%;
+  padding:18% 6% 5%;
   background:linear-gradient(transparent,rgba(8,23,30,.8));
   font-size:clamp(.8rem,1vw,.98rem);
   line-height:1.2;
 }
 .contact-photos em{display:block;font:italic 380 clamp(1.7rem,2.4vw,2.8rem)/1 Newsreader,Georgia,serif;margin-bottom:4px}
 @media(min-width:1000px) and (min-height:960px){
- .contact-photos{aspect-ratio:1.48}
  .contact-method{padding-block:clamp(13px,3vh - 14px,24px)}
  .contact-spread{padding-block:42px}
 }
 @media(max-width:1000px){
- .contact-photos{aspect-ratio:1.28}
- .contact-photos em{font-size:clamp(1.22rem,5vw,1.65rem)}
+ .contact-photos{aspect-ratio:2.32}
+ .contact-photos em{font-size:clamp(1.22rem,5.6vw,1.65rem)}
  .contact-photos figcaption{font-size:.77rem}
 }
 @media(max-width:760px){
  .contact-editorial{padding-top:110px}
  .contact-intro{padding:14px 0 20px}
  .contact-spread{grid-template-columns:1fr;gap:30px;padding:22px 0}
- .contact-photos{aspect-ratio:1.42;gap:8px}
+ .contact-photos{aspect-ratio:2.48;gap:8px}
  .contact-method strong{font-size:1.45rem}
 }
 </style>
