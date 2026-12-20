@@ -63,8 +63,18 @@ try{
     ['segnavia.webp','in-vetta.webp','in-ferrata.webp','cucciolo.webp','campanile.webp']);
   assert.equal(await page.locator('.guide-preview a').count(),1);
   assert.equal(await page.locator('.guide-preview-link').textContent(),{it:'La nostra guida',en:'Our guide',de:'Unser Guide'}[lang]);
-  assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<460),'Compact guide preview');
+  assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<540),'Guide text and photo strip');
   assert.equal(await page.locator('.guide-preview-link').getAttribute('href'),'/appartamentitiziana-dev/'+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]));
+  const checkPhotoStrip=async()=>{
+    assert.ok(await page.locator('.guide-photos').evaluate(el=>{
+      const strip=el.getBoundingClientRect();
+      const photos=[...el.querySelectorAll('img')].map(img=>img.getBoundingClientRect());
+      const area=photos.reduce((sum,r)=>sum+r.width*r.height,0);
+      return photos.length===5 && Math.abs(area-strip.width*strip.height)<strip.width
+        && photos.every(r=>r.width>0 && r.height>0 && r.left>=strip.left-1 && r.right<=strip.right+1);
+    }), 'Five photos must fill the strip');
+  };
+  await checkPhotoStrip();
   if(screenshots&&lang==='it')await page.locator('.guide-preview').screenshot({path:screenshots+'/guide-preview-desktop.png'});
   const guidePage=await browser.newPage({viewport:{width:1440,height:900}});
   await guidePage.goto(base+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]),{waitUntil:'networkidle'});
@@ -102,7 +112,7 @@ try{
   assert.deepEqual(await guidePage.locator('.contact-photos img').evaluateAll(imgs=>imgs.filter(img=>img.naturalWidth).map(img=>img.src.split('/').pop())),
     ['Paese-1520.webp','valle-inverno.webp']);
   assert.deepEqual(await guidePage.locator('.contact-photos figcaption').allTextContents(),
-    {it:['Estate · Dimaro','Inverno · Malé'],en:['Summer · Dimaro','Winter · Malé'],de:['Sommer · Dimaro','Winter · Malé']}[lang]);
+    {it:['Estate Dimaro','Inverno Malé'],en:['Summer Dimaro','Winter Malé'],de:['Sommer Dimaro','Winter Malé']}[lang]);
   assert.equal(await guidePage.locator('.contact-method').count(),3);
   assert.equal(await guidePage.locator('.contact-locations').count(),0);
   assert.equal(await guidePage.locator('.contact-book').count(),1);
@@ -148,13 +158,13 @@ try{
       const box=list.getBoundingClientRect();
       const photo=list.closest('.season-column').querySelector('.home-season').getBoundingClientRect();
       const first=logos[0].getBoundingClientRect();
-      return logos.length===3 && !list.closest('a') && !list.querySelector('a,button')
+      return logos.length===5 && !list.closest('a') && !list.querySelector('a,button')
         && box.top>=photo.bottom-1 && list.scrollWidth<=list.clientWidth+1
         && logos.every(logo=>{
           const rect=logo.getBoundingClientRect();
           return rect.width>0 && Math.abs(rect.y+rect.height/2-(first.y+first.height/2))<2;
         });
-    })), 'Three non-interactive logos aligned below each photo');
+    })), 'Five non-interactive logos aligned below each photo');
   };
   await checkSeasonTitles();
   const seasonHeight=await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height);
@@ -348,6 +358,7 @@ try{
    if(!target.includes('?')){
      assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<700),'Mobile photos and logo rows');
      await checkSeasonTitles();
+     await checkPhotoStrip();
      await authors.nth(1).click();
      await checkQuote();
      await authors.first().click();

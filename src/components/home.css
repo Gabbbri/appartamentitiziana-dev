@@ -170,7 +170,7 @@ body:has(#tiziana-home) .home-header.is-scrolled {transition:background .22s,pad
 #tiziana-home .apartment-preview, #tiziana-home .seasons-editorial {margin-block:var(--space)}
 #tiziana-home .seasons-editorial {padding:0}
 .seasons-heading {display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:26px}
-.season-pair {display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,.6vw,12px)}
+.season-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #tiziana-home .home-season {
   position:relative;
   display:grid;

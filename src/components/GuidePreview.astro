@@ -31,8 +31,10 @@ const t = {
 <section class="home-width guide-preview" id="consigli" aria-labelledby="guide-preview-title">
   <div class="guide-copy">
     <h2 id="guide-preview-title">{t.title} <em>{t.accent}</em></h2>
-    <p>{t.intro}</p>
-    <p>{t.tip}</p>
+    <div class="guide-intro">
+      <p>{t.intro}</p>
+      <p>{t.tip}</p>
+    </div>
     <a class="guide-preview-link line-link" href={t.href}>{t.cta}</a>
   </div>
   <div class="guide-photos">
@@ -44,38 +46,45 @@ const t = {
   </div>
 </section>
 <style>
-  .guide-preview {
+  .guide-preview {margin-block:var(--space)}
+  .guide-copy {
     display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1.48fr);
-    gap:5%;
-    align-items:center;
-    margin-block:var(--space);
+    grid-template-columns:32% 1fr;
+    column-gap:5%;
+    align-content:center;
+    margin-bottom:clamp(24px,2.4vw,38px);
   }
-  .guide-copy {max-width:51ch}
-  p {font-size:clamp(.95rem,1.12vw,1.12rem);line-height:1.62;text-wrap:pretty;color:#42564f;margin:14px 0}
-  :global(#tiziana-home) .guide-preview-link {margin-top:6px;border-bottom:2px solid #a2b841}
+  .guide-copy h2 {align-self:end}
+  .guide-intro {grid-area:1/2/3/3;align-self:center;max-width:76ch}
+  p {font-size:clamp(.95rem,1.12vw,1.12rem);line-height:1.55;text-wrap:pretty;color:#42564f;margin:0}
+  p + p {margin-top:8px}
+  :global(#tiziana-home) .guide-preview-link {place-self:start;margin-top:12px;border-bottom:2px solid #a2b841}
   .guide-photos {
     display:grid;
-    grid-template-columns:29fr 40fr 31fr;
-    grid-template-rows:6fr 10fr 32fr 8fr 28fr 9fr 7fr;
-    gap:clamp(6px,.78vw,13px);
-    aspect-ratio:1.62;
+    grid-template-areas:"summit climb signs pup church";
+    grid-template-columns:20fr 16fr 24fr 16fr 24fr;
+    grid-template-rows:minmax(0,1fr);
+    aspect-ratio:3.58;
   }
   img {display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
-  .signs {grid-area:2/2/7/3;object-position:52% 55%}
-  .summit {grid-area:1/1/5/2;object-position:51% 40%}
-  .pup {grid-area:5/1/7/2;width:72%;justify-self:end;object-position:50% 43%}
-  .climb {grid-area:2/3/4/4;width:74%;object-position:50% 56%}
-  .church {grid-area:4/3/8/4;object-position:63% 50%}
-  @media(max-width:1000px){
-    .guide-preview {grid-template-columns:1fr 1.05fr;gap:4%}
-    .guide-photos {aspect-ratio:1.32}
+  .signs {grid-area:signs;object-position:52% 80%}
+  .summit {grid-area:summit;object-position:51% 40%}
+  .climb {grid-area:climb;object-position:50% 45%}
+  .pup {grid-area:pup;object-position:50% 43%}
+  .church {grid-area:church;object-position:64% 42%}
+  @media(max-width:900px){
+    .guide-copy {grid-template-columns:36% 1fr;column-gap:4%}
   }
   @media(max-width:760px){
-    .guide-preview {grid-template-columns:1fr;gap:24px}
-    .guide-photos {aspect-ratio:1.4}
-    .guide-copy {max-width:60ch}
-    p {margin:12px 0}
+    .guide-copy {display:block}
+    .guide-intro {margin:12px 0 0}
+    p + p {margin-top:12px}
     :global(#tiziana-home) .guide-preview-link {font-size:.85rem}
+    .guide-photos {
+      grid-template-areas:"signs signs summit summit" "climb pup pup church";
+      grid-template-columns:30fr 21fr 6fr 43fr;
+      grid-template-rows:59fr 41fr;
+      aspect-ratio:1.01;
+    }
   }
 </style>
