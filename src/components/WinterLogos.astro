@@ -1,0 +1,54 @@
+---
+// Original artwork from ski.it and parconazionale-stelvio.it, as on the home page.
+// The two valley wordmarks use dark ink on the light page background.
+// https://www.visitvaldipejo.it/website_image_system/pejo_logo.svg
+// https://www.termepejo.it/wp-content/uploads/2015/02/logo-pejo-consorzio-turistico.jpg
+// https://www.valdirabbi.com/files/getbyname/logo-small.svg
+const logos = {
+  campiglio: ['Skiarea Madonna di Campiglio', 222, 175],
+  'folgarida-marilleva': ['Funivie Folgarida Marilleva', 410, 103],
+  'val-di-pejo': ['Val di Pejo', 415, 95],
+  'pejo-3000': ['Pejo 3000', 392, 155],
+  stelvio: ['Parco Nazionale dello Stelvio', 45, 109],
+  'val-di-rabbi': ['Val di Rabbi', 388, 103],
+} as const;
+const groups = {
+  ski: ['campiglio', 'folgarida-marilleva'],
+  peaks: ['val-di-pejo', 'pejo-3000', 'stelvio'],
+  walk: ['val-di-rabbi', 'stelvio'],
+} as const;
+interface Props { chapter: keyof typeof groups }
+const { chapter } = Astro.props;
+---
+<ul class="winter-logos" lang="it">
+  {groups[chapter].map(id => {
+    const [label, width, height] = logos[id];
+    return (
+      <li class={id}>
+        <img src={`/brand/${id}.webp`} alt={id === 'stelvio' ? '' : label} {width} {height} loading="lazy" decoding="async" />
+        {id === 'stelvio' && <span>Parco Nazionale<br />dello Stelvio</span>}
+      </li>
+    );
+  })}
+</ul>
+<style>
+  .winter-logos {
+    container-type:inline-size;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(16px,3.8vw,60px);
+    margin:0;
+    padding:clamp(14px,1.5vw,24px) 0 0;
+  }
+  li{display:flex;align-items:center;min-width:0}
+  img{width:100%;height:auto;display:block}
+  .campiglio{width:min(17%,65px)}
+  .folgarida-marilleva{width:min(38%,138px)}
+  .val-di-pejo{width:min(28%,118px)}
+  .pejo-3000{width:min(25%,100px);mix-blend-mode:multiply}
+  .val-di-rabbi{width:min(37%,141px)}
+  .stelvio{gap:5px;font:600 clamp(8px,2.4cqw,11px)/1.1 'DM Sans',sans-serif;letter-spacing:-.03em;color:#213739;white-space:nowrap}
+  .stelvio img{width:auto;height:clamp(26px,8cqw,39px)}
+</style>

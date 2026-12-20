@@ -209,10 +209,19 @@ try{
     assert.equal(await journal.locator('.journal-resources a').count(),summer?7:4);
     assert.equal(await journal.locator('.journal-resources a[href*="val-di-sole-guest-card"]').count(),summer?1:0);
     if(screenshots&&lang==='it')await journal.locator('.journal-practical').screenshot({path:screenshots+'/'+(summer?'summer':'winter')+'-practical.png'});
-    assert.equal(await journal.locator('.journal-photo-button').count(),summer?9:5);
+    assert.equal(await journal.locator('.journal-photo-button').count(),summer?9:6);
     assert.equal(await journal.locator('.journal-placeholder').count(),summer?1:0);
     if(!summer){
       assert.equal(await journal.locator('.outing-copy a[href*="#"]').count(),3);
+      const marks = journal.locator('.winter-logos');
+      assert.deepEqual(await marks.evaluateAll(rows => rows.map(row =>
+        [...row.querySelectorAll('li')].map(item => item.className)
+      )), [
+        ['campiglio','folgarida-marilleva'],
+        ['val-di-pejo','pejo-3000','stelvio'],
+        ['val-di-rabbi','stelvio']
+      ]);
+      assert.equal(await marks.locator('a,button').count(),0);
       for(const img of await journal.locator('.outing-photos img').all()){
         assert.ok(await img.getAttribute('alt'));
         assert.ok(await img.evaluate(node=>node.width>0 && node.height>0));
@@ -225,7 +234,7 @@ try{
     await journal.keyboard.press('Escape');
     assert.equal(await journal.locator('[data-journal-lightbox]').isVisible(),false);
     await journal.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-    assert.deepEqual(await journal.locator('.season-cover img, .journal-photo-button img').evaluateAll(async imgs=>{await Promise.all(imgs.map(async img=>{img.loading='eager';try{await img.decode()}catch{}}));return imgs.filter(i=>!i.naturalWidth).map(i=>i.src)}),[]);
+    assert.deepEqual(await journal.locator('.season-cover img, .journal-photo-button img, .winter-logos img').evaluateAll(async imgs=>{await Promise.all(imgs.map(async img=>{img.loading='eager';try{await img.decode()}catch{}}));return imgs.filter(i=>!i.naturalWidth).map(i=>i.src)}),[]);
     assert.ok(await journal.locator('.journal-book').getAttribute('href'));
     assert.equal(await journal.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
     if(screenshots&&lang==='it')await journal.screenshot({path:screenshots+'/'+(href.includes('estate')?'summer':'winter')+'-desktop.png',fullPage:true});

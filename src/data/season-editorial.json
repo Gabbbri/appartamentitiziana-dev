@@ -51,27 +51,27 @@
     "winter": {
       "title": "Inverno",
       "subtitle": "in Val di Sole",
-      "description": "Inverno in Val di Sole da Dimaro e Malé. Dove prendere la cabinovia per sciare, come arrivare a Malga Fratte e dove pattinare in paese.",
-      "chapters": [
-        [
-          "Sugli sci",
-          "da Daolasa",
-          "Prendi il treno a Dimaro e scendi a Daolasa, accanto alla cabinovia. Una volta in quota puoi sciare tra Folgarida e Marilleva o proseguire verso Madonna di Campiglio e Pinzolo.",
-          "Il comprensorio di Campiglio"
-        ],
-        [
-          "A pranzo",
-          "in Val di Rabbi",
-          "Da Rabbi Fonti si sale a piedi a Malga Fratte. Ti consigliamo gli strangolapreti con il burro fatto in malga. Per il ritorno, chiedi se la neve permette di scendere in slittino.",
-          "Come arrivare a Malga Fratte"
-        ],
-        [
-          "Sui pattini",
-          "a Malé",
-          "Se hai un paio d’ore prima di cena, a Malé c’è lo Stadio del Ghiaccio. Puoi noleggiare i pattini sul posto. Prima di uscire, controlla i turni di pattinaggio libero.",
-          "Contatti dello Stadio del Ghiaccio"
-        ]
-      ],
+      "description": "Scopri l’inverno in Val di Sole. Una giornata sugli sci, la vista sui ghiacciai e le passeggiate tra i boschi innevati con il cane.",
+      "chapters": {
+        "ski": {
+          "title": "Una giornata",
+          "accent": "sugli sci",
+          "text": "Con gli impianti collegati puoi passare da un versante all’altro sci ai piedi, dalle piste tra gli abeti ai pendii aperti in quota. Per le prime curve ci sono i maestri di sci e i campi scuola.",
+          "link": "Scopri le piste"
+        },
+        "peaks": {
+          "title": "Vista",
+          "accent": "sui ghiacciai",
+          "text": "In pochi minuti la funivia ti porta sopra i boschi, tra cime e ghiacciai. Scegli una giornata limpida e fermati a pranzo in quota per goderti il panorama con calma.",
+          "link": "La salita in funivia"
+        },
+        "walk": {
+          "title": "A piedi",
+          "accent": "nella neve",
+          "text": "Per una passeggiata con il cane ti consigliamo i sentieri battuti che dal bosco si aprono sui prati innevati. Se vuoi provare le ciaspole, ti aiutiamo a scegliere il percorso in base alla neve e al tempo che hai.",
+          "link": "Passeggiate e ciaspole"
+        }
+      },
       "links": [
         [
           "Piste e impianti",
@@ -87,13 +87,14 @@
         ]
       ],
       "other": "Estate",
-      "photos": [
-        "Escursionisti tra le rocce e i nevai in alta quota",
-        "Un sasso dipinto davanti alle cime innevate",
-        "Una sosta nella neve fra gli abeti",
-        "Quattro amici con un cane sulla neve",
-        "I tetti innevati e la valle sopra Malé"
-      ]
+      "photos": {
+        "lifts": "Una seggiovia risale le piste tra le cime innevate",
+        "skier": "Uno sciatore in giacca arancione solleva la neve in curva",
+        "peaks": "Escursionisti tra le rocce e i nevai in alta quota",
+        "stone": "Un sasso dipinto davanti alle cime innevate",
+        "walk": "Una sosta nella neve fra gli abeti",
+        "friends": "Quattro amici con un cane sulla neve"
+      }
     },
     "common": {
       "guideTitle": "Prima di partire",
@@ -165,27 +166,27 @@
     "winter": {
       "title": "Winter",
       "subtitle": "in Val di Sole",
-      "description": "Winter in Val di Sole from Dimaro and Malé. Where to catch the gondola, how to walk to Malga Fratte for lunch and where to go ice skating.",
-      "chapters": [
-        [
-          "Skiing",
-          "from Daolasa",
-          "Take the train from Dimaro to Daolasa. The gondola is right next to the station and takes you up to the slopes of Folgarida and Marilleva. From there you can ski all the way to Madonna di Campiglio and Pinzolo.",
-          "The Campiglio ski area"
-        ],
-        [
-          "Lunch",
-          "in Val di Rabbi",
-          "For lunch at Malga Fratte, walk up from Rabbi Fonti. Try the strangolapreti, spinach dumplings served with the hut’s own butter. If you fancy sledding back down, ask the staff about conditions on the track.",
-          "How to get to Malga Fratte"
-        ],
-        [
-          "Ice skating",
-          "in Malé",
-          "Got a couple of hours before dinner? You can hire skates at the ice rink in Malé. Check the public skating times before you head out.",
-          "Ice rink contact details"
-        ]
-      ],
+      "description": "Winter in Val di Sole. Spend a day on the slopes, take in the views of the glaciers and walk through snowy forests with your dog.",
+      "chapters": {
+        "ski": {
+          "title": "A day",
+          "accent": "on the slopes",
+          "text": "Linked lifts take you from tree-lined runs to open slopes high above the valley, all without taking off your skis. If you’re new to skiing, start with a lesson on the nursery slopes.",
+          "link": "Explore the slopes"
+        },
+        "peaks": {
+          "title": "Views of",
+          "accent": "the glaciers",
+          "text": "A short cable car ride takes you above the tree line for a view of the peaks and glaciers. Pick a clear day and stay for lunch to make the most of the view.",
+          "link": "Taking the cable car"
+        },
+        "walk": {
+          "title": "A walk",
+          "accent": "in the snow",
+          "text": "For a walk with your dog, we recommend the packed trails that lead through the woods into snowy meadows. If you’d like to try snowshoeing, we can suggest a route to suit the snow conditions and the time you have.",
+          "link": "Winter walks and snowshoeing"
+        }
+      },
       "links": [
         [
           "Lifts and slopes",
@@ -201,13 +202,14 @@
         ]
       ],
       "other": "Summer",
-      "photos": [
-        "Hikers crossing rock and snow high in the mountains",
-        "A painted stone against snow-covered peaks",
-        "A break in the snow among the fir trees",
-        "Four friends with a dog in the snow",
-        "Snow-covered rooftops and the valley above Malé"
-      ]
+      "photos": {
+        "lifts": "A chairlift running up the ski slopes below snow-covered peaks",
+        "skier": "A skier in an orange jacket kicking up snow in a turn",
+        "peaks": "Hikers crossing rock and snow high in the mountains",
+        "stone": "A painted stone against snow-covered peaks",
+        "walk": "A break in the snow among the fir trees",
+        "friends": "Four friends with a dog in the snow"
+      }
     },
     "common": {
       "guideTitle": "Before you go",
@@ -279,27 +281,27 @@
     "winter": {
       "title": "Winter",
       "subtitle": "im Val di Sole",
-      "description": "Winter im Val di Sole ab Dimaro und Malé. Mit der Gondel ins Skigebiet, zu Fuß zur Malga Fratte oder zum Eislaufen nach Malé.",
-      "chapters": [
-        [
-          "Auf die Piste",
-          "ab Daolasa",
-          "Von Dimaro fährst du mit dem Zug bis Daolasa. Gleich neben dem Bahnhof bringt dich die Gondel zu den Pisten von Folgarida und Marilleva. Von dort kommst du auf Skiern bis nach Madonna di Campiglio und Pinzolo.",
-          "Das Skigebiet Campiglio"
-        ],
-        [
-          "Mittagessen",
-          "im Val di Rabbi",
-          "Zum Mittagessen auf der Malga Fratte wanderst du von Rabbi Fonti aus hinauf. Probier die Strangolapreti, Spinatknödel mit Butter von der Alm. Wenn du hinunterrodeln möchtest, frag auf der Alm nach dem Wegzustand.",
-          "Der Weg zur Malga Fratte"
-        ],
-        [
-          "Eislaufen",
-          "in Malé",
-          "Noch ein paar Stunden Zeit vor dem Abendessen? Im Eisstadion in Malé kannst du Schlittschuhe ausleihen. Schau vorher nach, wann die Eisfläche für alle geöffnet ist.",
-          "Kontakt zum Eisstadion"
-        ]
-      ],
+      "description": "Winter im Val di Sole. Verbringe einen Tag auf den Pisten, genieße den Blick auf die Gletscher und wandere mit deinem Hund durch verschneite Wälder.",
+      "chapters": {
+        "ski": {
+          "title": "Ein Tag",
+          "accent": "auf Skiern",
+          "text": "Die Lifte verbinden die Waldabfahrten mit den weiten Hängen oberhalb der Baumgrenze. So kannst du von einem Hang zum nächsten fahren. Für die ersten Schwünge bietet sich eine Skistunde am Übungshang an.",
+          "link": "Die Pisten entdecken"
+        },
+        "peaks": {
+          "title": "Blick auf",
+          "accent": "die Gletscher",
+          "text": "In wenigen Minuten bringt dich die Seilbahn über die Baumgrenze. An klaren Tagen lohnt es sich, zum Mittagessen oben zu bleiben und den Blick auf die Gipfel und Gletscher zu genießen.",
+          "link": "Mit der Seilbahn hinauf"
+        },
+        "walk": {
+          "title": "Zu Fuß",
+          "accent": "im Schnee",
+          "text": "Für eine Runde mit dem Hund empfehlen wir die gewalzten Wege durch den Wald und über verschneite Wiesen. Wenn du Schneeschuhe ausprobieren möchtest, helfen wir dir bei der Tourenwahl.",
+          "link": "Winter- und Schneeschuhwandern"
+        }
+      },
       "links": [
         [
           "Pisten und Lifte",
@@ -315,13 +317,14 @@
         ]
       ],
       "other": "Sommer",
-      "photos": [
-        "Wanderer zwischen Felsen und Schneefeldern im Hochgebirge",
-        "Ein bemalter Stein vor verschneiten Gipfeln",
-        "Eine Pause im Schnee zwischen Tannen",
-        "Vier Freunde mit einem Hund im Schnee",
-        "Verschneite Dächer und das Tal oberhalb von Malé"
-      ]
+      "photos": {
+        "lifts": "Ein Sessellift führt über die Skipisten unter verschneiten Gipfeln",
+        "skier": "Ein Skifahrer in orangefarbener Jacke wirbelt beim Schwung Schnee auf",
+        "peaks": "Wanderer zwischen Felsen und Schneefeldern im Hochgebirge",
+        "stone": "Ein bemalter Stein vor verschneiten Gipfeln",
+        "walk": "Eine Pause im Schnee zwischen Tannen",
+        "friends": "Vier Freunde mit einem Hund im Schnee"
+      }
     },
     "common": {
       "guideTitle": "Vor der Abreise",
