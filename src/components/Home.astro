@@ -68,14 +68,14 @@ const cover = '/photos/hero-approved-clouds.webp';
       <div class="seasons-heading">
         <h2 id="seasons-title">{t.valley} <em>{t.seasons}</em></h2>
         <a class="line-link season-events-link" href={'https://www.visitvaldisole.it/'+t.calendar} target="_blank" rel="noopener noreferrer">
-          {t.events} <span aria-hidden="true">↗</span>
+          {t.events}
         </a>
       </div>
       <div class="season-pair">
         {['summer', 'winter'].map((season, i) => (
           <a class="home-season" href={t.paths[i]}>
             <picture><img src={`/photos/seasons/${season}-home-approved.webp`} alt="" loading="lazy" decoding="async" width="1400" height="788" /></picture>
-            <div class="season-label"><h3>{i ? t.winter : t.summer}</h3><span aria-hidden="true">↗</span></div>
+            <h3>{i ? t.winter : t.summer}</h3>
           </a>
         ))}
       </div>

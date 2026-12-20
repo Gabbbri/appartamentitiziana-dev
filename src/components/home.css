@@ -42,11 +42,11 @@ body:has(#tiziana-home) {
   border-bottom:1px solid #718436; font-size:.92rem; font-weight:600;
   color:var(--forest); line-height:1.45; transition:border-color .2s;
 }
-#tiziana-home .line-link span, #tiziana-home .season-label span {
+#tiziana-home .line-link span {
   font: 400 1.33rem/1 Arial,sans-serif; transition:transform .28s;
 }
 #tiziana-home .line-link:hover {border-color:var(--forest)}
-#tiziana-home .line-link:hover span, #tiziana-home .home-season:hover .season-label span {transform:translate(3px,-2px)}
+#tiziana-home .line-link:hover span {transform:translate(3px,-2px)}
 body:has(#tiziana-home) :is(a,button,summary,select):focus-visible {
   outline:2px solid currentColor; outline-offset:3px;
 }
@@ -193,21 +193,44 @@ body:has(#tiziana-home) .footer-compact .footer-links :is(a,summary) {font-weigh
 #tiziana-home .apartment-preview, #tiziana-home .seasons-editorial {margin-block:var(--space)}
 #tiziana-home .seasons-editorial {padding:0}
 .seasons-heading {display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:26px}
-.season-pair {display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,36px)}
-#tiziana-home .home-season picture {display:block;overflow:hidden;height:clamp(190px,21vw,340px)}
-#tiziana-home .home-season picture img {height:100%;width:100%;transition:transform .7s ease}
-#tiziana-home .home-season:hover img {transform:scale(1.04)}
-#tiziana-home .home-season .season-label {padding:18px 0 11px}
-#tiziana-home .home-season h3 {margin:0;font:400 clamp(1.8rem,2.5vw,3rem)/1 var(--display);letter-spacing:-.035em}
-#tiziana-home .season-label span {font-size:1.6rem}
+.season-pair {display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,.6vw,12px)}
+#tiziana-home .home-season {
+  position:relative;
+  display:grid;
+  isolation:isolate;
+  place-items:start center;
+  height:clamp(240px,25.6vw,420px);
+  overflow:hidden;
+}
+#tiziana-home .home-season picture {
+  position:absolute;inset:0;height:100%;width:100%;z-index:-1;
+  background:#145186;
+}
+#tiziana-home .home-season picture img {height:100%;width:100%;object-fit:cover;object-position:center 40%;transition:transform 1s ease}
+#tiziana-home .home-season picture::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#061e3659,transparent 52%);
+}
+#tiziana-home .home-season h3 {
+  color:white;margin:0;padding:0;
+  font:italic 350 clamp(3rem,4.7vw,5.25rem)/1 var(--display);
+  letter-spacing:-.04em;
+  position:relative;top:12%;
+  text-shadow:0 2px 12px #11253840;
+}
+#tiziana-home .home-season h3::after {
+  content:"";display:block;width:45px;height:1px;
+  margin:6px auto 0;background:var(--lime);
+  transition:width .45s;
+}
+#tiziana-home .home-season:is(:hover,:focus-visible) img {transform:scale(1.035)}
+#tiziana-home .home-season:is(:hover,:focus-visible) h3::after {width:100%}
 @media(max-width:760px) {
   .seasons-heading {display:block;margin-bottom:20px}
   #tiziana-home .season-events-link {margin-top:10px}
-  .season-pair {gap:12px}
-  #tiziana-home .home-season picture {height:clamp(176px,50vw,260px)}
-  #tiziana-home .home-season .season-label {padding:14px 0 6px}
-  #tiziana-home .home-season h3 {font-size:clamp(1.45rem,6.8vw,2rem)}
-  #tiziana-home .season-label span {font-size:1.1rem}
+  #tiziana-home .home-season {height:clamp(184px,54vw,300px)}
+  #tiziana-home .home-season h3 {top:13%;font-size:clamp(2rem,8.8vw,3rem)}
+  #tiziana-home .home-season h3::after {width:30px;margin-top:3px}
 }
 @media(prefers-reduced-motion:reduce) {
   html:has(#tiziana-home) {scroll-behavior:auto}
@@ -216,7 +239,7 @@ body:has(#tiziana-home) .footer-compact .footer-links :is(a,summary) {font-weigh
 }
 
 /* Draw diagonal arrows consistently on platforms that substitute emoji. */
-body:has(#tiziana-home) :is(.stay-submit, .footer-links a, .header-enquiry-menu a, .mobile-availability, .season-events-link, .season-label, .guest-voices-all) > span[aria-hidden],
+body:has(#tiziana-home) :is(.stay-submit, .footer-links a, .header-enquiry-menu a, .mobile-availability) > span[aria-hidden],
 #tiziana-home .apt-preview-option .arrow {
   display:inline-block;flex:none;width:1em;height:1em;color:inherit;
   text-indent:-9999px;overflow:hidden;background:currentColor;

@@ -58,21 +58,17 @@ try{
   assert.equal(await page.locator('.stay-bar').count(),1);
   assert.equal(await page.locator('.seasons-editorial .home-season').count(),2);
   assert.equal(await page.locator('.home-header a[href$="/novita/"],.home-header a[href$="/news/"],.home-header a[href$="/neuigkeiten/"]').count(),0);
-  assert.equal(await page.locator('.guide-preview-topic').count(),4);
+  assert.equal(await page.locator('.guide-preview details').count(),0);
+  assert.equal(await page.locator('.guide-photos img').count(),2);
+  assert.ok(await page.locator('.guide-copy').filter({hasText:'Malga Stablasolo'}).isVisible());
   assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<320),'Compact guide preview');
   assert.equal(await page.locator('.guide-preview-link').getAttribute('href'),'/appartamentitiziana-dev/'+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]));
   if(screenshots&&lang==='it')await page.locator('.guide-preview').screenshot({path:screenshots+'/guide-preview-desktop.png'});
-  const tips=page.locator('.guide-preview-topic summary');
-  await tips.nth(2).click();
-  assert.ok(await page.locator('.guide-preview-topic[open] p').filter({hasText:'Ciocomiti'}).isVisible());
-  await tips.first().click();
-  assert.equal(await page.locator('.guide-preview-topic[open]').count(),1);
-  await tips.first().click();
-  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const guidePage=await browser.newPage({viewport:{width:1440,height:900}});
   await guidePage.goto(base+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]),{waitUntil:'networkidle'});
   const total=await guidePage.locator('[data-guide-card]').count();
   assert.ok(total>0);
+  assert.ok((await page.locator('.guide-preview-link').innerText()).includes(String(total)));
   await guidePage.locator('[data-season-button="summer"]').click();
   assert.equal(await guidePage.locator('[data-guide-card]:not([hidden])[data-season="winter"]').count(),0);
   const filter=guidePage.locator('[data-filter]:enabled').first();
@@ -108,14 +104,28 @@ try{
   await legacy.close();
   assert.equal(await page.locator('.seasons-editorial p').count(),0,'Season diptych without activity lists');
   assert.deepEqual(await page.locator('.seasons-editorial .home-season img').evaluateAll(imgs=>imgs.map(img=>img.getAttribute('src').split('/').pop())),['summer-home-approved.webp','winter-home-approved.webp']);
-  assert.ok(await page.locator('.seasons-editorial .season-label').evaluateAll(labels=>labels.every(el=>getComputedStyle(el).position==='static')),'Photo captions must remain outside images');
+  // The title should sit entirely against the sky, including at the narrowest crop.
+  const checkSeasonTitles = async () => {
+    const labels = page.locator('.seasons-editorial .home-season h3');
+    assert.equal(await labels.count(),2);
+    assert.ok(await labels.evaluateAll(nodes => nodes.every(node => {
+      const title=node.getBoundingClientRect();
+      const image=node.closest('a').querySelector('img').getBoundingClientRect();
+      return title.top>=image.top && title.bottom<=image.top+image.height*.4
+        && title.left>=image.left && title.right<=image.right;
+    })), 'Season titles must fit inside the sky');
+  };
+  await checkSeasonTitles();
   const seasonHeight=await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height);
   console.log('Season diptych '+lang+': '+seasonHeight+'px');
   if(screenshots&&lang==='it')await page.locator('.seasons-editorial').screenshot({path:screenshots+'/seasons-desktop.png'});
   assert.ok(seasonHeight<465,'Compact desktop seasons: '+seasonHeight);
-  assert.equal(await page.locator('.guest-review cite').filter({hasText:'Cristina'}).count(),1);
-  assert.equal(await page.locator('.guest-review').filter({has:page.locator('cite',{hasText:'Giada'})}).locator('.guest-review-stars').count(),0);
-  assert.equal(await page.locator('main .section-head h2').filter({hasText:/Cosa c’è di nuovo|What’s new at Casa Tiziana|Was gibt es Neues/}).count(),0);
+  const fullReviews=page.locator('[data-full-review]');
+  assert.equal(await fullReviews.filter({hasText:'Cristina'}).count(),1);
+  const giada=fullReviews.filter({hasText:'Giada'});
+  assert.equal(await giada.count(),1);
+  assert.equal(await giada.locator('.guest-review-stars').count(),0);
+
   for(const season of await page.locator('.seasons-editorial .home-season').all()){
     const href=await season.getAttribute('href');
     const url=new URL(href,base).href;
@@ -151,12 +161,26 @@ try{
   }
   assert.equal(await page.locator('main .kicker').count(),0,'No numbered homepage labels');
   assert.equal(await page.locator('main #contatto').count(),0,'Remove redundant concluding CTA');
-  assert.equal(await page.locator('.guest-review').count(),8);
-  assert.equal(await page.locator('.guest-voices a[href^="http"]').count(),0);
+  assert.equal(await page.locator('.guest-review').count(),3);
+  assert.equal(await page.locator('.guest-voices a[href^="http"], [data-review-next], [data-review-prev]').count(),0);
   assert.ok(await page.locator('.guest-voices').evaluate(el=>el.getBoundingClientRect().height<350),'Compact review section');
-  assert.ok(await page.locator('.guest-voices-track').evaluate(el=>el.scrollWidth>el.clientWidth),'Review carousel is scrollable');
-  await page.locator('[data-review-next]').click();
-  await page.waitForFunction(()=>document.querySelector('[data-review-track]').scrollLeft>10);
+  const authors=page.locator('.guest-authors button');
+  const active=page.locator('.guest-review[aria-hidden=false]');
+  const checkQuote = async () => {
+    const name=await page.locator('.guest-authors [aria-pressed=true]').textContent();
+    assert.equal(await active.locator('figcaption').textContent(),name);
+    const original=fullReviews.filter({hasText:name});
+    assert.ok((await original.locator('p').textContent()).includes(await active.locator('q').textContent()));
+    assert.equal(await active.locator('.guest-review-stars').textContent(),await original.locator('.guest-review-stars').textContent());
+  };
+  await checkQuote();
+  for(const author of await authors.all()){
+    await author.click();
+    assert.equal(await author.getAttribute('aria-pressed'),'true');
+    await checkQuote();
+  }
+  await authors.last().press('ArrowRight');
+  assert.equal(await authors.first().getAttribute('aria-pressed'),'true');
   await page.locator('.guest-voices-all').click();
   assert.ok(await page.locator('[data-reviews-dialog]').isVisible());
   assert.equal(await page.locator('[data-full-review]').count(),8);
@@ -176,7 +200,6 @@ try{
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('.footer-enquiry').getAttribute('open'),null);
   if(screenshots&&lang==='it'){
-    await page.locator('[data-review-track]').evaluate(el=>el.scrollTo({left:0,behavior:'instant'}));
     await page.locator('.seasons-editorial').screenshot({path:screenshots+'/seasons-desktop.png'});
     await page.locator('.guest-voices').screenshot({path:screenshots+'/reviews-desktop.png'});
     await page.locator('.footer-compact').screenshot({path:screenshots+'/footer-desktop.png'});
@@ -262,8 +285,11 @@ try{
    assert.ok(await page.locator('.footer-compact').evaluate(el=>el.getBoundingClientRect().height<190),'Compact footer mobile');
    if(!target.includes('?')){
      assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<430),'Compact mobile seasons');
-     assert.ok(await page.locator('.guest-voices-track').evaluate(el=>el.scrollWidth>el.clientWidth));
-     await page.locator('.guest-review-read').first().click();
+     await checkSeasonTitles();
+     await authors.nth(1).click();
+     await checkQuote();
+     await authors.first().click();
+     await page.locator('.guest-voices-all').click();
      assert.ok(await page.locator('[data-reviews-dialog]').isVisible());
      await page.keyboard.press('Escape');
      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
