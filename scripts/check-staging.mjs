@@ -63,18 +63,31 @@ try{
     ['segnavia.webp','in-vetta.webp','in-ferrata.webp','cucciolo.webp','campanile.webp']);
   assert.equal(await page.locator('.guide-preview a').count(),1);
   assert.equal(await page.locator('.guide-preview-link').textContent(),{it:'La nostra guida',en:'Our guide',de:'Unser Guide'}[lang]);
-  assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<540),'Guide text and photo strip');
+  assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<640),'Guide text and two-row gallery');
   assert.equal(await page.locator('.guide-preview-link').getAttribute('href'),'/appartamentitiziana-dev/'+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]));
-  const checkPhotoStrip=async()=>{
+  const checkGallery=async()=>{
     assert.ok(await page.locator('.guide-photos').evaluate(el=>{
-      const strip=el.getBoundingClientRect();
+      const gap=innerWidth<=760?8:12;
+      const rect=sel=>el.querySelector(sel).getBoundingClientRect();
+      const bounds=el.getBoundingClientRect();
+      const signs=rect('.signs'), climb=rect('.climb'), church=rect('.church');
       const photos=[...el.querySelectorAll('img')].map(img=>img.getBoundingClientRect());
-      const area=photos.reduce((sum,r)=>sum+r.width*r.height,0);
-      return photos.length===5 && Math.abs(area-strip.width*strip.height)<strip.width
-        && photos.every(r=>r.width>0 && r.height>0 && r.left>=strip.left-1 && r.right<=strip.right+1);
-    }), 'Five photos must fill the strip');
+      const spaced=photos.every((a,i)=>photos.slice(i+1).every(b=>
+        Math.max(b.left-a.right,a.left-b.right,b.top-a.bottom,a.top-b.bottom)>=gap-1));
+      return spaced && signs.height>rect('.summit').height && signs.left===bounds.left
+        && Math.abs(climb.right-bounds.right)<1 && Math.abs(climb.bottom-bounds.bottom)<1
+        && (innerWidth<=760 ? church.left===signs.left : climb.height===signs.height);
+    }), 'Guide gallery must keep clear gaps and align at both edges');
   };
-  await checkPhotoStrip();
+  const checkPair=async pair=>{
+    assert.ok(await pair.evaluateAll(nodes=>{
+      if(nodes.length!==2)return false;
+      const [a,b]=nodes.map(el=>el.getBoundingClientRect());
+      return b.left-a.right>=4 && a.top===b.top && a.height===b.height && a.height>0;
+    }), 'Images must be side by side, with a gap and equal heights');
+  };
+  await checkGallery();
+  await checkPair(page.locator('.season-pair .home-season'));
   if(screenshots&&lang==='it')await page.locator('.guide-preview').screenshot({path:screenshots+'/guide-preview-desktop.png'});
   const guidePage=await browser.newPage({viewport:{width:1440,height:900}});
   await guidePage.goto(base+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]),{waitUntil:'networkidle'});
@@ -104,9 +117,11 @@ try{
   assert.ok(await guidePage.locator('[data-guide-card]:not([hidden])').evaluateAll((els,tag)=>els.every(el=>el.dataset.tags.split(' ').includes(tag)),tag));
   await guidePage.locator('[data-clear-filters]').click();
   assert.equal(await guidePage.locator('[data-guide-card]:not([hidden])').count(),total);
+  await checkPair(guidePage.locator('.guide-landscape img'));
   if(screenshots&&lang==='it')await guidePage.screenshot({path:screenshots+'/guide-desktop.png'});
   await guidePage.setViewportSize({width:390,height:844});
   assert.equal(await guidePage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+  await checkPair(guidePage.locator('.guide-landscape img'));
   if(screenshots&&lang==='it')await guidePage.screenshot({path:screenshots+'/guide-mobile.png'});
   await guidePage.goto(base+({it:'contatti/',en:'en/contacts/',de:'de/contacts/'}[lang]),{waitUntil:'networkidle'});
   assert.deepEqual(await guidePage.locator('.contact-photos img').evaluateAll(imgs=>imgs.filter(img=>img.naturalWidth).map(img=>img.src.split('/').pop())),
@@ -117,8 +132,10 @@ try{
   assert.equal(await guidePage.locator('.contact-locations').count(),0);
   assert.equal(await guidePage.locator('.contact-book').count(),1);
   assert.equal(await guidePage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+  await checkPair(guidePage.locator('.contact-photos img'));
   if(screenshots&&lang==='it')await guidePage.screenshot({path:screenshots+'/contacts-mobile.png',fullPage:true});
   await guidePage.setViewportSize({width:1440,height:900});
+  await checkPair(guidePage.locator('.contact-photos img'));
   if(screenshots&&lang==='it')await guidePage.screenshot({path:screenshots+'/contacts-desktop.png',fullPage:true});
   assert.equal(await guidePage.locator('.tiziana-footer').innerText(),footer);
   await guidePage.setViewportSize({width:1440,height:1200});
@@ -358,7 +375,7 @@ try{
    if(!target.includes('?')){
      assert.ok(await page.locator('.seasons-editorial').evaluate(el=>el.getBoundingClientRect().height<700),'Mobile photos and logo rows');
      await checkSeasonTitles();
-     await checkPhotoStrip();
+     await checkGallery();
      await authors.nth(1).click();
      await checkQuote();
      await authors.first().click();
