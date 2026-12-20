@@ -7,20 +7,29 @@
 const logos = {
   campiglio: ['Skiarea Madonna di Campiglio', 222, 175],
   'folgarida-marilleva': ['Funivie Folgarida Marilleva', 410, 103],
+  pinzolo: ['Funivie Pinzolo', 310, 78],
+  pejo: ['Pejo Funivie', 306, 95],
+  'pontedilegno-tonale': ['Pontedilegno-Tonale', 312, 90],
+  'adamello-brenta': ['Parco Naturale Adamello Brenta', 410, 145],
+  bikeland: ['Val di Sole Bikeland', 184, 159],
+  'logo-val-di-sole': ['Val di Sole', 500, 131],
   'val-di-pejo': ['Val di Pejo', 415, 95],
   'pejo-3000': ['Pejo 3000', 392, 155],
   stelvio: ['Parco Nazionale dello Stelvio', 45, 109],
   'val-di-rabbi': ['Val di Rabbi', 388, 103],
 } as const;
 const groups = {
-  ski: ['campiglio', 'folgarida-marilleva'],
+  trek: ['adamello-brenta', 'stelvio'],
+  lake: ['logo-val-di-sole'],
+  bike: ['bikeland'],
+  ski: ['campiglio', 'folgarida-marilleva', 'pinzolo', 'pejo', 'pontedilegno-tonale'],
   peaks: ['val-di-pejo', 'pejo-3000', 'stelvio'],
   walk: ['val-di-rabbi', 'stelvio'],
 } as const;
 interface Props { chapter: keyof typeof groups }
 const { chapter } = Astro.props;
 ---
-<ul class="winter-logos" lang="it">
+<ul class:list={['journal-logos',chapter]} lang="it">
   {groups[chapter].map(id => {
     const [label, width, height] = logos[id];
     return (
@@ -32,7 +41,7 @@ const { chapter } = Astro.props;
   })}
 </ul>
 <style>
-  .winter-logos {
+  .journal-logos {
     container-type:inline-size;
     list-style:none;
     display:flex;
@@ -44,8 +53,14 @@ const { chapter } = Astro.props;
   }
   li{display:flex;align-items:center;min-width:0}
   img{width:100%;height:auto;display:block}
-  .campiglio{width:min(17%,65px)}
-  .folgarida-marilleva{width:min(38%,138px)}
+  .ski{gap:clamp(7px,3vw,50px)}
+  .campiglio{width:min(12%,65px)}
+  .pinzolo,.pontedilegno-tonale{width:min(18%,110px)}
+  .pejo{width:min(14%,90px)}
+  .adamello-brenta{width:min(36%,120px)}
+  .logo-val-di-sole{width:min(32%,120px)}
+  .bikeland{width:53px}
+  .folgarida-marilleva{width:min(22%,138px)}
   .val-di-pejo{width:min(28%,118px)}
   .pejo-3000{width:min(25%,100px);mix-blend-mode:multiply}
   .val-di-rabbi{width:min(37%,141px)}

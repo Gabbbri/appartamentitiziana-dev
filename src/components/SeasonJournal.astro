@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WinterLogos from './WinterLogos.astro';
+import JournalLogos from './JournalLogos.astro';
 import SeasonPhoto from './SeasonPhoto.astro';
 import copy from '../data/season-editorial.json';
 const {lang='it',season='summer'}=Astro.props;
@@ -9,18 +9,29 @@ const t=copy[lang][season],c=copy[lang].common,other=season==='summer'?'winter':
 const title=t.title+' '+t.subtitle+' | Appartamenti Tiziana',description=t.description,alternatePaths=paths[season],canonicalPath=alternatePaths[lang];
 const base='/photos/seasons/',hero=base+season+'-home-approved.webp';
 const schema={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:'https://www.appartamentitiziana.it'+canonicalPath,inLanguage:lang,about:{'@type':'TouristDestination',name:'Val di Sole'}};
-const alt={
- it:{rock:'Cime e pareti rocciose in alta montagna',climber:'Escursionista su una cresta rocciosa',cable:'Cavo di una via ferrata sulla roccia',mist:'Escursionista tra le rocce e le nuvole',lake:'Lago alpino con riflessi delle montagne',dawn:'Montagne sopra un mare di nuvole',meadow:'Prato alpino e laghetto',dog:'Passeggiata sui prati con il cane',water:'Escursionista accanto a una cascata'},
- en:{rock:'Rocky mountain peaks and faces',climber:'Hiker on a rocky ridge',cable:'Via ferrata cable on rock',mist:'Hiker among rocks and clouds',lake:'Alpine lake reflecting the mountains',dawn:'Mountains above a sea of clouds',meadow:'Alpine meadow and pond',dog:'Walk across the meadows with a dog',water:'Hiker beside a waterfall'},
- de:{rock:'Felsige Gipfel und Bergwände',climber:'Wanderer auf einem Felsgrat',cable:'Drahtseil eines Klettersteigs',mist:'Wanderer zwischen Felsen und Wolken',lake:'Bergsee mit Spiegelung der Berge',dawn:'Berge über einem Wolkenmeer',meadow:'Bergwiese und kleiner See',dog:'Wanderung mit Hund auf einer Bergwiese',water:'Wanderer neben einem Wasserfall'}
-}[lang];
 // Unsplash License, https://unsplash.com/license
 // Lifts: Alexia Couillard, https://unsplash.com/photos/73L_aERwgmc
-// Skier: Luky Kašpar, https://unsplash.com/photos/F6TMnNQHq98
-const outings=[
+// Chairlift station: Aron Marinelli, https://unsplash.com/photos/eZKKiIqpDMM
+// Cyclists: Ekaterina Domracheva, https://unsplash.com/photos/HchjytGzqeI
+// Mountain biker: Vitalii Onyshchuk, https://unsplash.com/photos/4yaSVmnjtGo
+const outings=season==='summer' ? [
+  {id:'rifugio-tuckett',layout:'trek',photos:[
+    {key:'hikers',src:'/photos/attivita-trekking.webp',width:1280,height:719},
+    {key:'ridge',width:1130,height:989},
+    {key:'climber',src:base+'rock-climber.webp',width:1100,height:963}
+  ]},
+  {id:'lago-caprioli',layout:'lake',photos:[
+    {key:'lake',width:1410,height:794},
+    {key:'meadow',width:1200,height:675}
+  ]},
+  {id:'pista-ciclabile-val-di-sole',layout:'bike',photos:[
+    {key:'path',width:720,height:1080},
+    {key:'downhill',width:1040,height:693}
+  ]}
+] as const : [
   {id:'skiarea-campiglio-dolomiti-brenta',layout:'ski',photos:[
     {key:'lifts',width:1520,height:800},
-    {key:'skier',width:1080,height:1239}
+    {key:'chair',width:1200,height:800}
   ]},
   {id:'skiarea-pejo3000',layout:'peaks',photos:[
     {key:'peaks',width:1600,height:1200},
@@ -31,6 +42,17 @@ const outings=[
     {key:'friends',width:1080,height:1440}
   ]}
 ] as const;
+// Linked previews from the operators’ og:image tags. Keep each with its source and logo.
+const previews=[
+  {key:'ursus',brand:'ursus',label:'Ursus Adventures',width:290,height:111,heightPhoto:520,
+    href:lang==='it'?'https://www.ursusadventures.it/':'https://www.ursusadventures.it/en/'},
+  {key:'wild',brand:'trentino-wild',label:'Trentino Wild',width:210,height:130,heightPhoto:585,
+    href:'https://trentinowild.it/'+({
+      it:'it/attivita/sport/parco-avventura',
+      en:'en/activities/sports/adventure-park',
+      de:'de/aktivitaeten/sport/abenteuerpark'
+    })[lang]}
+];
 ---
 <BaseLayout {lang} {title} {description} image={hero} {alternatePaths} {canonicalPath} {schema} seasonHero>
   <div class:list={['season-journal',season]} data-season-journal>
@@ -43,54 +65,46 @@ const outings=[
         <a href={c.backHref}>{c.back}</a>
         <div class="journal-season-tabs"><a href={paths[season][lang]} aria-current="page">{t.title}</a><a href={paths[other][lang]}>{t.other}<span aria-hidden="true">↗</span></a></div>
       </nav>
-      {season==='summer'? <>
-        <header class="journal-intro"><h2>{t.intro}</h2><span aria-hidden="true" class="journal-intro-rule"></span></header>
-        <section class="journal-chapter rock-chapter" aria-labelledby="rock-title">
-          <div class="journal-chapter-head"><h2 id="rock-title">{t.chapters[0][0]}</h2><p>{t.chapters[0][1]}</p></div>
-          <div class="rock-spread">
-            <SeasonPhoto name="rock-panorama" alt={alt.rock} slotName="rock-main" shape="rock-main" label={c.enlarge}/>
-            <SeasonPhoto name="rock-climber" alt={alt.climber} slotName="rock-climber" shape="rock-action" label={c.enlarge}/>
-            <SeasonPhoto name="rock-cable" alt={alt.cable} slotName="rock-detail" shape="rock-cable" label={c.enlarge}/>
-            <SeasonPhoto name="summer-climb" alt={alt.mist} slotName="rock-human" shape="rock-human" label={c.enlarge}/>
-          </div>
-        </section>
-        <section class="journal-chapter horizons-chapter" aria-labelledby="horizons-title">
-          <div class="horizon-spread">
-            <div class="horizon-copy"><h2 id="horizons-title">{t.chapters[1][0]}</h2><p>{t.chapters[1][1]}</p></div>
-            <SeasonPhoto name="summer-hero" alt={alt.lake} slotName="lake-main" shape="lake-main" label={c.enlarge}/>
-            <SeasonPhoto name="horizon-dawn" alt={alt.dawn} slotName="horizon-dawn" shape="horizon-dawn" label={c.enlarge}/>
-            <SeasonPhoto name="summer-home" alt={alt.meadow} slotName="horizon-meadow" shape="horizon-meadow" label={c.enlarge}/>
-          </div>
-        </section>
-        <section class="journal-chapter nature-chapter" aria-labelledby="nature-title">
-          <div class="journal-chapter-head"><h2 id="nature-title">{t.chapters[2][0]}</h2><p>{t.chapters[2][1]}</p></div>
-          <div class="nature-spread">
-            <SeasonPhoto name="summer-walk" alt={alt.dog} slotName="nature-main" shape="nature-main" label={c.enlarge}/>
-            <SeasonPhoto name="nature-waterfall" alt={alt.water} slotName="nature-water" shape="nature-water" label={c.enlarge}/>
-            <SeasonPhoto missing slotName="nature-chamois" shape="nature-chamois" caption={t.missing}/>
-          </div>
-        </section>
-      </>:outings.map(({id,layout,photos})=>{
+      {outings.map(({id,layout,photos})=>{
         const chapter=t.chapters[layout];
         return (
           <section class:list={['journal-chapter','outing','outing-'+layout]} aria-labelledby={layout+'-title'}>
             <div class="outing-copy">
               <h2 id={layout+'-title'}>{chapter.title} <em>{chapter.accent}</em></h2>
               <p>{chapter.text}</p>
-              <a href={c.guideHref+'#'+id}>{chapter.link}</a>
+              <div class="outing-links">
+                <a href={c.guideHref+'#'+id}>{chapter.link}</a>
+                {layout==='bike' && <a href={c.guideHref+'#bike-park-daolasa'}>Bike Park</a>}
+              </div>
             </div>
             <div class="outing-gallery">
               <div class="outing-photos">
-                {photos.map(({key,width,height})=>{
-                  const name='winter-'+key;
-                  return <SeasonPhoto {name} {width} {height} alt={t.photos[key]} slotName={name} shape={name} label={c.enlarge}/>;
-                })}
+                {photos.map(photo=>(
+                  <SeasonPhoto name={season+'-'+photo.key} src={'src' in photo ? photo.src : undefined}
+                    width={photo.width} height={photo.height} alt={t.photos[photo.key]} label={c.enlarge}/>
+                ))}
               </div>
-              <WinterLogos chapter={layout}/>
+              <JournalLogos chapter={layout}/>
             </div>
           </section>
         );
       })}
+      {season==='summer' && (
+        <section class="journal-chapter outing outing-adventure" aria-labelledby="adventure-title">
+          <div class="outing-copy">
+            <h2 id="adventure-title">{t.chapters.adventure.title} <em>{t.chapters.adventure.accent}</em></h2>
+            <p>{t.chapters.adventure.text}</p>
+          </div>
+          <div class="adventure-previews">
+            {previews.map(({key,brand,label,width,height,heightPhoto,href})=>(
+              <a class={brand} href={href} target="_blank" rel="noopener noreferrer">
+                <img class="activity-preview" src={base+'summer-'+key+'.webp'} width="780" height={heightPhoto} alt={t.photos[key]} loading="lazy" decoding="async"/>
+                <img class="activity-brand" src={'/brand/'+brand+'.webp'} {width} {height} alt={label} loading="lazy" decoding="async"/>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
       <section class="journal-practical" id="attivita" aria-labelledby="practical-title">
         <h2 id="practical-title">{c.guideTitle}</h2>
         <div class="journal-resources">{t.links.map(([label,href])=><a href={href} target="_blank" rel="noopener noreferrer">{label}<span aria-hidden="true">↗</span></a>)}<a href={c.guideHref}>{c.guide}<span aria-hidden="true">→</span></a></div>
@@ -109,7 +123,7 @@ const outings=[
 </BaseLayout>
 <style is:global>
 /* 18 — an editorial album: bounded compositions, photographs with different roles. */
-.season-journal{--journal-width:1320px;--journal-pad:clamp(20px,5vw,76px);--journal-gap:clamp(10px,1.4vw,20px);color:var(--ink);background:var(--paper)}
+.season-journal{--journal-width:1320px;--journal-pad:clamp(20px,5vw,76px);--journal-gap:12px;color:var(--ink);background:var(--paper)}
 .season-journal h1,.season-journal h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.08;letter-spacing:-.04em;margin:0;text-wrap:balance}
 .season-journal h2{font-size:clamp(1.8rem,3vw,2.85rem)}
 .season-journal p{font-size:.94rem;line-height:1.65;max-width:49ch;margin:0;color:var(--muted)}
@@ -125,13 +139,7 @@ const outings=[
 .journal-season-tabs a{padding:14px 0 12px;display:flex;align-items:center;gap:8px}
 .journal-season-tabs a[aria-current]{border-bottom:2px solid #8eaa39;font-weight:700}
 .journal-route a:hover{color:#657b28}
-.journal-intro{display:flex;align-items:center;gap:30px;padding:38px 0 28px}
-.journal-intro h2{font-size:clamp(2rem,3.8vw,3.65rem);flex-shrink:0}
-.journal-intro-rule{height:1px;background:var(--line);flex:1}
 .journal-chapter{margin:0 0 clamp(42px,5vw,72px);scroll-margin-top:100px}
-.journal-chapter-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.64fr);gap:20px;align-items:end;margin-bottom:19px}
-.journal-chapter-head h2{font-size:clamp(1.75rem,2.65vw,2.6rem)}
-.journal-chapter-head p{justify-self:end;text-align:left}
 .journal-photo{margin:0;min-width:0;overflow:hidden;background:var(--cream)}
 .journal-photo-button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;color:white;cursor:zoom-in;overflow:hidden}
 .journal-photo-button img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s ease}
@@ -139,76 +147,73 @@ const outings=[
 .journal-photo-expand{position:absolute;right:9px;bottom:9px;width:28px;height:28px;display:grid;place-items:center;background:#101b1b80;color:white;font:400 1.2rem/1 system-ui;opacity:0;transition:opacity .2s}
 .journal-photo-button:hover .journal-photo-expand,.journal-photo-button:focus-visible .journal-photo-expand{opacity:1}
 .journal-photo-button:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
-.journal-placeholder{display:grid;place-items:center;background:#efede5;border:1px dashed #c0c2b3}
-.placeholder-interior{color:#858c78;display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;padding:12px;font-size:.73rem;line-height:1.4}
-.rock-spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:clamp(180px,20vw,275px) clamp(150px,17vw,235px);gap:var(--journal-gap)}
-.rock-main{grid-column:1/9;grid-row:1/3}
-.rock-main img{object-position:center 58%}
-.rock-action{grid-column:9/13;grid-row:1}
-.rock-action img{object-position:center 52%}
-.rock-cable{grid-column:9/11;grid-row:2}
-.rock-human{grid-column:11/13;grid-row:2}
-.rock-human img{object-position:45% 45%}
-.horizons-chapter{padding-top:27px;border-top:1px solid var(--line)}
-.horizon-spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto clamp(155px,17vw,230px);gap:var(--journal-gap);align-items:stretch}
-.horizon-copy{grid-column:1/5;grid-row:1;padding:20px 22px 10px 0;align-self:center}
-.horizon-copy p{margin-top:12px}
-.lake-main{grid-column:5/13;grid-row:1;aspect-ratio:2.05}
-.lake-main img{object-position:center 62%}
-.horizon-dawn{grid-column:1/7;grid-row:2}
-.horizon-meadow{grid-column:7/13;grid-row:2}
-.horizon-meadow img{object-position:center 58%}
-.nature-chapter{padding-top:27px;border-top:1px solid var(--line)}
-.nature-spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:clamp(210px,25vw,340px);gap:var(--journal-gap)}
-.nature-main{grid-column:1/7}
-.nature-main img{object-position:57% center}
-.nature-water{grid-column:7/10}
-.nature-chamois{grid-column:10/13}
-.winter{--journal-gap:12px}
-.winter .season-cover::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 56%,#061e368c,transparent 58%)}
-.winter .outing-copy h2 em{display:inline-block}
-.winter .outing{display:grid;align-items:center;gap:clamp(28px,5vw,80px);margin:0;padding:clamp(34px,4.6vw,68px) 0}
-.winter .outing+.outing{border-top:1px solid var(--line)}
-.winter .outing-copy h2{color:var(--forest);font-family:Newsreader,Georgia,serif;font-size:clamp(2rem,3.8vw,3.7rem);line-height:1.04}
+.season-journal .season-cover::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 56%,#061e368c,transparent 58%)}
+.season-journal .outing-copy h2 em{display:inline-block}
+.season-journal .outing{display:grid;align-items:center;gap:clamp(28px,5vw,80px);margin:0;padding:clamp(34px,4.6vw,68px) 0}
+.season-journal .outing+.outing{border-top:1px solid var(--line)}
+.season-journal .outing-copy h2{color:var(--forest);font-family:Newsreader,Georgia,serif;font-size:clamp(2rem,3.8vw,3.7rem);line-height:1.04}
 .outing-copy h2 em{font-weight:inherit}
 .outing-copy p{margin:18px 0 0;text-wrap:pretty}
-.outing-copy a{display:inline-block;margin-top:18px;padding-bottom:4px;border-bottom:2px solid #a2b841;font-size:.88rem;font-weight:600}
+.outing-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:18px}
+.outing-copy a{display:inline-block;padding-bottom:4px;border-bottom:2px solid #a2b841;font-size:.88rem;font-weight:600}
 .outing-copy a:hover{border-color:currentColor}
 .outing-photos{display:grid;grid-template-rows:minmax(0,1fr);gap:var(--journal-gap);min-width:0}
 .outing-photos .journal-photo{min-height:0}
 .outing-gallery{min-width:0}
-.winter .outing-ski{gap:26px;padding-top:clamp(26px,3.6vw,54px)}
-.outing-ski .outing-copy{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:8px 4%}
-.outing-ski h2{grid-row:1/3;align-self:center}
-.outing-ski .outing-copy p{margin:0;max-width:62ch}
-.outing-ski .outing-copy a{justify-self:start;margin:0}
+.season-journal :is(.outing-ski,.outing-trek,.outing-adventure){gap:26px;padding-top:clamp(26px,3.6vw,54px)}
+:is(.outing-ski,.outing-trek,.outing-adventure) .outing-copy{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:8px 4%}
+:is(.outing-ski,.outing-trek,.outing-adventure) h2{grid-row:1/3;align-self:center}
+:is(.outing-ski,.outing-trek,.outing-adventure) .outing-copy p{margin:0;max-width:62ch}
+:is(.outing-ski,.outing-trek) .outing-links{margin:0}
 .outing-ski .outing-photos{grid-template-columns:1.75fr 1fr;aspect-ratio:2.55}
 .winter-lifts img{object-position:right 60%}
-.winter-skier img{object-position:50% 45%}
-.outing-peaks{grid-template-columns:1.85fr 1fr}
-.outing-peaks .outing-gallery{grid-row:1}
+:is(.outing-peaks,.outing-lake){grid-template-columns:1.85fr 1fr}
+:is(.outing-peaks,.outing-lake) .outing-gallery{grid-row:1}
 .outing-peaks .outing-photos{grid-template-columns:1.8fr 1fr;aspect-ratio:2.14}
 .winter-peaks img{object-position:center bottom}
 .winter-stone img{object-position:50% 70%}
-.outing-walk{grid-template-columns:1fr 1.85fr}
+:is(.outing-walk,.outing-bike){grid-template-columns:1fr 1.85fr}
 .outing-walk .outing-photos{grid-template-columns:.72fr 1fr;aspect-ratio:1.58}
 .winter-walk img{object-position:44% 58%}
 .winter-friends img{object-position:46% 58%}
+.winter-chair img{object-position:49% 55%}
+.outing-trek .outing-photos{grid-template-columns:1.75fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:2.22}
+.summer-hikers{grid-row:span 2}
+.summer-hikers img{object-position:86% 50%}
+.summer-ridge img{object-position:50% 40%}
+.summer-climber img{object-position:50% 46%}
+.outing-lake .outing-photos{grid-template-columns:1.45fr 1fr;aspect-ratio:2.08}
+.summer-meadow img{object-position:54% bottom}
+.outing-bike .outing-photos{grid-template-columns:.75fr 1.25fr;aspect-ratio:1.83}
+.summer-path img{object-position:center bottom}
+.summer-downhill img{object-position:70% 50%}
+.adventure-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--journal-gap)}
+.adventure-previews a{display:grid;justify-items:center;gap:18px}
+.activity-preview{width:100%;height:auto;aspect-ratio:1.72;object-fit:cover}
+.ursus .activity-preview{object-position:80% 50%}
+.activity-brand{width:auto;height:clamp(36px,4vw,52px);align-self:center}
+.ursus .activity-brand{height:clamp(30px,3.2vw,43px)}
+.adventure-previews a:hover .activity-brand{opacity:.76}
 @media(min-width:901px){
- .outing-peaks .outing-copy,.outing-walk .outing-copy{padding-bottom:60px}
+ :is(.outing-peaks,.outing-lake) .outing-copy,:is(.outing-walk,.outing-bike) .outing-copy{padding-bottom:60px}
 }
 @media(max-width:900px){
- .winter .outing{grid-template-columns:minmax(0,1fr);gap:20px}
- .outing-peaks .outing-gallery{grid-row:auto}
+ .season-journal .outing{grid-template-columns:minmax(0,1fr);gap:20px}
+ :is(.outing-peaks,.outing-lake) .outing-gallery{grid-row:auto}
  .outing-walk .outing-photos{aspect-ratio:1.85}
- .winter .outing-copy{display:block}
- .winter .outing-copy p{max-width:66ch;margin-top:10px}
- .winter .outing-copy a{margin-top:12px}
+ .season-journal .outing-copy{display:block}
+ .season-journal .outing-copy p{max-width:66ch;margin-top:10px}
+ .season-journal .outing-links{margin-top:12px}
 }
 @media(max-width:560px){
- .winter{--journal-gap:8px}
- .winter .outing{padding:28px 0;gap:17px}
- .winter .outing-copy h2{font-size:clamp(1.95rem,8vw,2.4rem)}
+ .season-journal{--journal-gap:8px}
+ .season-journal .outing{padding:28px 0;gap:17px}
+ .season-journal .outing-copy h2{font-size:clamp(1.95rem,8vw,2.4rem)}
+ .outing-trek .outing-photos{grid-template-columns:1.25fr 1fr;aspect-ratio:1.25}
+ .outing-lake .outing-photos{aspect-ratio:1.64}
+ .outing-bike .outing-photos{aspect-ratio:1.48}
+ .activity-preview{aspect-ratio:.96}
+ .adventure-previews a{gap:12px}
  .outing-ski .outing-photos{grid-template-columns:1.35fr 1fr;aspect-ratio:1.88}
  .outing-peaks .outing-photos{grid-template-columns:1.55fr 1fr;aspect-ratio:1.76}
  .outing-walk .outing-photos{grid-template-columns:.66fr 1fr;aspect-ratio:1.35}
@@ -229,9 +234,6 @@ const outings=[
 .journal-lightbox-close{position:absolute;right:7px;top:3px;background:none;border:0;color:white;font-size:1.65rem;cursor:pointer}
 .season-journal a:focus-visible{outline:2px solid #788943;outline-offset:3px}
 @media(max-width:850px){
- .journal-intro{padding:28px 0 22px}
- .journal-chapter-head{grid-template-columns:1fr .8fr;gap:12px}
- .rock-spread{grid-template-rows:190px 160px}
  .journal-practical{gap:18px 30px}
 }
 @media(max-width:560px){
@@ -240,29 +242,8 @@ const outings=[
  .season-cover-copy{padding-top:75px}
  .season-cover h1{font-size:clamp(2.9rem,11vw,4.2rem)}
  .journal-route{font-size:.72rem;min-height:44px}
- .journal-intro{gap:14px;padding:25px 0 21px}
- .journal-intro h2{font-size:2rem;flex-shrink:1}
  .journal-chapter{margin-bottom:36px}
- .journal-chapter-head{display:block;margin-bottom:14px}
- .journal-chapter-head h2{font-size:1.95rem}
- .journal-chapter-head p{margin-top:8px}
  .season-journal p{font-size:.86rem}
- .rock-spread{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;gap:9px}
- .rock-main{grid-column:1/-1;grid-row:1;aspect-ratio:1.5}
- .rock-action{grid-column:1;grid-row:2;aspect-ratio:1.12}
- .rock-cable{grid-column:2;grid-row:2;aspect-ratio:1.12}
- .rock-human{grid-column:2;grid-row:3;aspect-ratio:1.15;display:none}
- .rock-spread .rock-human{display:block;grid-column:1/-1;grid-row:3;aspect-ratio:2.1}
- .rock-human img{object-position:center 38%}
- .horizon-spread{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;gap:9px}
- .horizon-copy{grid-column:1/-1;grid-row:1;padding:0 0 7px}
- .lake-main{grid-column:1/-1;grid-row:2;aspect-ratio:1.75}
- .horizon-dawn{grid-column:1;grid-row:3;aspect-ratio:1.4}
- .horizon-meadow{grid-column:2;grid-row:3;aspect-ratio:1.4}
- .nature-spread{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:9px}
- .nature-main{grid-column:1/-1;grid-row:1;aspect-ratio:1.75}
- .nature-water{grid-column:1;grid-row:2;aspect-ratio:.86}
- .nature-chamois{grid-column:2;grid-row:2;aspect-ratio:.86}
  .journal-practical{grid-template-columns:1fr;gap:8px;padding:20px 0}
  .journal-resources{grid-template-columns:1fr}
  .journal-end{align-items:flex-start;flex-direction:column;gap:13px;padding:20px 0 28px}

@@ -3,22 +3,32 @@
     "summer": {
       "title": "Estate",
       "subtitle": "in Val di Sole",
-      "description": "Dolomiti, ferrate, laghi e natura: scopri l’estate in Val di Sole.",
-      "intro": "Tra la roccia e il cielo.",
-      "chapters": [
-        [
-          "Roccia e ferrate",
-          "Il fascino della roccia, la soddisfazione di raggiungere una cima."
-        ],
-        [
-          "Orizzonti",
-          "Laghi alpini, rifugi e panorami che invitano a fermarsi."
-        ],
-        [
-          "Incontri nella natura",
-          "Tra boschi, acqua e prati, anche in compagnia del proprio cane."
-        ]
-      ],
+      "description": "Estate in Val di Sole tra sentieri, rifugi e laghi alpini. Segui il Noce in bicicletta, prova il downhill o scendi in gommone tra le rapide.",
+      "chapters": {
+        "trek": {
+          "title": "A piedi",
+          "accent": "fino al rifugio",
+          "text": "Puoi salire al rifugio per pranzo o partire presto e fare il giro delle cime. Dicci quante ore vuoi camminare e quanto dislivello hai in mente. Se hai esperienza, ti suggeriamo anche un percorso con un tratto di ferrata.",
+          "link": "Un’escursione al rifugio"
+        },
+        "lake": {
+          "title": "Una giornata",
+          "accent": "al lago",
+          "text": "Per le giornate in cui vuoi prendertela comoda, basta una passeggiata lungo la riva. Porta qualcosa per il pranzo e una coperta da stendere sul prato. Con i bambini ci si ferma volentieri fino al pomeriggio.",
+          "link": "Il giro del lago"
+        },
+        "bike": {
+          "title": "La valle",
+          "accent": "in bici",
+          "text": "La ciclabile costeggia il Noce per gran parte dei suoi 35 km. Puoi pedalare in discesa tra prati e paesi e risalire con il Bike Train. Se preferisci il downhill, al bike park sali con la cabinovia e scendi tra curve e salti nel bosco.",
+          "link": "La pista ciclabile"
+        },
+        "adventure": {
+          "title": "Tra le rapide",
+          "accent": "e gli alberi",
+          "text": "Con le guide di Ursus Adventures si scende in gommone lungo le rapide del Noce. Al parco avventura di Trentino Wild ci si sposta da un albero all’altro su ponti sospesi e teleferiche."
+        }
+      },
       "links": [
         [
           "Trekking e rifugi",
@@ -46,12 +56,22 @@
         ]
       ],
       "other": "Inverno",
-      "missing": "Camoscio · fotografia da inserire"
+      "photos": {
+        "ridge": "Cime rocciose e prati di alta montagna",
+        "hikers": "Due escursionisti con lo zaino sul sentiero",
+        "climber": "Un escursionista su una cresta attrezzata",
+        "lake": "Le cime si specchiano nell’acqua di un lago alpino",
+        "meadow": "Una bambina e il suo cane su un prato di montagna",
+        "path": "Un gruppo di ciclisti su una strada sterrata tra le Dolomiti",
+        "downhill": "Un salto in mountain bike nel bosco",
+        "ursus": "Rafting sul Noce",
+        "wild": "In teleferica tra gli alberi"
+      }
     },
     "winter": {
       "title": "Inverno",
       "subtitle": "in Val di Sole",
-      "description": "Scopri l’inverno in Val di Sole. Una giornata sugli sci, la vista sui ghiacciai e le passeggiate tra i boschi innevati con il cane.",
+      "description": "Scopri l’inverno in Val di Sole. Una giornata sugli sci, la vista sui ghiacciai e le passeggiate tra i boschi innevati.",
       "chapters": {
         "ski": {
           "title": "Una giornata",
@@ -68,7 +88,7 @@
         "walk": {
           "title": "A piedi",
           "accent": "nella neve",
-          "text": "Per una passeggiata con il cane ti consigliamo i sentieri battuti che dal bosco si aprono sui prati innevati. Se vuoi provare le ciaspole, ti aiutiamo a scegliere il percorso in base alla neve e al tempo che hai.",
+          "text": "Dopo una nevicata ci piace camminare sui sentieri battuti tra gli abeti, fino ai prati aperti al sole. Se vuoi provare le ciaspole, ti aiutiamo a scegliere il giro in base alla neve e al tempo che hai.",
           "link": "Passeggiate e ciaspole"
         }
       },
@@ -89,11 +109,11 @@
       "other": "Estate",
       "photos": {
         "lifts": "Una seggiovia risale le piste tra le cime innevate",
-        "skier": "Uno sciatore in giacca arancione solleva la neve in curva",
         "peaks": "Escursionisti tra le rocce e i nevai in alta quota",
         "stone": "Un sasso dipinto davanti alle cime innevate",
         "walk": "Una sosta nella neve fra gli abeti",
-        "friends": "Quattro amici con un cane sulla neve"
+        "friends": "Quattro amici con un cane sulla neve",
+        "chair": "Sciatori sulle piste vicino alla stazione della seggiovia"
       }
     },
     "common": {
@@ -118,22 +138,32 @@
     "summer": {
       "title": "Summer",
       "subtitle": "in Val di Sole",
-      "description": "Dolomites, via ferratas, lakes and nature: discover summer in Val di Sole.",
-      "intro": "Between rock and sky.",
-      "chapters": [
-        [
-          "Rock and via ferratas",
-          "The fascination of the rock, the satisfaction of reaching a summit."
-        ],
-        [
-          "Horizons",
-          "Alpine lakes, mountain huts and views that invite you to linger."
-        ],
-        [
-          "Encounters in nature",
-          "Through woods, water and meadows, with your dog by your side."
-        ]
-      ],
+      "description": "Summer in Val di Sole, from mountain huts and lakes to the cycle path along the Noce. Try downhill mountain biking or a day on the river.",
+      "chapters": {
+        "trek": {
+          "title": "Hiking to",
+          "accent": "a mountain hut",
+          "text": "Hike up to a hut for lunch or set off early for a longer loop around the peaks. Tell us how much time you have and how much climbing you’d like to do. If you have experience, we can suggest a hike that takes in a via ferrata.",
+          "link": "A mountain hut hike"
+        },
+        "lake": {
+          "title": "A day",
+          "accent": "by the lake",
+          "text": "For an easy day out, take a walk along the shore. Pack a picnic and a blanket for the grass. If you’re bringing the kids, you might find you’re still there well into the afternoon.",
+          "link": "A walk around the lake"
+        },
+        "bike": {
+          "title": "The valley",
+          "accent": "by bike",
+          "text": "The 35 km cycle path follows the Noce for much of the way. Ride downhill through meadows and villages and take the Bike Train back up the valley. For downhill riding, take the gondola up to the bike park and follow the bends and jumps down through the woods.",
+          "link": "The cycle path"
+        },
+        "adventure": {
+          "title": "River rapids",
+          "accent": "and treetops",
+          "text": "Join the guides at Ursus Adventures for a rafting trip down the rapids of the Noce. At Trentino Wild’s adventure park, make your way from tree to tree on suspended bridges and zip lines."
+        }
+      },
       "links": [
         [
           "Hiking and mountain huts",
@@ -161,12 +191,22 @@
         ]
       ],
       "other": "Winter",
-      "missing": "Chamois · photo to be added"
+      "photos": {
+        "ridge": "Rocky peaks above alpine meadows",
+        "hikers": "Two hikers carrying backpacks on the trail",
+        "climber": "A hiker on a rocky ridge with a fixed cable",
+        "lake": "Mountain peaks reflected in an alpine lake",
+        "meadow": "A girl and her dog in an alpine meadow",
+        "path": "Cyclists on a gravel track in the Dolomites",
+        "downhill": "A mountain biker jumps on a woodland trail",
+        "ursus": "Rafting on the Noce",
+        "wild": "Zip lining through the trees"
+      }
     },
     "winter": {
       "title": "Winter",
       "subtitle": "in Val di Sole",
-      "description": "Winter in Val di Sole. Spend a day on the slopes, take in the views of the glaciers and walk through snowy forests with your dog.",
+      "description": "Winter in Val di Sole. Spend a day on the slopes, take in the views of the glaciers and walk through snowy forests.",
       "chapters": {
         "ski": {
           "title": "A day",
@@ -183,7 +223,7 @@
         "walk": {
           "title": "A walk",
           "accent": "in the snow",
-          "text": "For a walk with your dog, we recommend the packed trails that lead through the woods into snowy meadows. If you’d like to try snowshoeing, we can suggest a route to suit the snow conditions and the time you have.",
+          "text": "After fresh snow, we like to follow the packed trails through the fir trees out into sunny meadows. If you’d like to try snowshoeing, we can suggest a route to suit the snow conditions and the time you have.",
           "link": "Winter walks and snowshoeing"
         }
       },
@@ -204,11 +244,11 @@
       "other": "Summer",
       "photos": {
         "lifts": "A chairlift running up the ski slopes below snow-covered peaks",
-        "skier": "A skier in an orange jacket kicking up snow in a turn",
         "peaks": "Hikers crossing rock and snow high in the mountains",
         "stone": "A painted stone against snow-covered peaks",
         "walk": "A break in the snow among the fir trees",
-        "friends": "Four friends with a dog in the snow"
+        "friends": "Four friends with a dog in the snow",
+        "chair": "Skiers on the slopes by the chairlift station"
       }
     },
     "common": {
@@ -233,22 +273,32 @@
     "summer": {
       "title": "Sommer",
       "subtitle": "im Val di Sole",
-      "description": "Dolomiten, Klettersteige, Bergseen und Natur: entdecke den Sommer im Val di Sole.",
-      "intro": "Zwischen Fels und Himmel.",
-      "chapters": [
-        [
-          "Fels und Klettersteige",
-          "Die Faszination des Felses und das Gefühl, einen Gipfel zu erreichen."
-        ],
-        [
-          "Horizonte",
-          "Bergseen, Hütten und Ausblicke, die zum Verweilen einladen."
-        ],
-        [
-          "Begegnungen in der Natur",
-          "Durch Wälder, am Wasser und über Wiesen, auch mit deinem Hund."
-        ]
-      ],
+      "description": "Sommer im Val di Sole mit Hüttenwanderungen und Bergseen. Entdecke den Radweg am Noce, die Downhill-Strecken und das Rafting auf dem Fluss.",
+      "chapters": {
+        "trek": {
+          "title": "Zu Fuß",
+          "accent": "zur Hütte",
+          "text": "Wandere zum Mittagessen auf die Hütte oder brich früh zu einer längeren Runde um die Gipfel auf. Sag uns, wie lange du unterwegs sein möchtest und wie viele Höhenmeter du dir zutraust. Wenn du Erfahrung hast, empfehlen wir dir auch eine Tour mit Klettersteig.",
+          "link": "Eine Hüttenwanderung"
+        },
+        "lake": {
+          "title": "Ein Tag",
+          "accent": "am See",
+          "text": "Für einen gemütlichen Tag reicht ein Spaziergang am Ufer. Pack eine Decke und etwas fürs Picknick auf der Wiese ein. Gerade mit Kindern bleibt man hier gerne bis in den Nachmittag.",
+          "link": "Rund um den See"
+        },
+        "bike": {
+          "title": "Mit dem Rad",
+          "accent": "durchs Tal",
+          "text": "Der 35 km lange Radweg führt meist am Noce entlang. Radle durch Wiesen und Dörfer talauswärts und fahr mit dem Bike Train zurück. Für die Downhill-Strecken im Bikepark geht es mit der Gondel hinauf und über Kurven und Sprünge durch den Wald hinunter.",
+          "link": "Der Talradweg"
+        },
+        "adventure": {
+          "title": "Stromschnellen",
+          "accent": "und Baumwipfel",
+          "text": "Mit den Guides von Ursus Adventures geht es im Schlauchboot durch die Stromschnellen des Noce. Im Abenteuerpark von Trentino Wild gelangst du über Hängebrücken und Seilrutschen von Baum zu Baum."
+        }
+      },
       "links": [
         [
           "Wanderungen und Hütten",
@@ -276,12 +326,22 @@
         ]
       ],
       "other": "Winter",
-      "missing": "Gämse · Foto folgt"
+      "photos": {
+        "ridge": "Felsgipfel über Almwiesen",
+        "hikers": "Zwei Wanderer mit Rucksäcken auf dem Bergweg",
+        "climber": "Ein Wanderer auf einem gesicherten Felsgrat",
+        "lake": "Berggipfel spiegeln sich in einem Bergsee",
+        "meadow": "Ein Mädchen mit seinem Hund auf einer Bergwiese",
+        "path": "Eine Radgruppe auf einem Schotterweg in den Dolomiten",
+        "downhill": "Ein Mountainbiker beim Sprung im Wald",
+        "ursus": "Rafting auf dem Noce",
+        "wild": "Mit der Seilrutsche durch den Wald"
+      }
     },
     "winter": {
       "title": "Winter",
       "subtitle": "im Val di Sole",
-      "description": "Winter im Val di Sole. Verbringe einen Tag auf den Pisten, genieße den Blick auf die Gletscher und wandere mit deinem Hund durch verschneite Wälder.",
+      "description": "Winter im Val di Sole. Verbringe einen Tag auf den Pisten, genieße den Blick auf die Gletscher und wandere durch verschneite Wälder.",
       "chapters": {
         "ski": {
           "title": "Ein Tag",
@@ -298,7 +358,7 @@
         "walk": {
           "title": "Zu Fuß",
           "accent": "im Schnee",
-          "text": "Für eine Runde mit dem Hund empfehlen wir die gewalzten Wege durch den Wald und über verschneite Wiesen. Wenn du Schneeschuhe ausprobieren möchtest, helfen wir dir bei der Tourenwahl.",
+          "text": "Nach frischem Schneefall gehen wir gerne auf den präparierten Wegen durch den Tannenwald bis zu den sonnigen Wiesen. Wenn du Schneeschuhe ausprobieren möchtest, empfehlen wir dir je nach Schneelage und Zeit eine passende Tour.",
           "link": "Winter- und Schneeschuhwandern"
         }
       },
@@ -319,11 +379,11 @@
       "other": "Sommer",
       "photos": {
         "lifts": "Ein Sessellift führt über die Skipisten unter verschneiten Gipfeln",
-        "skier": "Ein Skifahrer in orangefarbener Jacke wirbelt beim Schwung Schnee auf",
         "peaks": "Wanderer zwischen Felsen und Schneefeldern im Hochgebirge",
         "stone": "Ein bemalter Stein vor verschneiten Gipfeln",
         "walk": "Eine Pause im Schnee zwischen Tannen",
-        "friends": "Vier Freunde mit einem Hund im Schnee"
+        "friends": "Vier Freunde mit einem Hund im Schnee",
+        "chair": "Skifahrer auf den Pisten an der Sesselliftstation"
       }
     },
     "common": {
