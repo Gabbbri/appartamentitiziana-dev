@@ -8,6 +8,12 @@ it:{title:'Contatti',intro:'Per informazioni e disponibilità, scrivici o chiama
 en:{title:'Contact',intro:'For information and availability, write to us or call us directly.',phone:'Phone',email:'Email',book:'Ask for availability',message:'Hello, I would like information about your apartments.'},
 de:{title:'Kontakt',intro:'Für Informationen und Verfügbarkeit schreib uns oder ruf uns direkt an.',phone:'Telefon',email:'E-Mail',book:'Verfügbarkeit anfragen',message:'Guten Tag, ich möchte Informationen zu Ihren Ferienwohnungen.'}
 }[lang];
+const winterCaption={it:'Val di Sole in inverno',en:'Val di Sole in winter',de:'Val di Sole im Winter'}[lang];
+const winterAlt={
+  it:'I tetti e i boschi della Val di Sole dopo una nevicata',
+  en:'Snow-covered rooftops and forests in Val di Sole',
+  de:'Verschneite Dächer und Wälder im Val di Sole',
+}[lang];
 const booking=lang==='it'?'/disponibilita/':'/'+lang+'/availability/';
 ---
 <BaseLayout {lang} title={t.title+' | Appartamenti Tiziana'} description={t.intro} {alternatePaths} canonicalPath={alternatePaths[lang]} seasonHero>
@@ -20,7 +26,16 @@ const booking=lang==='it'?'/disponibilita/':'/'+lang+'/availability/';
 <a class="contact-method" href={'mailto:'+site.email}><span><strong>{t.email}</strong><small>{site.email}</small></span><span aria-hidden="true">↗</span></a>
 <a class="contact-book" href={booking}>{t.book}<span aria-hidden="true">↗</span></a>
 </div>
-<figure class="contact-photo"><img src="/photos/Carciato/webp/Paese-1520.webp" alt="Carciato · Val di Sole" width="1520" height="1330"/><figcaption>Carciato · Val di Sole</figcaption></figure>
+<div class="contact-photos">
+  <figure>
+    <img src="/photos/Carciato/webp/Paese-1520.webp" alt="Carciato · Val di Sole" width="1520" height="1330"/>
+    <figcaption>Carciato · Val di Sole</figcaption>
+  </figure>
+  <figure>
+    <img src="/photos/guide/valle-inverno.webp" alt={winterAlt} width="1080" height="690"/>
+    <figcaption>{winterCaption}</figcaption>
+  </figure>
+</div>
 </div>
 </div>
 </BaseLayout>
@@ -40,13 +55,15 @@ const booking=lang==='it'?'/disponibilita/':'/'+lang+'/availability/';
 .contact-whatsapp{border-top:2px solid #a5ba4a}
 .contact-book{display:inline-flex;align-items:center;gap:24px;justify-content:space-between;background:var(--lime);padding:12px 17px;font-size:.8rem;font-weight:700;margin-top:20px}
 .contact-book:hover{background:var(--ink);color:var(--lime)}
-.contact-photo{margin:0}
-.contact-photo img{width:100%;height:clamp(220px,26vw,350px);object-fit:cover;object-position:center}
-.contact-photo figcaption{font-size:.7rem;color:var(--muted);margin-top:7px}
+.contact-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,18px)}
+.contact-photos img{width:100%;height:clamp(220px,26vw,350px);object-fit:cover;object-position:50% 46%}
+.contact-photos figure{margin:0}
+.contact-photos figure:last-child img{object-position:25% 52%;filter:brightness(1.12)}
+.contact-photos figcaption{font-size:.7rem;color:var(--muted);margin-top:7px}
 @media(min-width:1000px) and (min-height:960px){
- .contact-photo img{height:clamp(350px,100dvh - 562px,540px)}
+ .contact-photos img{height:clamp(350px,100dvh - 562px,540px)}
  .contact-method{padding-block:clamp(13px,3vh - 14px,24px)}
  .contact-spread{padding-block:42px}
 }
-@media(max-width:760px){.contact-editorial{padding-top:110px}.contact-intro{padding:14px 0 20px}.contact-spread{grid-template-columns:1fr;gap:22px;padding:22px 0}.contact-photo img{height:220px}.contact-method strong{font-size:1.45rem}}
+@media(max-width:760px){.contact-editorial{padding-top:110px}.contact-intro{padding:14px 0 20px}.contact-spread{grid-template-columns:1fr;gap:22px;padding:22px 0}.contact-photos img{height:clamp(150px,46vw,270px)}.contact-method strong{font-size:1.45rem}}
 </style>

@@ -1,27 +1,27 @@
 ---
-import { guideWhatsApp } from '../data/site.js';
-import { guestGuideActivities } from '../data/guestGuideActivities.js';
 interface Props { lang: 'it' | 'en' | 'de' }
 const { lang } = Astro.props;
-const count = guestGuideActivities.length;
 const t = {
   it: {
-    title: 'Chiedi', accent: 'a noi', href: '/guida-ospiti/', cta: `La nostra guida · ${count} idee`, contact: 'Scrivici su WhatsApp',
+    title: 'Chiedi', accent: 'a noi', href: '/guida-ospiti/', cta: 'La nostra guida',
     intro: 'Nella nostra guida trovi i sentieri che conosciamo meglio e le malghe dove torniamo volentieri.',
     tip: 'Prima di arrivare o mentre sei qui, raccontaci che giornata hai in mente. Scegliamo insieme il percorso e ti diciamo dove lasciare l’auto e dove fermarti per pranzo.',
-    summit: 'In due sulla cresta, sopra le nuvole', climb: 'In ferrata tra le pareti di roccia', pup: 'Una carezza al cucciolo', lunch: 'Un tagliere e due calici in riva al lago',
+    signs: 'Segnavia al Rifugio Tuckett, nelle Dolomiti di Brenta',
+    church: 'Il campanile tra i tetti della città, con le montagne sullo sfondo',
   },
   en: {
-    title: 'Ask', accent: 'a local', href: '/en/guest-guide/', cta: `Our guide · ${count} ideas`, contact: 'Message us on WhatsApp',
+    title: 'Ask', accent: 'a local', href: '/en/guest-guide/', cta: 'Our guide',
     intro: 'In our guide you’ll find the trails we know best and the mountain huts we keep going back to.',
     tip: 'Before you arrive or while you’re here, tell us how you’d like to spend the day. We’ll help you choose a route and suggest where to park and where to stop for lunch.',
-    summit: 'Two hikers on a ridge above the clouds', climb: 'On a via ferrata along a rock face', pup: 'A puppy enjoying a scratch', lunch: 'A platter and two glasses of wine by the lake',
+    signs: 'Trail signs at Rifugio Tuckett in the Brenta Dolomites',
+    church: 'A church tower above the rooftops against a mountain backdrop',
   },
   de: {
-    title: 'Frag', accent: 'uns', href: '/de/gaesteguide/', cta: `Unser Guide · ${count} Ideen`, contact: 'Schreib uns auf WhatsApp',
+    title: 'Frag', accent: 'uns', href: '/de/gaesteguide/', cta: 'Unser Guide',
     intro: 'In unserem Guide findest du die Wege, die wir am besten kennen, und die Almen, auf denen wir immer wieder einkehren.',
     tip: 'Erzähl uns vor der Anreise oder vor Ort, worauf du Lust hast. Wir helfen dir bei der Tourenwahl und verraten dir, wo du parken und zum Mittagessen einkehren kannst.',
-    summit: 'Zu zweit auf dem Grat über den Wolken', climb: 'Am Klettersteig entlang der Felswand', pup: 'Ein Welpe wird gestreichelt', lunch: 'Eine Brotzeit und zwei Gläser Wein am See',
+    signs: 'Wegweiser an der Tucketthütte in den Brenta-Dolomiten',
+    church: 'Ein Kirchturm über den Dächern der Stadt vor den Bergen',
   },
 }[lang];
 ---
@@ -30,16 +30,11 @@ const t = {
     <h2 id="guide-preview-title">{t.title} <em>{t.accent}</em></h2>
     <p>{t.intro}</p>
     <p>{t.tip}</p>
-    <div class="guide-links">
-      <a class="guide-preview-link line-link" href={t.href}>{t.cta}</a>
-      <a class="line-link" href={guideWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{t.contact}</a>
-    </div>
+    <a class="guide-preview-link line-link" href={t.href}>{t.cta}</a>
   </div>
   <div class="guide-photos">
-    <img class="summit" src="/photos/guide/in-vetta.webp" alt={t.summit} width="960" height="840" loading="lazy" decoding="async" />
-    <img class="climb" src="/photos/guide/in-ferrata.webp" alt={t.climb} width="600" height="800" loading="lazy" decoding="async" />
-    <img class="pup" src="/photos/guide/cucciolo.webp" alt={t.pup} width="384" height="510" loading="lazy" decoding="async" />
-    <img class="lunch" src="/photos/guide/al-lago.webp" alt={t.lunch} width="480" height="640" loading="lazy" decoding="async" />
+    <img class="signs" src="/photos/guide/segnavia.webp" alt={t.signs} width="608" height="729" loading="lazy" decoding="async" />
+    <img class="church" src="/photos/guide/campanile.webp" alt={t.church} width="800" height="600" loading="lazy" decoding="async" />
   </div>
 </section>
 <style>
@@ -52,29 +47,27 @@ const t = {
   }
   .guide-copy {max-width:51ch}
   p {font-size:clamp(.95rem,1.12vw,1.12rem);line-height:1.62;text-wrap:pretty;color:#42564f;margin:14px 0}
-  .guide-links {display:flex;flex-wrap:wrap;gap:12px 26px;padding-top:6px}
-  :global(#tiziana-home) .guide-preview-link {border-bottom:2px solid #a2b841}
+  :global(#tiziana-home) .guide-preview-link {margin-top:6px;border-bottom:2px solid #a2b841}
   .guide-photos {
-    display:grid;aspect-ratio:1.55;
-    grid-template-columns:9fr 22fr 31fr 38fr;
-    grid-template-rows:12fr 47fr 30fr 11fr;
-    gap:clamp(6px,.8vw,14px);
+    display:grid;
+    grid-template-columns:55fr 45fr;
+    grid-template-rows:minmax(0,1fr);
+    align-items:center;
+    gap:clamp(8px,1vw,18px);
+    aspect-ratio:1.55;
   }
-  img {width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
-  .summit {grid-area:1/1/3/4;object-position:50% 35%}
-  .climb {grid-area:2/4/4/5;object-position:50% 56%;filter:brightness(1.13) contrast(.96)}
-  .pup {grid-area:3/2/5/3;object-position:50% 42%}
-  .lunch {grid-area:3/3/5/4;object-position:50% 74%}
+  img {display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
+  .signs {object-position:52% 38%}
+  .church {height:69%;object-position:63% 50%}
   @media(max-width:1000px){
     .guide-preview {grid-template-columns:1fr 1.05fr;gap:4%}
+    .guide-photos {aspect-ratio:1.22}
   }
-  @media(min-width:761px) and (max-width:1000px){.guide-photos {aspect-ratio:1.22}}
   @media(max-width:760px){
-    .guide-preview {grid-template-columns:1fr;gap:28px}
-    .guide-photos {aspect-ratio:1.31}
+    .guide-preview {grid-template-columns:1fr;gap:24px}
+    .guide-photos {aspect-ratio:1.32}
     .guide-copy {max-width:60ch}
     p {margin:12px 0}
-    .guide-links {gap:8px 18px}
-    :global(#tiziana-home) .guide-links a {font-size:.85rem}
+    :global(#tiziana-home) .guide-preview-link {font-size:.85rem}
   }
 </style>

@@ -189,15 +189,11 @@ const eventsByLang = {
 
 const eventsCopy = eventsByLang[lang];
 
-// Scenery between rows of results, independent of each individual recommendation.
-const views = [
-  ['summer', 'seasons/summer-hero', 1800, 1013],
-  ['winter', 'seasons/winter-hero', 1800, 1013],
-  ['summer', 'attivita-trekking', 1280, 719],
-  ['winter', 'inverno-val-di-sole-1600', 1600, 900],
-  ['summer', 'estate-val-di-sole-1600', 1600, 900],
-  ['winter', 'attivita-inverno', 1800, 1200],
-] as const;
+const photoAlt = {
+  it: {lake: 'Lago alpino dalle acque turchesi e diga ai piedi delle cime', wildlife: 'Un profilo dalle lunghe corna ricurve su una cresta rocciosa'},
+  en: {lake: 'Turquoise alpine lake and dam below the peaks', wildlife: 'A wild animal with curved horns on a rocky ridge'},
+  de: {lake: 'Türkisfarbener Bergsee mit Staumauer unter den Gipfeln', wildlife: 'Ein Wildtier mit gebogenen Hörnern auf einem Felsgrat'},
+}[lang];
 
 const iconByTag = {
   easy_hikes: '/icons/guide/easy-hikes.svg',
@@ -232,7 +228,10 @@ const iconByTag = {
         <p class="page-lede">{copy.intro}</p>
         <a class="guide-contact" href={guideWhatsApp(lang)} target="_blank" rel="noopener noreferrer">{copy.contact}</a>
       </div>
-      <img class="guide-lead-photo" src="/photos/seasons/rock-panorama.webp" alt="" width="1440" height="1260" fetchpriority="high" />
+      <div class="guide-landscape">
+        <img src="/photos/guide/lago-diga.webp" alt={photoAlt.lake} width="1200" height="675" fetchpriority="high" />
+        <img src="/photos/guide/sulla-roccia.webp" alt={photoAlt.wildlife} width="600" height="800" />
+      </div>
     </header>
 
     <section class="section guide-events-section">
@@ -277,11 +276,6 @@ const iconByTag = {
         </aside>
 
         <div class="guide-results">
-          <template data-views>
-            {views.map(([season, src, width, height]) => (
-              <img class="guide-view" data-view={season} src={'/photos/'+src+'.webp'} {width} {height} alt="" loading="lazy" decoding="async" />
-            ))}
-          </template>
           <div class="results-toolbar" aria-live="polite">
             <h2>{copy.suggestions}</h2>
             <strong class="results-count" data-results-count>{guestGuideActivities.length} {copy.results}</strong>
@@ -367,8 +361,6 @@ const iconByTag = {
         cards.forEach((card) => grid.appendChild(card));
       }
 
-      const template = root.querySelector('[data-views]');
-      const views = template instanceof HTMLTemplateElement ? [...template.content.querySelectorAll('img')] : [];
       const clearButton = root.querySelector('[data-clear-filters]');
       const count = root.querySelector('[data-results-count]');
       const noResults = root.querySelector('[data-no-results]');
@@ -421,7 +413,7 @@ const iconByTag = {
       };
 
       const update = () => {
-        const shown: HTMLElement[] = [];
+        let visible = 0;
 
         cards.forEach((card) => {
           if (!(card instanceof HTMLElement)) return;
@@ -431,18 +423,8 @@ const iconByTag = {
             cardHasTag(card, activeTag);
 
           card.hidden = !show;
-          if (show) shown.push(card);
+          if (show) visible++;
         });
-
-        const visible = shown.length;
-        // Never split a two-column row or put a panorama after the last result.
-        views.forEach(view => view.remove());
-        if (!activeTag) {
-          views.filter(view => !season || view.dataset.view === season).forEach((view, index) => {
-            const after = 4 + index * 10;
-            if (visible >= after + 2) shown[after - 1].after(view);
-          });
-        }
 
         if (count instanceof HTMLElement) {
           count.textContent = `${visible} ${resultLabel}`.trim();
@@ -492,7 +474,9 @@ const iconByTag = {
   <style>
 .guest-guide{--rule:#173d3542;max-width:1760px;margin:auto;padding:130px clamp(20px,4.2vw,72px) 36px}
 .guest-guide .guest-guide-hero{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%;padding:30px 0;background:none}
-.guide-lead-photo{width:100%;height:clamp(224px,18vw,315px);object-fit:cover;object-position:center 31%}
+.guide-landscape{display:grid;grid-template-columns:2.25fr 1fr;gap:clamp(8px,1vw,18px);min-width:0}
+.guide-landscape img{width:100%;height:clamp(160px,18vw,315px);min-width:0;object-fit:cover;object-position:right 52%}
+.guide-landscape img:last-child{object-position:44% 64%}
 .guest-guide .guide-contact{display:inline-block;margin-top:12px;font-size:.9rem;font-weight:600;line-height:1.55;border-bottom:2px solid #a2b841;padding:4px 0}
 .guest-guide .guide-contact:hover{border-color:var(--ink)}
 .guest-guide .page-title{font:400 clamp(2.7rem,4.7vw,4.75rem)/1.06 Newsreader,Georgia,serif;letter-spacing:-.04em;margin:0;color:var(--forest)}
@@ -522,7 +506,6 @@ const iconByTag = {
 .clear-filters:disabled{opacity:.35;cursor:default}
 .results-toolbar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:18px;padding:4px 0 10px;border-bottom:1px solid var(--rule)}
 .results-toolbar h2{margin:0;color:var(--forest);font:440 clamp(1.5rem,2.1vw,2.3rem)/1.1 Newsreader,Georgia,serif;letter-spacing:-.03em}
-.guide-view{grid-column:1/-1;width:100%;height:clamp(165px,17vw,265px);object-fit:cover;object-position:center 48%;margin-block:6px}
 .results-count{flex-shrink:0}
 .results-count{font-size:.75rem;color:var(--muted);font-weight:550}
 .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -551,8 +534,7 @@ const iconByTag = {
 .guest-guide :is(a,button):focus-visible{outline:2px solid #87963e;outline-offset:3px}
 @media(max-width:1000px){.guide-browser{grid-template-columns:210px minmax(0,1fr);gap:20px}.guide-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.guest-guide{padding-top:110px}.guide-browser{grid-template-columns:1fr;gap:14px}.guide-filters{position:static;padding:13px}.filter-chips{display:flex;flex-wrap:wrap;gap:5px}.filter-chip{font-size:.72rem;min-height:34px}.guest-guide .guest-guide-hero{grid-template-columns:1fr;gap:20px;padding:14px 0 16px}
-.guide-lead-photo{height:clamp(150px,40vw,235px)}
-.guide-view{height:clamp(130px,35vw,230px)}
+.guide-landscape img{height:clamp(124px,40vw,260px)}
 .results-toolbar{margin-block:12px 16px;flex-wrap:wrap}
 .results-toolbar h2{font-size:clamp(1.2rem,5vw,1.55rem)}.guest-guide .page-title{font-size:2.75rem}.guide-card{padding:16px}.guide-events-note{align-items:flex-start;flex-direction:column;gap:7px}.guide-browser-section{padding-top:16px}}
 </style>

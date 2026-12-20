@@ -60,32 +60,32 @@ try{
   assert.equal(await page.locator('.home-header a[href$="/novita/"],.home-header a[href$="/news/"],.home-header a[href$="/neuigkeiten/"]').count(),0);
   assert.equal(await page.locator('.guide-preview details').count(),0);
   assert.deepEqual(await page.locator('.guide-photos img').evaluateAll(imgs=>imgs.map(img=>img.src.split('/').pop())),
-    ['in-vetta.webp','in-ferrata.webp','cucciolo.webp','al-lago.webp']);
-  const askHosts=page.locator('.guide-copy a[href^="https://wa.me/"]');
-  assert.ok(await askHosts.isVisible());
-  assert.ok(new URL(await askHosts.getAttribute('href')).searchParams.get('text').includes('Val di Sole'));
-  assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<460),'Four-photo guide preview');
+    ['segnavia.webp','campanile.webp']);
+  assert.equal(await page.locator('.guide-preview a').count(),1);
+  assert.equal(await page.locator('.guide-preview-link').textContent(),{it:'La nostra guida',en:'Our guide',de:'Unser Guide'}[lang]);
+  assert.ok(await page.locator('.guide-preview').evaluate(el=>el.getBoundingClientRect().height<460),'Compact guide preview');
   assert.equal(await page.locator('.guide-preview-link').getAttribute('href'),'/appartamentitiziana-dev/'+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]));
   if(screenshots&&lang==='it')await page.locator('.guide-preview').screenshot({path:screenshots+'/guide-preview-desktop.png'});
   const guidePage=await browser.newPage({viewport:{width:1440,height:900}});
   await guidePage.goto(base+({it:'guida-ospiti/',en:'en/guest-guide/',de:'de/gaesteguide/'}[lang]),{waitUntil:'networkidle'});
   const footer=await page.locator('.tiziana-footer').innerText();
   assert.equal(await guidePage.locator('.tiziana-footer').innerText(),footer);
-  assert.ok(await guidePage.locator('.guide-lead-photo').evaluate(img=>img.naturalWidth>0));
-  assert.equal(await guidePage.locator('[data-view]').count(),6);
+  assert.deepEqual(await guidePage.locator('.guide-landscape img').evaluateAll(imgs=>imgs.filter(img=>img.naturalWidth).map(img=>img.src.split('/').pop())),
+    ['lago-diga.webp','sulla-roccia.webp']);
+  assert.equal(await guidePage.locator('.guide-browser img[src*="/photos/"]').count(),0);
   const total=await guidePage.locator('[data-guide-card]').count();
   assert.ok(total>=57);
-  assert.equal(await guidePage.locator('.guide-contact').getAttribute('href'),await askHosts.getAttribute('href'));
+  const contact=guidePage.locator('.guide-contact[href^="https://wa.me/"]');
+  assert.ok(await contact.isVisible());
+  assert.ok(new URL(await contact.getAttribute('href')).searchParams.get('text').includes('Val di Sole'));
   await guidePage.locator('[data-season-button="winter"]').click();
-  assert.equal(await guidePage.locator('[data-view="summer"]').count(),0);
-  assert.equal(await guidePage.locator('[data-view="winter"]').count(),3);
+  assert.equal(await guidePage.locator('.guide-browser img[src*="/photos/"]').count(),0);
   for(const id of ['huskyland-tonale','fede-ranch','equitazione-pellizzano','malga-stablasolo','malga-monte-sole','malga-fratte','malga-panciana']){
     const card=guidePage.locator('#'+id);
     assert.ok(await card.isVisible(),id);
     assert.ok(await card.locator('a[href^="tel:+39"]').isVisible());
     assert.equal(await card.locator('a[href^="https://"]').count(),2);
   }
-  assert.ok((await page.locator('.guide-preview-link').innerText()).includes(String(total)));
   await guidePage.locator('[data-season-button="summer"]').click();
   assert.equal(await guidePage.locator('[data-guide-card]:not([hidden])[data-season="winter"]').count(),0);
   assert.ok(await guidePage.locator('#huskyland-tonale').isHidden());
@@ -99,6 +99,8 @@ try{
   assert.equal(await guidePage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
   if(screenshots&&lang==='it')await guidePage.screenshot({path:screenshots+'/guide-mobile.png'});
   await guidePage.goto(base+({it:'contatti/',en:'en/contacts/',de:'de/contacts/'}[lang]),{waitUntil:'networkidle'});
+  assert.deepEqual(await guidePage.locator('.contact-photos img').evaluateAll(imgs=>imgs.filter(img=>img.naturalWidth).map(img=>img.src.split('/').pop())),
+    ['Paese-1520.webp','valle-inverno.webp']);
   assert.equal(await guidePage.locator('.contact-method').count(),3);
   assert.equal(await guidePage.locator('.contact-locations').count(),0);
   assert.equal(await guidePage.locator('.contact-book').count(),1);
